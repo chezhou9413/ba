@@ -88,7 +88,7 @@
 				<offSetX>12</offSetX>
                 <offSetY>0</offSetY>
 			</Ability2>
-			<Ability4>
+			<Ability3>
 				<AbilityImagePath>Ability/Icon/Akane/Akane_A</AbilityImagePath>
 				<AbilityTypeText>被动技能</AbilityTypeText>
 				<AbilityTitle>韧性</AbilityTitle>
@@ -97,7 +97,7 @@
 				</AbilityIntroduction>
 				<offSetX>12</offSetX>
                 <offSetY>0</offSetY>
-			</Ability4>
+			</Ability3>
 			<Ability4>
 				<AbilityImagePath>Ability/Icon/Akane/Akane_A</AbilityImagePath>
 				<AbilityTypeText>子技能</AbilityTypeText>
