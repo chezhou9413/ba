@@ -96,6 +96,7 @@
 			<BAWC_TraitDef_shenmi>0</BAWC_TraitDef_shenmi>
 			<BAWC_TraitDef_qing>0</BAWC_TraitDef_qing>
 			<BAWC_TraitDef_Wakamo_A>0</BAWC_TraitDef_Wakamo_A>
+			<BAWC_TraitDef_Wakamo_Seven>0</BAWC_TraitDef_Wakamo_Seven>
 		</forcedTraits>
 		<modExtensions>
 			<li Class="BANWlLib.WeaponRestrictions.WeaponWhitelistKindExtension">
@@ -243,6 +244,32 @@
                 </statOffsets>
 				<statFactors>
 
+				</statFactors>
+            </li>
+        </degreeDatas>
+    </TraitDef>
+
+	<!-- 专属特性：七囚人-灾厄之狐，若藻本体与泳装共用同一 TraitDef -->
+	<TraitDef>
+        <defName>BAWC_TraitDef_Wakamo_Seven</defName>
+        <commonality>0</commonality>
+        <degreeDatas>
+            <li>
+                <label>&lt;color=#FF4500&gt;七囚人-灾厄之狐&lt;/color&gt;</label>
+                <description>{PAWN_nameDef}的破坏欲与爱意同样炽烈。{PAWN_nameDef}可以为了一个人炸毁整条街，也可以因为那个人一句话而安静下来。面具之下究竟是恶鬼还是少女，取决于今天有没有他在。</description>
+                <marketValueFactorOffset>1</marketValueFactorOffset>
+                <statOffsets>
+					<HuntingStealth>1</HuntingStealth><!-- 狩猎隐蔽率 +100% -->
+					<ArrestSuccessChance>0.5</ArrestSuccessChance><!-- 拘捕能力 +50% -->
+					<SuppressionPower MayRequire="Ludeon.RimWorld.Ideology">1</SuppressionPower><!-- 压制能力 +100% -->
+					<PawnBeauty>1</PawnBeauty><!-- 魅力 +1.0 -->
+					<BANW_CarryMassOffset>100</BANW_CarryMassOffset><!-- 额外负重 +100kg -->
+					<Muice_RangedAimingTimeFactor>-0.2</Muice_RangedAimingTimeFactor><!-- 瞄准时间倍率 -20% -->
+					<MeleeDodgeChance>0.3</MeleeDodgeChance><!-- 近战闪避率 +30% -->
+                </statOffsets>
+				<statFactors>
+					<MeleeDamageFactor>4.0</MeleeDamageFactor><!-- 近战伤害倍率 +300%（×4） -->
+					<StaggerDurationFactor>0.5</StaggerDurationFactor><!-- 仰止时间 -50% -->
 				</statFactors>
             </li>
         </degreeDatas>

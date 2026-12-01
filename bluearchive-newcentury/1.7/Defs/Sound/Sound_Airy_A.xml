@@ -69,6 +69,117 @@
 		</li>
 	</subSounds>
 	</SoundDef>
-  
+	
+<!-- ===== EX「幸福♪旋律」音效与语音（源：官方 CH0251） ===== -->
+<!-- 切入音乐：挂 Effecter 的 SoundTriggered，与 Ex_Buff 同时触发形成叠加 -->
+<SoundDef>
+	<defName>Airy_A_Cutin_02</defName>  <!--EX 切入音乐：单独控制音量，压到 20 做背景-->
+	<maxVoices>1</maxVoices>
+  <context>MapOnly</context>
+	<maxSimultaneous>1</maxSimultaneous>
+	<subSounds>
+		<li>
+			<grains>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Ability/Airy_A/Airy_A_Cutin_02</clipPath>
+				</li>
+			</grains>
+			<volumeRange>20~20</volumeRange>
+		</li>
+	</subSounds>
+</SoundDef>
+<!-- 增益启动音效：同样挂 SoundTriggered，与上面那条同时播 -->
+<SoundDef>
+	<defName>Airy_A_Ex_Buff</defName>  <!--EX 增益启动音效-->
+	<maxVoices>1</maxVoices>
+  <context>MapOnly</context>
+	<maxSimultaneous>1</maxSimultaneous>
+	<subSounds>
+		<li>
+			<grains>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Ability/Airy_A/Airy_A_Ex_Buff</clipPath>
+				</li>
+			</grains>
+			<volumeRange>70~70</volumeRange>
+		</li>
+	</subSounds>
+</SoundDef>
+<!-- EX 语音：三句随机择一（grains 是随机取一条，不是叠加） -->
+<SoundDef>
+	<defName>Airy_A_Skill_EXX</defName>  <!--EX 技能语音-->
+	<maxVoices>1</maxVoices>
+  <context>MapOnly</context>
+	<maxSimultaneous>1</maxSimultaneous>
+	<subSounds>
+		<li>
+			<grains>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Ability/Airy_A/Airy_A_ExSkill_1</clipPath>
+				</li>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Ability/Airy_A/Airy_A_ExSkill_2</clipPath>
+				</li>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Ability/Airy_A/Airy_A_ExSkill_3</clipPath>
+				</li>
+			</grains>
+			<volumeRange>70~70</volumeRange>
+		</li>
+	</subSounds>
+</SoundDef>
+
+<!-- ===== 普通技能「薄巧音阶」音效（源：官方 CH0251） ===== -->
+<!-- 前摇/施法音：NormalSkillDef.castSound，在触发瞬间于施法者处播放一次 -->
+<SoundDef>
+	<defName>Airy_A_S2_Cast</defName>  <!--普通技能施法音-->
+	<maxVoices>1</maxVoices>
+  <context>MapOnly</context>
+	<maxSimultaneous>1</maxSimultaneous>
+	<subSounds>
+		<li>
+			<grains>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Ability/Airy_A/Airy_A_S2_Cast</clipPath>
+				</li>
+			</grains>
+			<volumeRange>70~70</volumeRange>
+		</li>
+	</subSounds>
+</SoundDef>
+<!-- 射击音：SpecialAttackConfig.shotSound，每一发都播一次（12 发就 12 次） -->
+<SoundDef>
+	<defName>Airy_A_S2_Shot</defName>  <!--普通技能射击音：每发一次-->
+	<maxVoices>4</maxVoices>
+  <context>MapOnly</context>
+	<maxSimultaneous>4</maxSimultaneous>
+	<subSounds>
+		<li>
+			<grains>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Ability/Airy_A/Airy_A_S2_Shot</clipPath>
+				</li>
+			</grains>
+			<volumeRange>55~55</volumeRange>
+		</li>
+	</subSounds>
+</SoundDef>
+<!-- 命中音：挂在命中 EffecterDef 上，每次命中播一次 -->
+<SoundDef>
+	<defName>Airy_A_S2_Hit</defName>  <!--敌人被击中音-->
+	<maxVoices>4</maxVoices>
+  <context>MapOnly</context>
+	<maxSimultaneous>4</maxSimultaneous>
+	<subSounds>
+		<li>
+			<grains>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Ability/Airy_A/Airy_A_S2_Hit</clipPath>
+				</li>
+			</grains>
+			<volumeRange>60~60</volumeRange>
+		</li>
+	</subSounds>
+</SoundDef>
 
 </Defs>

@@ -1,4 +1,4 @@
-<Defs>
+﻿<Defs>
     <BANWlLib.BaDef.GachaSetting>
         <!-- 配置唯一标识符 -->
         <defName>GachaSystem_MainConfig</defName>
@@ -89,8 +89,9 @@
             <li>Gacha_Standard_Ritsu</li>
             <li>Gacha_Standard_Miyo</li>
             <li>Gacha_Standard_Erika</li>
-
-
+            <li>Gacha_Standard_Natsu_A</li>
+            <li>Gacha_Standard_Midori_A</li>
+            <li>Gacha_Standard_Momoi_A</li>
         </StandardPool>
 
         <!-- 限定池配置 -->

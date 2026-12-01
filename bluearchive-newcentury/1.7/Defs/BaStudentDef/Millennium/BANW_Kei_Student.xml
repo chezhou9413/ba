@@ -79,13 +79,13 @@
                 <offSetY>0</offSetY>
 			</Ability1>
 			<Ability2>
-				<AbilityImagePath>Ability/Icon/Icon_Error</AbilityImagePath>
+				<AbilityImagePath>Ability/Icon/Kei/Kei_EX</AbilityImagePath>
 				<AbilityTypeText>基本技能</AbilityTypeText>
-				<AbilityTitle>基本技能</AbilityTitle>
-				<AbilitySubtitle><![CDATA[基本技能 / 冷却<color=#00FFFF>35</color>秒]]></AbilitySubtitle>
-				<AbilityIntroduction><![CDATA[这里是技能2的简介部分。
-可以包含<b>多行</b>文本。
-并且可以混合使用<color=#FFA500>各种颜色</color>和<i>样式</i>。]]>
+				<AbilityTitle>你好大的胆子！？</AbilityTitle>
+				<AbilitySubtitle><![CDATA[基本技能]]></AbilitySubtitle>
+				<AbilityIntroduction><![CDATA[增幅装置运行结束时对1名敌方单位造成自身攻击力281%的伤害
+- 造成该增幅装置伤害记录量100%的伤害。
+※ 该伤害不会暴击，不受自身能力数值影响.]]>
 				</AbilityIntroduction>
 				<offSetX>12</offSetX>
                 <offSetY>0</offSetY>
@@ -105,7 +105,11 @@
 				<AbilityTypeText>子技能</AbilityTypeText>
 				<AbilityTitle>共同前行的伙伴</AbilityTitle>
 				<AbilitySubtitle><![CDATA[子技能]]></AbilitySubtitle>
-				<AbilityIntroduction><![CDATA[EX范围内的我方获得 <color=#00FFFF>26%</color> 的暴击率加成。]]>
+				<AbilityIntroduction><![CDATA[增幅装置运行开始时： 立即对增幅装置范围内的我方单位造成以下效果（持续25秒）：
+-暴击率增加<color=#00FFFF>22%</color>增幅装置运行结束时： 立即对该增幅装置造成以下效果：
+- 以10%的系数记录该次增幅装置范围内除自身外的我方单位对敌方单位已造成的伤害.
+※ 伤害记录最大值为凯伊5000%的基础攻击力。
+※ 每次运行结束时，上次的伤害记录量均会被覆盖.]]>
 				</AbilityIntroduction>
 				<offSetX>12</offSetX>
                 <offSetY>0</offSetY>

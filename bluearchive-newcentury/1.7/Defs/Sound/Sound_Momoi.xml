@@ -1,4 +1,4 @@
-
+﻿
 <Defs>
 	<SoundDef>
 	<defName>Momoi_Skill_EX</defName>  <!--二技能语音-->  
@@ -127,4 +127,7 @@
 	</SoundDef>
   
 
+
+  <!-- ==== NewStudents Momoi_A sound begin -->
+	<!-- ==== NewStudents Momoi_A sound end -->
 </Defs>

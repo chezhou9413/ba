@@ -151,7 +151,7 @@
 									<offset>(0,-0.345)</offset>
 								</south>
 								<east>
-									<layerOffset>-0.26</layerOffset>
+									<layerOffset>-0.27</layerOffset>
 									<offset>(0.09,-0.34)</offset>
 								</east>
               </offsets>
@@ -805,6 +805,7 @@
           <li>BANW_Body_Kazusa_A_Bag</li>
           <li>BANW_Body_Kazusa_A</li>
           <li>BANW_Body_Hoshiro_Shield</li>
+          <li>BANW_Body_Natsu_A</li>
 
 
 
@@ -911,6 +912,12 @@
           <li>BANC_Watch_Ten</li>
           <li>BANC_Necklace_Ten</li>
           <li>BANC_Amulet_Ten</li>
+          <li>BANW_Body_Otogi</li>
+          <li>BANW_Body_Otogi_Bag</li>
+          <li>BANW_Body_Midori_A</li>
+          <li>BANW_Body_Momoi_A</li>
+          <li>BANW_Body_Yuzu_A</li>
+          <li>BANW_Body_Arisu_A</li>
         </apparelList>
         <whiteApparelList>
           <li>Apparel_ShieldBelt</li>

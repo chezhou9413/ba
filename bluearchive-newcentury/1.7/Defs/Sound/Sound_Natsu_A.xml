@@ -1,0 +1,156 @@
+
+<Defs>
+<!-- 夏(乐队) 专属语音。音频源：官方 ch0221_*，与原皮夏分开，避免串角色。 -->
+<SoundDef>
+	<defName>Natsu_A_CommonSkill_Voice</defName>  <!--普通技能语音：commonskill(1.51s) → 1.19s 静音 → battle_buffself_1，ffmpeg 拼成单条 4.25s。
+	   第二句从 2.70s 起、说到约 3.86s，正好在 warmupTime 2.7 的施法释放点之后才说完；
+	   原 3.06s 版本第二句 1.52s 就起、2.67s 收尾，全压在施法前，所以听起来像被截断。备份：Natsu_A_CommonSkill_Voice.bak_3.06.ogg-->
+	<maxVoices>1</maxVoices>
+  <context>MapOnly</context>
+	<maxSimultaneous>1</maxSimultaneous>
+	<subSounds>
+		<li>
+			<grains>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Ability/Natsu_A/SkillEX/Natsu_A_CommonSkill_Voice</clipPath>
+				</li>
+			</grains>
+			<volumeRange>70~70</volumeRange>
+		</li>
+	</subSounds>
+</SoundDef>
+<SoundDef>
+	<defName>Natsu_A_Skill_Cast</defName>  <!--普通技能特效起手音效：官方 ch0221 SFX_CH0221_Public_Cast（2.66s）-->
+	<maxVoices>1</maxVoices>
+  <context>MapOnly</context>
+	<maxSimultaneous>1</maxSimultaneous>
+	<subSounds>
+		<li>
+			<grains>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Ability/Natsu_A/SFX/SFX_CH0221_Public_Cast</clipPath>
+				</li>
+			</grains>
+			<volumeRange>70~70</volumeRange>
+		</li>
+	</subSounds>
+</SoundDef>
+<SoundDef>
+	<defName>Natsu_A_Skill_EXX</defName>  <!--EX 技能语音-->
+	<maxVoices>1</maxVoices>
+  <context>MapOnly</context>
+	<maxSimultaneous>1</maxSimultaneous>
+	<subSounds>
+		<li>
+			<grains>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Ability/Natsu_A/SkillEX/Natsu_A_ExxSkill_1</clipPath>
+				</li>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Ability/Natsu_A/SkillEX/Natsu_A_ExxSkill_2</clipPath>
+				</li>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Ability/Natsu_A/SkillEX/Natsu_A_ExxSkill_3</clipPath>
+				</li>
+			</grains>
+			<volumeRange>70~70</volumeRange>
+		</li>
+	</subSounds>
+</SoundDef>
+<SoundDef>
+	<defName>Natsu_A_Cutin_02</defName>  <!--EX 切入音效-->
+	<maxVoices>1</maxVoices>
+  <context>MapOnly</context>
+	<maxSimultaneous>1</maxSimultaneous>
+	<subSounds>
+		<li>
+			<grains>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Ability/Natsu_A/SFX/Natsu_A_Cutin_02</clipPath>
+				</li>
+			</grains>
+			<volumeRange>20~20</volumeRange>
+		</li>
+	</subSounds>
+</SoundDef>
+<SoundDef>
+	<defName>Natsu_A_Ex_Buff_Start</defName>  <!--EX 增益启动音效-->
+	<maxVoices>1</maxVoices>
+  <context>MapOnly</context>
+	<maxSimultaneous>1</maxSimultaneous>
+	<subSounds>
+		<li>
+			<grains>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Ability/Natsu_A/SFX/Natsu_A_Ex_Buff_Start</clipPath>
+				</li>
+			</grains>
+			<volumeRange>75~75</volumeRange>
+		</li>
+	</subSounds>
+</SoundDef>
+<SoundDef>
+	<defName>Natsu_A_levelup_A</defName>
+	<maxVoices>1</maxVoices>
+  <context>MapOnly</context>
+	<maxSimultaneous>1</maxSimultaneous>
+	<subSounds>
+		<li>
+			<grains>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Pawn/Natsu_A/Natsu_A_Up_1</clipPath>
+				</li>
+			</grains>
+			<volumeRange>70~70</volumeRange>
+		</li>
+	</subSounds>
+</SoundDef>
+<SoundDef>
+	<defName>Natsu_A_levelup_B</defName>
+	<maxVoices>1</maxVoices>
+  <context>MapOnly</context>
+	<maxSimultaneous>1</maxSimultaneous>
+	<subSounds>
+		<li>
+			<grains>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Pawn/Natsu_A/Natsu_A_Up_2</clipPath>
+				</li>
+			</grains>
+			<volumeRange>70~70</volumeRange>
+		</li>
+	</subSounds>
+</SoundDef>
+<SoundDef>
+	<defName>Natsu_A_levelup_C</defName>
+	<maxVoices>1</maxVoices>
+  <context>MapOnly</context>
+	<maxSimultaneous>1</maxSimultaneous>
+	<subSounds>
+		<li>
+			<grains>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Pawn/Natsu_A/Natsu_A_Up_3</clipPath>
+				</li>
+			</grains>
+			<volumeRange>70~70</volumeRange>
+		</li>
+	</subSounds>
+</SoundDef>
+<SoundDef>
+	<defName>Natsu_A_levelup_D</defName>
+	<maxVoices>1</maxVoices>
+  <context>MapOnly</context>
+	<maxSimultaneous>1</maxSimultaneous>
+	<subSounds>
+		<li>
+			<grains>
+				<li Class="AudioGrain_Clip">
+					<clipPath>Pawn/Natsu_A/Natsu_A_Up_4</clipPath>
+				</li>
+			</grains>
+			<volumeRange>70~70</volumeRange>
+		</li>
+	</subSounds>
+</SoundDef>
+</Defs>

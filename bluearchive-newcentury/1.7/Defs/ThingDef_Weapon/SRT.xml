@@ -1,4 +1,4 @@
-
+﻿
 <Defs>
   <!--美游-->
   <ThingDef ParentName="BANC_BaseHumanMakeableGun">
@@ -459,4 +459,80 @@
   </ThingDef>
 
 
+  <!-- ==== NewStudents weapons-otogi begin (do not edit) ==== -->
+<ThingDef ParentName="BANC_BaseHumanMakeableGun">
+    <defName>BANC_Otogi</defName>
+    <label>FOX-82式狙击步枪</label>
+    <description>从SRT特殊学园接受配发时收到的制式狙击步枪。可凭借强大穿透力狙击躲在掩体后方的目标，还可利用高弹速实现超远距离狙击。但缺点是重量，听说音葵正为肩膀发酸而苦恼。</description>
+    <graphicData>
+      <texPath>Weapon/Srt/Otogi</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.5</drawSize>
+    </graphicData>
+    <weaponTags>
+      <li>BANC_Otogi</li>
+    </weaponTags>
+    <equippedAngleOffset>45</equippedAngleOffset>
+    <soundInteract>BANW_Wp_SR_De</soundInteract>
+    <statBases>
+      <WorkToMake>80000</WorkToMake>
+      <Mass>3.5</Mass>
+      <AccuracyTouch>0.51</AccuracyTouch>
+      <AccuracyShort>0.68</AccuracyShort>
+      <AccuracyMedium>0.96</AccuracyMedium>
+      <AccuracyLong>0.79</AccuracyLong>
+      <RangedWeapon_Cooldown>2</RangedWeapon_Cooldown>
+    </statBases>
+    <equippedStatOffsets>
+      <BANW_CarryMassOffset>0</BANW_CarryMassOffset>
+    </equippedStatOffsets>
+    <costList>
+      <Steel>1</Steel>
+    </costList>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <displayPriority>440</displayPriority>
+    </recipeMaker>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>BANC_Bullet_Otogi</defaultProjectile>
+        <burstShotCount>1</burstShotCount>
+        <warmupTime>1.5</warmupTime>
+        <ticksBetweenBurstShots>15</ticksBetweenBurstShots>
+        <range>55.9</range>
+        <soundCast>BANW_Wp_SR_At_A</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="ChezhouLib.Comp.CompProperties_KindLocked">
+        <requiredPawnKindDefName>
+          <li>BANW_Otogi</li>
+        </requiredPawnKindDefName>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>BANC_Bullet_Otogi</defName>
+    <label>FOX-82式狙击步枪子弹</label>
+    <projectile>
+      <damageDef>BANC_Damage_baofa</damageDef>
+      <damageAmountBase>45</damageAmountBase>
+      <stoppingPower>2</stoppingPower>
+      <armorPenetrationBase>0.1</armorPenetrationBase>
+      <speed>80</speed>
+    </projectile>
+    <graphicData>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>3</drawSize>
+      <texPath>Projectile/Bullet_Otogi</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+  </ThingDef>
+  <!-- ==== NewStudents weapons-otogi end ==== -->
 </Defs>

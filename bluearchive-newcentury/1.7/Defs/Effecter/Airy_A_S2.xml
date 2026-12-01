@@ -1,0 +1,258 @@
+
+<Defs>
+<!-- Airy_A（爱莉）普通技能「薄巧音阶」特效。
+     素材：用户提供的 5 段切分（编号 1..5 即播放顺序，已验证 1 末帧与 2 首帧连续）：
+       1.jpg 30 帧 1.00s  RGB 黑底（GlowAnimated）
+       2.jpg  6 帧 0.20s  RGB 黑底（GlowAnimated）
+       3.png 30 帧 1.00s  RGBA（TransparentAnimated）
+       4.png 30 帧 1.00s  RGBA（TransparentAnimated）
+       5.png  9 帧 0.30s  RGBA（TransparentAnimated）
+     总长 105 帧 / 30fps = 3.50 秒。
+     段间用 initialDelayTicks 首尾相接：0 / 30 / 36 / 66 / 96 tick。 -->
+
+<!-- ===== N1 黑底光柱：起 ===== -->
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Airy_A_S2_N1_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>GlowAnimated</shaderType>
+<color>(0.5, 0.5, 0.5, 1)</color>
+<texPath>Effect/Airy_A/Airy_A_S2_N1</texPath>
+<drawSize>15.5</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<!-- ===== N2 黑底光柱：续（6 帧） ===== -->
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Airy_A_S2_N2_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>0.20</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>GlowAnimated</shaderType>
+<color>(0.5, 0.5, 0.5, 1)</color>
+<texPath>Effect/Airy_A/Airy_A_S2_N2</texPath>
+<drawSize>15.5</drawSize>
+<shaderParameters>
+<_NumFrames>6</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<!-- ===== N3 音符：浮现 ===== -->
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Airy_A_S2_N3_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Airy_A/Airy_A_S2_N3</texPath>
+<drawSize>4</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<!-- ===== N4 音符：稳定 ===== -->
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Airy_A_S2_N4_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Airy_A/Airy_A_S2_N4</texPath>
+<drawSize>4</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<!-- ===== N5 音符：放大消散（9 帧） ===== -->
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Airy_A_S2_N5_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>0.30</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Airy_A/Airy_A_S2_N5</texPath>
+<drawSize>4</drawSize>
+<shaderParameters>
+<_NumFrames>9</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<!-- ===== 前摇专用特效：N1 光柱升起 + 施法音 =====
+     由 NormalSkillDef.warmupEffecter 在起手瞬间播放，warmupSound 留空，音效挂在这里一起出。
+     原来放在施法链首位的 N1 已经挪到这里，施法链从 N2 起播，所以视觉顺序不变、不会放两遍。
+     N1 本身长 1.00 秒，比 30 tick 的前摇长，光柱会在施放后继续走完剩下半秒，
+     和 N2/N3 交叠 —— 原版这几段本来就是交叠的（原来的延迟是 0/30/36/66/96）。 -->
+
+
+<!-- ===== 施法者特效：从 N2 起播，N1 已由前摇负责 ===== -->
+<EffecterDef>
+<defName>BANW_Airy_A_Ef_S2</defName>
+<children>
+   <li>
+        <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
+        <soundDef>BANW_Skill_NewA</soundDef>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+           <li>
+        <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
+        <fleckDef>BAWN_Effect_BA_A</fleckDef>
+        <burstCount>1</burstCount>
+        <ticksBetweenMotes>360</ticksBetweenMotes>
+        <initialDelayTicks>0</initialDelayTicks>
+        <positionRadius>0</positionRadius>
+        <scale>1</scale>  <!-- 缩放比例，影响特效显示大小 -->
+        <rotation>0</rotation><!-- 初始旋转角度 -->
+        <rotationRate>0</rotationRate><!-- 每秒旋转角度（持续旋转） -->
+        <burstCount>1</burstCount>  <!-- 一次触发时生成的特效数量 -->
+        <positionOffset>(0, 0.4, 0)</positionOffset>  <!-- 特效生成的位置偏移（X, Z, Y） -->
+        <angle>0</angle><!-- 发射角度 -->
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity><!-- 是否根据角度设置速度方向，true 表示启用 -->
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing><!-- 是否跟踪 -->
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+       <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <moteDef>BAWN_Airy_A_S2_N1_Mote</moteDef>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 1, 1)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Airy_A_S2_N2_Mote</moteDef>
+        <initialDelayTicks>60</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 1, 1)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Airy_A_S2_N3_Mote</moteDef>
+        <initialDelayTicks>30</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 1, 3)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Airy_A_S2_N4_Mote</moteDef>
+        <initialDelayTicks>90</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 1, 0)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Airy_A_S2_N5_Mote</moteDef>
+        <initialDelayTicks>150</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 1, 0)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+</children>
+</EffecterDef>
+
+<!-- ===== 命中特效：每次命中播一次击中音 ===== -->
+<EffecterDef>
+<defName>BANW_Airy_A_Ef_S2_Hit</defName>
+<children>
+      <li>
+        <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
+        <soundDef>Airy_A_S2_Hit</soundDef>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+</children>
+</EffecterDef>
+</Defs>

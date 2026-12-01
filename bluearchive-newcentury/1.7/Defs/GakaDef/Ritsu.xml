@@ -1,4 +1,4 @@
-
+﻿
 <Defs>
 <BANWlLib.BaDef.Gacha>
         <!-- 卡池唯一标识符 -->
@@ -74,6 +74,7 @@
                 <li>BANW_Rumi_Student</li>
                 <li>BANW_Shun_Student</li>
                 <li>BANW_Saya_Student</li>
+                <li>BANW_Natsu_A_Student</li>
                 <li>BANW_Miyo_Student</li>
                 <li>BANW_Erika_Student</li>
                 <li>BANW_Rena_Student</li>
@@ -105,7 +106,10 @@
                 <li>BANW_Eri_Student</li>
                 <li>BANW_Kazusa_Student</li>
 
-            </StudentList>
+            
+                <li>BANW_Midori_A_Student</li>
+                <li>BANW_Momoi_A_Student</li>
+</StudentList>
         </threeStarPool>
 
         <!-- 二星池配置 -->
@@ -162,7 +166,9 @@
                 <li>BANW_Michiru_Student</li>
                 <li>BANW_Aoba_Student</li>
 <li>BANW_Chinatsu_Student</li>
-            </StudentList>
+            
+                <li>BANW_Otogi_Student</li>
+</StudentList>
         </oneStarPool>
     </BANWlLib.BaDef.Gacha>
 </Defs>

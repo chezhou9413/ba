@@ -1,4 +1,4 @@
-
+﻿
 <Defs>
   <ChezhouLib.LibDef.ClFeatureDeclarationDef>
     <defName>BANW_Enable_KindPawnGeneration</defName>
@@ -8,5 +8,10 @@
   <ChezhouLib.LibDef.ClFeatureDeclarationDef>
     <defName>BANW_Enable_HARBodyAddon</defName>
     <feature>HARBodyAddon</feature>
+  </ChezhouLib.LibDef.ClFeatureDeclarationDef>
+
+  <ChezhouLib.LibDef.ClFeatureDeclarationDef>
+    <defName>BANW_Enable_ApparelGraphicPathFallback</defName>
+    <feature>ApparelGraphicPathFallback</feature>
   </ChezhouLib.LibDef.ClFeatureDeclarationDef>
 </Defs>

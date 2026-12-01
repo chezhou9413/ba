@@ -1,0 +1,626 @@
+
+<Defs>
+<!-- 夏(乐队) EX「盛大共鸣」前摇段。
+     源：E:\压缩\Drumkit，用户切分版 A\Natsu_3..13。
+     两层分开、各自按帧序衔接播放，合起来才是一整幅画面：
+       光环层 = Natsu_3..8  （30+30+30+30+30+21 = 171 帧）
+       底层层 = Natsu_9..13 （30+30+30+30+21     = 141 帧）
+     母带 60fps，但 _FramesPerSec 固定 30，所以每片 30 帧 = 1.00 秒、21 帧 = 0.70 秒、
+     9 帧 = 0.30 秒，段间用 initialDelayTicks 首尾相接。
+
+     引擎着色器按 _AgeSecs * _FramesPerSec 算帧号（% _NumFrames），
+     因此每片的 solidTime 必须等于 帧数 / 30，否则会提前消失或循环跳帧。 -->
+
+<!-- ================= 光环层 Natsu_3..8 ================= -->
+<!-- ================= 底层 Natsu_9..13 ================= -->
+<!-- ================= 光柱与星芒 =================
+     Natsu_1 是单帧光柱，Natsu_2 是单帧十字星芒。
+     两者都挂 MoteOverhead 盖在最上层，solidTime 拉满整条前摇（5.70 秒），持续到前摇结束。
+     Natsu_2 的位置要落在光柱顶端：光柱 drawSize 高 18 格，所以星芒偏移 +9 格。 -->
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Natsu_A_EX_Beam_1_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>GlowAnimated</shaderType>
+<color>(0.5, 0.5, 0.5, 1)</color>
+<texPath>Effect/Natsu_A/C/Beam_1</texPath>
+<drawSize>15.5</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Natsu_A_EX_Beam_2_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>GlowAnimated</shaderType>
+<color>(0.5, 0.5, 0.5, 1)</color>
+<texPath>Effect/Natsu_A/C/Beam_2</texPath>
+<drawSize>15.5</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Natsu_A_EX_Beam_3_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>GlowAnimated</shaderType>
+<color>(0.5, 0.5, 0.5, 1)</color>
+<texPath>Effect/Natsu_A/C/Beam_3</texPath>
+<drawSize>15.5</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Natsu_A_EX_Beam_4_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>GlowAnimated</shaderType>
+<color>(0.5, 0.5, 0.5, 1)</color>
+<texPath>Effect/Natsu_A/C/Beam_4</texPath>
+<drawSize>15.5</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Natsu_A_EX_Beam_5_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>0.30</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>GlowAnimated</shaderType>
+<color>(0.5, 0.5, 0.5, 1)</color>
+<texPath>Effect/Natsu_A/C/Beam_5</texPath>
+<drawSize>15.5</drawSize>
+<shaderParameters>
+<_NumFrames>9</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Natsu_A_EX_Star_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>5.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Natsu_A/A/Natsu_2</texPath>
+<drawSize>(7,7)</drawSize>
+<shaderParameters>
+<_NumFrames>1</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Natsu_A_EX_EX_1_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteLow</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Natsu_A/D/Natsu_EX_1</texPath>
+<drawSize>(23.54,23.54)</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Natsu_A_EX_EX_2_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteLow</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Natsu_A/D/Natsu_EX_2</texPath>
+<drawSize>(23.54,23.54)</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Natsu_A_EX_EX_3_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteLow</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Natsu_A/D/Natsu_EX_3</texPath>
+<drawSize>(23.54,23.54)</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Natsu_A_EX_EX_4_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteLow</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Natsu_A/D/Natsu_EX_4</texPath>
+<drawSize>(23.54,23.54)</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Natsu_A_EX_EX_5_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteLow</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Natsu_A/D/Natsu_EX_5</texPath>
+<drawSize>(23.54,23.54)</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Natsu_A_EX_EX_6_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteLow</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>0.70</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Natsu_A/D/Natsu_EX_6</texPath>
+<drawSize>(23.54,23.54)</drawSize>
+<shaderParameters>
+<_NumFrames>21</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<!-- ================= 两层同时起播 =================
+     光柱 0 tick，星芒 0 tick（落在光柱顶端，+9 格）
+     光环 6 段：0 / 60 / 120 / 180 / 240 / 300 tick（每段 1.00 秒）
+     底层 5 段：0 / 60 / 120 / 180 / 240 tick（每段 1.00 秒）
+     总长 342 tick = 5.70 秒（底层 282 tick = 4.70 秒先结束，与素材长度差一致） -->
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Natsu_A_EX_Drum_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>5.70</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Natsu_A/E/Drum_Single</texPath>
+<drawSize>4</drawSize>
+<shaderParameters>
+<_NumFrames>1</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Natsu_A_EX_LoopRing_Pulse_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteLow</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>30.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Natsu_A/F/Ring_Static</texPath>
+<drawSize>(25.71,25.71)</drawSize>
+<shaderParameters>
+<_NumFrames>1</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Natsu_A_EX_LoopRing_Infinity_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteLow</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Natsu_A/F/Ring_Infinity</texPath>
+<drawSize>(17.57,17.57)</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<EffecterDef>
+<defName>BANW_Natsu_A_Ef_EX_Warmup</defName>
+<children>
+      <li>
+        <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
+        <soundDef>Natsu_A_Cutin_02</soundDef>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
+        <soundDef>Natsu_A_Ex_Buff_Start</soundDef>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Natsu_A_EX_Beam_1_Mote</moteDef>
+        <initialDelayTicks>1</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 1,1)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Natsu_A_EX_Beam_2_Mote</moteDef>
+        <initialDelayTicks>61</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 1,1)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Natsu_A_EX_Beam_3_Mote</moteDef>
+        <initialDelayTicks>121</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 1,1)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Natsu_A_EX_Beam_4_Mote</moteDef>
+        <initialDelayTicks>181</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 1,1)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Natsu_A_EX_Beam_5_Mote</moteDef>
+        <initialDelayTicks>241</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 1,1)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <moteDef>BAWN_Natsu_A_EX_Star_Mote</moteDef>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 1,7)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <moteDef>BAWN_Natsu_A_EX_EX_1_Mote</moteDef>
+        <ticksBetweenMotes>0</ticksBetweenMotes>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 0, 0)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Natsu_A_EX_EX_2_Mote</moteDef>
+        <initialDelayTicks>60</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 0, 0)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Natsu_A_EX_EX_3_Mote</moteDef>
+        <initialDelayTicks>120</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 0, 0)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Natsu_A_EX_EX_4_Mote</moteDef>
+        <initialDelayTicks>180</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 0, 0)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Natsu_A_EX_EX_5_Mote</moteDef>
+        <initialDelayTicks>240</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 0, 0)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Natsu_A_EX_EX_6_Mote</moteDef>
+        <initialDelayTicks>300</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 0, 0)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <moteDef>BAWN_Natsu_A_EX_Drum_Mote</moteDef>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 0,-0.2)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+</children>
+</EffecterDef>
+
+<!-- 光环循环：Hediff 挂载，随角色移动。每 60 tick 生成一批，与 1 秒寿命首尾相接 -->
+<EffecterDef>
+<defName>BANW_Natsu_A_Ef_EX_Loop</defName>
+<children>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
+        <moteDef>BAWN_Natsu_A_EX_LoopRing_Pulse_Mote</moteDef>
+        <ticksBetweenMotes>1800</ticksBetweenMotes>
+        <initialDelayTicks>0</initialDelayTicks>
+        <positionRadius>0</positionRadius>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 0, 0)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
+        <moteDef>BAWN_Natsu_A_EX_LoopRing_Infinity_Mote</moteDef>
+        <ticksBetweenMotes>120</ticksBetweenMotes>
+        <initialDelayTicks>30</initialDelayTicks>
+        <positionRadius>0</positionRadius>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 0, 0)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+</children>
+</EffecterDef>
+</Defs>

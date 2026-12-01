@@ -557,6 +557,87 @@
   </ThingDef>
 
   <ThingDef ParentName="BANC_BaseHumanMakeableGun">
+    <defName>BANC_Natsu_A</defName>
+    <label>光之彼岸</label>
+    <description>夏的冲锋枪。用于处理仅凭思考无法解决的问题时的「最终手段」。但在这复杂的现代社会中，有时也会有需要超越这把枪的解决方案……</description>
+    <graphicData>
+      <texPath>Weapon/Sany/Natsu</texPath><!--贴图路径：复用老夏的枪械贴图-->
+      <graphicClass>Graphic_Single</graphicClass><!--贴图-->
+      <drawSize>0.7</drawSize><!--贴图大小-->
+    </graphicData>
+    <weaponTags>
+      <li>SimpleGun</li>
+      <li>Autopistol</li>
+      <li>BANC_Natsu_A</li><!--武器Tag-->
+    </weaponTags>
+    <weaponClasses>
+    <li>RangedLight</li>
+    </weaponClasses>
+    <equippedAngleOffset>45</equippedAngleOffset><!--持枪角度-->
+    <soundInteract>BANW_Wp_SMG_De</soundInteract><!--装备音效-->
+    <statBases>
+      <WorkToMake>80000</WorkToMake><!--制作时间-->
+      <Mass>1.4</Mass><!--重量-->
+      <AccuracyTouch>1</AccuracyTouch><!--贴近-->
+      <AccuracyShort>1</AccuracyShort><!--近-->
+      <AccuracyMedium>0.8</AccuracyMedium><!--中-->
+      <AccuracyLong>0.6</AccuracyLong><!--远-->
+      <RangedWeapon_Cooldown>0.7</RangedWeapon_Cooldown><!--冷却时间-->
+    </statBases>
+    <equippedStatOffsets>
+     <!-- <SocialImpact>-0.35</SocialImpact>-->
+    </equippedStatOffsets>
+    <costList>
+      <Steel>1</Steel><!--材料-->
+    </costList>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>8</Crafting><!--需要的手工-->
+      </skillRequirements>
+      <displayPriority>440</displayPriority><!--优先级-->
+    </recipeMaker>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>BANC_Bullet_Natsu_A</defaultProjectile><!--子弹-->
+        <burstShotCount>3</burstShotCount><!--连射次数-->
+        <warmupTime>1.5</warmupTime><!--瞄准时间-->
+        <ticksBetweenBurstShots>4</ticksBetweenBurstShots><!--射速-->
+        <range>22.9</range><!--射距-->
+        <soundCast>BANW_Wp_SMG_At</soundCast><!--射击音效-->
+        <soundCastTail>GunTail_Light</soundCastTail><!--收尾音效-->
+        <muzzleFlashScale>9</muzzleFlashScale><!--枪口闪光大小-->
+      </li>
+    </verbs>
+    <comps>
+      <li Class="ChezhouLib.Comp.CompProperties_KindLocked">
+        <requiredPawnKindDefName>
+          <li>BANW_Natsu_A</li>
+        </requiredPawnKindDefName>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>BANC_Bullet_Natsu_A</defName>
+    <label>光之彼岸子弹</label>
+    <projectile>
+      <damageDef>BANC_Damage_baofa</damageDef><!--子弹伤害类型：爆发-->
+      <damageAmountBase>6</damageAmountBase><!--每发伤害-->
+      <stoppingPower>0.5</stoppingPower><!--抑制-->
+      <armorPenetrationBase>0.1</armorPenetrationBase><!--穿透-->
+      <speed>70</speed><!--子弹速度-->
+    </projectile>
+    <graphicData>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2</drawSize>
+      <texPath>Projectile/Bullet_Natsu</texPath><!--弹道贴图：复用老夏-->
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="BANC_BaseHumanMakeableGun">
     <defName>BANC_Reisa</defName>
     <label>Shooting☆Star</label>
     <description>玲纱宝贵的霰弹枪。彰显个性的枪身不管是谁都能一眼认出这是玲纱的枪。 在那可爱的外表下，隐隐能看出那跨越无数战场的痕迹。</description>

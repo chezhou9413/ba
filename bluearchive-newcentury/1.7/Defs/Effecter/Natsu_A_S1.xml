@@ -1,0 +1,140 @@
+
+<Defs>
+<!-- 夏(乐队) 普通技能「筹备＆管理」施法特效。
+     用户提供的三段按 1 → 2 → 3 顺序播放（不是叠加）：
+       1.png  8190x273  30 帧 = 1.00s  粉环由小点扩张展开
+       2.png  8190x273  30 帧 = 1.00s  十字光芒盛放
+       3.png  8190x390  21 帧 = 0.70s  光晕包裹汉堡后消散
+     总长 81 帧 / 30fps = 2.70 秒，段间用 initialDelayTicks 首尾相接：0 / 30 / 60 tick。
+     按要求：不写 <color> 字段。 -->
+
+<!-- ===== 第 1 段：粉环展开 ===== -->
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Natsu_A_S1_1_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Natsu_A/E/Natsu_S1_S1</texPath>
+<drawSize>(3.6,3.6)</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<!-- ===== 第 2 段：十字光芒盛放 ===== -->
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Natsu_A_S1_2_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Natsu_A/E/Natsu_S1_S2</texPath>
+<drawSize>(3.6,3.6)</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<!-- ===== 第 3 段：光晕收尾消散（21 帧 = 0.70 秒） ===== -->
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Natsu_A_S1_3_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>0.70</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Natsu_A/E/Natsu_S1_S3</texPath>
+<drawSize>(3.6,3.6)</drawSize>
+<shaderParameters>
+<_NumFrames>21</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<!-- ===== 按 1 → 2 → 3 顺序播放，0 / 30 / 60 tick 首尾相接 ===== -->
+<EffecterDef>
+<defName>BANW_Natsu_A_Ef_S1</defName>
+<children>
+      <!-- 起手音效：官方 ch0221 SFX_CH0221_Public_Cast（2.66s），与 S1 特效同时开播；
+           语音 Natsu_A_CommonSkill_Voice 的第二句到 2.70s 才起，两者错开不抢。 -->
+      <li>
+        <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
+        <soundDef>Natsu_A_Skill_Cast</soundDef>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <moteDef>BAWN_Natsu_A_S1_1_Mote</moteDef>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 2.0, 2)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Natsu_A_S1_2_Mote</moteDef>
+        <initialDelayTicks>60</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 2.0, 2)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Natsu_A_S1_3_Mote</moteDef>
+        <initialDelayTicks>120</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 2.0, 2)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+</children>
+</EffecterDef>
+</Defs>

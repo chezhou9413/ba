@@ -4,6 +4,14 @@
     <defName>SR_StopMaintenance</defName>
     <label>碧蓝档案新世界公测公告2.2</label>
     <description>碧蓝档案新世界超级超级大更新，这次版本修复了非常多的代码问题！详细请看公告！
+&lt;color=#66FFFF&gt;11月11日更新公告：&lt;/color&gt;
+新增女仆桃，绿，柚子，音葵
+&lt;color=#66FFFF&gt;11月11日更新公告：&lt;/color&gt;
+新增夏(乐队)
+修改凯伊的子技能和普通技能的技能描述
+修复了技能描述错误
+修复了花子，凌音，玲美(魔法)导致的红字bug
+夏莱剧本开局新增5本紫书
 &lt;color=#66FFFF&gt;11月4日更新公告：&lt;/color&gt;
 新增 FES 角色： 星野(临战)，尼禄(制服)，白子(恐怖)，
 新增所有FES角色的ex技能
@@ -288,6 +296,6 @@ Performance Optimizer不兼容的bug已经修复
 加强帽子的攻击力
 加强了鞋子的护甲值，移动速度
 削弱手套的精准和攻速</description>
-    <key>2026001104</key>
+    <key>2026001111</key>
   </BANWlLib.Announcements.UpdateAnnouncementDef>
 </Defs>

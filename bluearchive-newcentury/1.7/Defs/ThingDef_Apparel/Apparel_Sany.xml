@@ -161,6 +161,29 @@
             </tags>
         </apparel>
     </ThingDef>
+    <!-- 夏(乐队)的乐队服，不与老夏共用，避免换装互相覆盖。 -->
+    <ThingDef ParentName="BANW_Apparel_Base">
+        <defName>BANW_Body_Natsu_A</defName>
+        <label>夏(乐队)的衣服</label>
+        <description>夏(乐队)的衣服</description>
+        <graphicData>
+            <texPath>Pawns/General/Apparel_Generic</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <apparel>
+            <wornGraphicPath>Pawns/Sany/Natsu_A/Apparel/Natsu_A_Apparel</wornGraphicPath>
+            <bodyPartGroups>
+                <li>Torso</li>
+            </bodyPartGroups>
+            <layers>
+                <li>Middle</li>
+            </layers>
+            <tags>
+                <li>BANW_Body_Natsu_A</li>
+                <li>BANW_Body</li>
+            </tags>
+        </apparel>
+    </ThingDef>
     <ThingDef ParentName="BANC_Apparel_Shields">
         <defName>BANW_Body_Natsu_D</defName>
         <label>夏的防爆盾牌</label>

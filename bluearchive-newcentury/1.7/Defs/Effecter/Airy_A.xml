@@ -1,0 +1,497 @@
+﻿
+<Defs>
+<!-- Airy_A（爱莉）EX「幸福♪旋律」施法特效。
+     素材分两层，着色器按图片通道区分（这是关键）：
+       光柱层 Beam_1..5：RGB 黑底图（无 alpha），必须 GlowAnimated 加色混合，黑底才会被吃掉
+       光环层 Ring_1..5：RGBA 带透明通道，用 TransparentAnimated
+
+     分段顺序严格按用户编号 1..10（_FramesPerSec 固定 30，solidTime = 帧数 / 30）：
+       光环  Ring_1..5 <- 编号 1,2,3,4,5 = 30+30+30+30+15 = 135 帧 = 4.50 秒
+       光柱  Beam_1..5 <- 编号 6,7,8,9,10 = 30+30+30+30+9  = 129 帧 = 4.30 秒
+     引擎按 _AgeSecs * _FramesPerSec 取帧号（% _NumFrames），
+     所以 solidTime 必须精确等于 帧数/30，否则会提前消失或循环跳帧。 -->
+
+<!-- ================= 光柱层（GlowAnimated，黑底加色） ================= -->
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Airy_A_EX_Beam_1_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>GlowAnimated</shaderType>
+        <color>(0.5, 0.5, 0.5, 1)</color>
+<texPath>Effect/Airy_A/Airy_A_Beam_1</texPath>
+<drawSize>15.5</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Airy_A_EX_Beam_2_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>GlowAnimated</shaderType>
+        <color>(0.5, 0.5, 0.5, 1)</color>
+<texPath>Effect/Airy_A/Airy_A_Beam_2</texPath>
+<drawSize>15.5</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Airy_A_EX_Beam_3_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>GlowAnimated</shaderType>
+        <color>(0.5, 0.5, 0.5, 1)</color>
+<texPath>Effect/Airy_A/Airy_A_Beam_3</texPath>
+<drawSize>15.5</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Airy_A_EX_Beam_4_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>GlowAnimated</shaderType>
+        <color>(0.5, 0.5, 0.5, 1)</color>
+<texPath>Effect/Airy_A/Airy_A_Beam_4</texPath>
+<drawSize>15.5</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Airy_A_EX_Beam_5_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>0.30</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>GlowAnimated</shaderType>
+        <color>(0.5, 0.5, 0.5, 1)</color>
+<texPath>Effect/Airy_A/Airy_A_Beam_5</texPath>
+<drawSize>15.5</drawSize>
+<shaderParameters>
+<_NumFrames>9</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<!-- ================= 光环层（RGBA，普通透明） ================= -->
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Airy_A_EX_Ring_1_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteLow</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Airy_A/Airy_A_Ring_1</texPath>
+<drawSize>(10.0,10.0)</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Airy_A_EX_Ring_2_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteLow</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Airy_A/Airy_A_Ring_2</texPath>
+<drawSize>(10.0,10.0)</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Airy_A_EX_Ring_3_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteLow</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Airy_A/Airy_A_Ring_3</texPath>
+<drawSize>(10.0,10.0)</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Airy_A_EX_Ring_4_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteLow</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>1.00</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Airy_A/Airy_A_Ring_4</texPath>
+<drawSize>(10.0,10.0)</drawSize>
+<shaderParameters>
+<_NumFrames>30</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Airy_A_EX_Ring_5_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteLow</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>0.50</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>TransparentAnimated</shaderType>
+<texPath>Effect/Airy_A/Airy_A_Ring_5</texPath>
+<drawSize>(10.0,10.0)</drawSize>
+<shaderParameters>
+<_NumFrames>15</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<!-- ================= 钢琴与星星（单图静态） ================= -->
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Airy_A_EX_Piano_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>4.30</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<texPath>Effect/Airy_A/Airy_A_Piano</texPath>
+<drawSize>5</drawSize>
+<shaderParameters>
+<_NumFrames>1</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<ThingDef ParentName="MoteBase">
+<defName>BAWN_Airy_A_EX_Star_Mote</defName>
+<thingClass>MoteAttached</thingClass>
+<altitudeLayer>MoteOverhead</altitudeLayer>
+<drawOffscreen>true</drawOffscreen>
+<mote>
+<fadeInTime>0.0</fadeInTime>
+<solidTime>4.30</solidTime>
+<fadeOutTime>0.0</fadeOutTime>
+</mote>
+<graphicData>
+<graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+<shaderType>Transparent</shaderType>
+<texPath>Effect/Airy_A/Airy_A_Star</texPath>
+<drawSize>(7,7)</drawSize>
+<shaderParameters>
+<_NumFrames>1</_NumFrames>
+<_FramesPerSec>30</_FramesPerSec>
+</shaderParameters>
+</graphicData>
+</ThingDef>
+
+<!-- ================= 组装 =================
+     光柱 5 段：0 / 60 / 120 / 180 / 240 tick（各 1.00 秒，末段 9 帧 = 0.30 秒）
+     光环 5 段：0 / 60 / 120 / 180 / 240 tick（各 1.00 秒，末段 15 帧 = 0.50 秒）
+     钢琴与星星全程在 0 tick 起、solidTime 拉满 4.30 秒
+     星星落在光柱顶端：drawSize 高 15.5 格 → 偏移 +7 格（与乐队夏 EX 同值） -->
+<EffecterDef>
+<defName>BANW_Airy_A_Ef_EX</defName>
+<children>
+      <li>
+        <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
+        <soundDef>Airy_A_Cutin_02</soundDef>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
+        <soundDef>Airy_A_Ex_Buff</soundDef>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Airy_A_EX_Beam_1_Mote</moteDef>
+        <initialDelayTicks>1</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 1, 1)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Airy_A_EX_Beam_2_Mote</moteDef>
+        <initialDelayTicks>61</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 1, 1)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Airy_A_EX_Beam_3_Mote</moteDef>
+        <initialDelayTicks>121</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 1, 1)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Airy_A_EX_Beam_4_Mote</moteDef>
+        <initialDelayTicks>181</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 1, 1)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Airy_A_EX_Beam_5_Mote</moteDef>
+        <initialDelayTicks>241</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 1, 1)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <moteDef>BAWN_Airy_A_EX_Ring_1_Mote</moteDef>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 0, 0)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Airy_A_EX_Ring_2_Mote</moteDef>
+        <initialDelayTicks>60</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 0, 0)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Airy_A_EX_Ring_3_Mote</moteDef>
+        <initialDelayTicks>120</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 0, 0)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Airy_A_EX_Ring_4_Mote</moteDef>
+        <initialDelayTicks>180</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 0, 0)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <moteDef>BAWN_Airy_A_EX_Ring_5_Mote</moteDef>
+        <initialDelayTicks>240</initialDelayTicks>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 0, 0)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <moteDef>BAWN_Airy_A_EX_Piano_Mote</moteDef>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 0, -0.2)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <moteDef>BAWN_Airy_A_EX_Star_Mote</moteDef>
+        <scale>1</scale>
+        <rotation>0</rotation>
+        <rotationRate>0</rotationRate>
+        <burstCount>1</burstCount>
+        <positionOffset>(0, 1, 7)</positionOffset>
+        <angle>0</angle>
+        <fleckUsesAngleForVelocity>false</fleckUsesAngleForVelocity>
+        <spawnLocType>OnSource</spawnLocType>
+        <speed>0</speed>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <absoluteAngle>true</absoluteAngle>
+      </li>
+</children>
+</EffecterDef>
+</Defs>

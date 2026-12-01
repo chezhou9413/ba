@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <PawnKindDef ParentName="BANW_BasePawn">
+    <defName>BANW_Midori_A</defName>
+    <label>-绿(女仆)-</label>
+    <race>BANW_KivotosStudent</race>
+    <combatPower>100</combatPower>
+    <isFighter>true</isFighter>
+    <defaultFactionType>PlayerColony</defaultFactionType>
+    <startingHediffs>
+      <li>
+        <def>BANW_LevelTrait</def>
+        <severity>0.001</severity>
+      </li>
+    </startingHediffs>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>BANW_BackstoryMillennium</li>
+          <li>BANW_BackstoryMidoriA</li>
+        </categories>
+      </li>
+    </backstoryFiltersOverride>
+    <weaponMoney>9999~9999</weaponMoney>
+    <minGenerationAge>15</minGenerationAge>
+    <maxGenerationAge>17</maxGenerationAge>
+    <weaponTags>
+      <li>BANC_Midori_A</li>
+    </weaponTags>
+    <apparelRequired Inherit="False">
+      <li>BANW_Body_Midori_A</li>
+    </apparelRequired>
+    <forcedHair>Bald</forcedHair>
+    <skills>
+      <li><skill>Shooting</skill><range>10~15</range></li>
+      <li><skill>Melee</skill><range>6~10</range></li>
+      <li><skill>Construction</skill><range>6~10</range></li>
+      <li><skill>Mining</skill><range>6~10</range></li>
+      <li><skill>Plants</skill><range>6</range></li>
+      <li><skill>Animals</skill><range>6</range></li>
+      <li><skill>Social</skill><range>6</range></li>
+      <li><skill>Intellectual</skill><range>8~12</range></li>
+    </skills>
+    <forcedTraits>
+      <BAWC_TraitDef_Attack>0</BAWC_TraitDef_Attack>
+      <BAWC_TraitDef_zhendong>0</BAWC_TraitDef_zhendong>
+      <BAWC_TraitDef_qing>0</BAWC_TraitDef_qing>
+      <BAWC_TraitDef_Midori_A_A>0</BAWC_TraitDef_Midori_A_A>
+      <BAWC_TraitDef_Midori_A_B>0</BAWC_TraitDef_Midori_A_B>
+    </forcedTraits>
+    <modExtensions>
+      <li Class="BANWlLib.WeaponRestrictions.WeaponWhitelistKindExtension">
+        <allowedWeapons>
+          <li>BANC_Midori_A</li>
+        </allowedWeapons>
+      </li>
+      <li Class="BANWlLib.BattleSystem.BattleBaseStatExtension">
+        <damageType>Vibration</damageType>
+        <defenseType>Explosion</defenseType>
+        <initialHealth>2.24</initialHealth>
+        <attackFlat>0</attackFlat>
+        <attackPercent>0</attackPercent>
+        <initialHeal>140</initialHeal>
+        <healReceivedMultiplierOffset>0</healReceivedMultiplierOffset>
+        <exSkillMultiplierOffset>0</exSkillMultiplierOffset>
+      </li>
+      <li Class="BANWlLib.BattleSystem.BattleStarGrowthExtension">
+        <healthPercent>
+          <starValues><li>0</li><li>0.08</li><li>0.16</li><li>0.25</li><li>0.35</li></starValues>
+        </healthPercent>
+        <attackPercent>
+          <starValues><li>0</li><li>0.12</li><li>0.25</li><li>0.35</li><li>0.50</li></starValues>
+        </attackPercent>
+        <healPercent>
+          <starValues><li>0</li><li>0.1</li><li>0.2</li><li>0.3</li><li>0.45</li></starValues>
+        </healPercent>
+      </li>
+      <li Class="BANWlLib.PawnProgressBarKindExtension">
+        <starInterval>0.5</starInterval>
+        <showProgressBar>false</showProgressBar>
+        <starProgressRatios><li>0.0</li><li>0.09</li><li>0.33</li><li>0.63</li><li>1.0</li></starProgressRatios>
+        <starSize>28</starSize>
+        <starTexturePath>UI/StarIcon</starTexturePath>
+        <initialExperience>110</initialExperience>
+        <starUpEffects><li>BANW_Effecter_B</li></starUpEffects>
+        <levelUpEffects><li>BANW_Effecter_LevelUp</li></levelUpEffects>
+          <starUpSounds>
+          <li>Midori_A_levelup_A</li>
+          <li>Midori_A_levelup_B</li>
+          <li>Midori_A_levelup_C</li>
+          <li>Midori_A_levelup_D</li>
+          </starUpSounds>
+          <levelUpSounds>
+          <li>Midori_A_levelup_A</li>
+          <li>Midori_A_levelup_B</li>
+          <li>Midori_A_levelup_C</li>
+          <li>Midori_A_levelup_D</li>
+          </levelUpSounds>
+      </li>
+      <li Class="ChezhouLib.Extension.kindRule">
+        <kindName>绿</kindName>
+        <kindDesName>才羽 绿</kindDesName>
+        <Gender>Female</Gender>
+        <kindAge>15</kindAge>
+      </li>
+      <li Class="ChezhouLib.HAR.Extension.kindRuleHAR">
+        <bodyAddonRules>
+          <li><BodyAddonName>KivotosStudent_halo</BodyAddonName><ReplacePath>Pawns/Millennium/Midori_A/Halo/Midori_A_Halo</ReplacePath></li>
+          <li><BodyAddonName>KivotosStudent_head</BodyAddonName><ReplacePath>Pawns/Millennium/Midori_A/Head/Midori_A_Head</ReplacePath></li>
+          <li><BodyAddonName>KivotosStudent_Body</BodyAddonName><ReplacePath>Pawns/Millennium/Midori_A/Body/Midori_A_Body</ReplacePath></li>
+          <li><BodyAddonName>KivotosStudent_hairfront</BodyAddonName><ReplacePath>Pawns/Millennium/Midori_A/Hair/Midori_A_FrontHair</ReplacePath></li>
+          <li><BodyAddonName>KivotosStudent_hairback</BodyAddonName><ReplacePath>Pawns/Millennium/Midori_A/Hair/Midori_A_BackHair</ReplacePath></li>
+        </bodyAddonRules>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+
+  <TraitDef>
+    <defName>BAWC_TraitDef_Midori_A_A</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>&lt;color=#FF7F50&gt;机会难得，选绿色&lt;/color&gt;</label>
+        <description>被动技能:对自身造成攻速增加26%</description>
+        <marketValueFactorOffset>1</marketValueFactorOffset>
+        <statOffsets>
+          <Muice_RangedAimingTimeFactor>-0.13</Muice_RangedAimingTimeFactor>
+          <RangedCooldownFactor>-0.13</RangedCooldownFactor>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+  <TraitDef>
+    <defName>BAWC_TraitDef_Midori_A_B</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>&lt;color=#FF7F50&gt;刷新最高分&lt;/color&gt;</label>
+        <description>子技能:对自身造成暴击值增加57%</description>
+        <marketValueFactorOffset>1</marketValueFactorOffset>
+        <statOffsets>
+          <BANW_CriticalChance>0.57</BANW_CriticalChance>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+</Defs>
