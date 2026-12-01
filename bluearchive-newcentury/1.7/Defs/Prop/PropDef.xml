@@ -1362,177 +1362,56 @@
     <defName>BANW_Kazusa_A_Proplevel</defName>
     <label>和纱(乐队)的神明文字</label>
     <description>一种神秘的文字，蕴含着未知的力量。可以用来给学生升星</description>
-
-    <graphicData>
-      <texPath>Prop/Proplevel/Kazusa_A</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.0</drawSize>
-    </graphicData>
-
-    <comps>
-      
-      <li Class="CompProperties_Usable">
-        <useJob>UseItem</useJob>
-        <useLabel>使用和纱(乐队)的神明文字</useLabel>
-        <useDuration>60</useDuration>
-      </li>
-      
-      <li Class="BANWlLib.CompProperties_UseEffectUpdateCustomInt">
-        <updateValue>1</updateValue>
-        <Race>BANW_Kazusa_A</Race>
-        <checkMaxLimit>true</checkMaxLimit>
-        <checkMinLimit>true</checkMinLimit>
-        <batchUseCount>
-          <li>5</li>
-          <li>10</li>
-          <li>20</li>
-          <li>50</li>
-          <li>100</li>
-          <li>150</li>
-        </batchUseCount>
-      </li>
-    </comps>
-  </ThingDef>
+    <iconPath>Common/Textures/Prop/Proplevel/Kazusa_A</iconPath>
+    <category>Eleph</category>
+    <frame>Purple</frame>
+    <student>BANW_Kazusa_A</student>
+  </BANWlLib.Warehouse.WarehouseItemDef>
   <!-- ==== NewStudents proplevel begin (do not edit) ==== -->
   <BANWlLib.Warehouse.WarehouseItemDef>
     <defName>BANW_Otogi_Proplevel</defName>
     <label>音葵的神明文字</label>
     <description>一种神秘的文字，蕴含着未知的力量。可以用来给学生升星</description>
-    <graphicData>
-      <texPath>Prop/Proplevel/Otogi</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.0</drawSize>
-    </graphicData>
-    <comps>
-      <li Class="CompProperties_Usable">
-        <useJob>UseItem</useJob>
-        <useLabel>使用音葵的神明文字</useLabel>
-        <useDuration>60</useDuration>
-      </li>
-      <li Class="BANWlLib.CompProperties_UseEffectUpdateCustomInt">
-        <updateValue>1</updateValue>
-        <Race>BANW_Otogi</Race>
-        <checkMaxLimit>true</checkMaxLimit>
-        <checkMinLimit>true</checkMinLimit>
-        <batchUseCount>
-          <li>1</li>
-          <li>10</li>
-          <li>100</li>
-        </batchUseCount>
-      </li>
-    </comps>
-  </ThingDef>
+    <iconPath>Common/Textures/Prop/Proplevel/Otogi</iconPath>
+    <category>Eleph</category>
+    <frame>Purple</frame>
+    <student>BANW_Otogi</student>
+  </BANWlLib.Warehouse.WarehouseItemDef>
+  <BANWlLib.Warehouse.WarehouseItemDef>
+    <defName>BANW_Arisu_A_Proplevel</defName>
+    <label>爱丽丝(女仆)的神明文字</label>
+    <description>一种神秘的文字，蕴含着未知的力量。可以用来给学生升星</description>
+    <iconPath>Common/Textures/Prop/Proplevel/Arisu_A</iconPath>
+    <category>Eleph</category>
+    <frame>Purple</frame>
+    <student>BANW_Arisu_A</student>
+  </BANWlLib.Warehouse.WarehouseItemDef>
   <BANWlLib.Warehouse.WarehouseItemDef>
     <defName>BANW_Midori_A_Proplevel</defName>
     <label>绿(女仆)的神明文字</label>
     <description>一种神秘的文字，蕴含着未知的力量。可以用来给学生升星</description>
-    <graphicData>
-      <texPath>Prop/Proplevel/Midori_A</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.0</drawSize>
-    </graphicData>
-    <comps>
-      <li Class="CompProperties_Usable">
-        <useJob>UseItem</useJob>
-        <useLabel>使用绿(女仆)的神明文字</useLabel>
-        <useDuration>60</useDuration>
-      </li>
-      <li Class="BANWlLib.CompProperties_UseEffectUpdateCustomInt">
-        <updateValue>1</updateValue>
-        <Race>BANW_Midori_A</Race>
-        <checkMaxLimit>true</checkMaxLimit>
-        <checkMinLimit>true</checkMinLimit>
-        <batchUseCount>
-          <li>1</li>
-          <li>10</li>
-          <li>100</li>
-        </batchUseCount>
-      </li>
-    </comps>
-  </ThingDef>
-  <ThingDef ParentName="BANW_Proplevel">
+    <iconPath>Common/Textures/Prop/Proplevel/Midori_A</iconPath>
+    <category>Eleph</category>
+    <frame>Purple</frame>
+    <student>BANW_Midori_A</student>
+  </BANWlLib.Warehouse.WarehouseItemDef>
+  <BANWlLib.Warehouse.WarehouseItemDef>
     <defName>BANW_Momoi_A_Proplevel</defName>
     <label>桃(女仆)的神明文字</label>
     <description>一种神秘的文字，蕴含着未知的力量。可以用来给学生升星</description>
-    <graphicData>
-      <texPath>Prop/Proplevel/Momoi_A</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.0</drawSize>
-    </graphicData>
-    <comps>
-      <li Class="CompProperties_Usable">
-        <useJob>UseItem</useJob>
-        <useLabel>使用桃(女仆)的神明文字</useLabel>
-        <useDuration>60</useDuration>
-      </li>
-      <li Class="BANWlLib.CompProperties_UseEffectUpdateCustomInt">
-        <updateValue>1</updateValue>
-        <Race>BANW_Momoi_A</Race>
-        <checkMaxLimit>true</checkMaxLimit>
-        <checkMinLimit>true</checkMinLimit>
-        <batchUseCount>
-          <li>1</li>
-          <li>10</li>
-          <li>100</li>
-        </batchUseCount>
-      </li>
-    </comps>
-  </ThingDef>
-  <ThingDef ParentName="BANW_Proplevel">
+    <iconPath>Common/Textures/Prop/Proplevel/Momoi_A</iconPath>
+    <category>Eleph</category>
+    <frame>Purple</frame>
+    <student>BANW_Momoi_A</student>
+  </BANWlLib.Warehouse.WarehouseItemDef>
+  <BANWlLib.Warehouse.WarehouseItemDef>
     <defName>BANW_Yuzu_A_Proplevel</defName>
     <label>柚子(女仆)的神明文字</label>
     <description>一种神秘的文字，蕴含着未知的力量。可以用来给学生升星</description>
-    <graphicData>
-      <texPath>Prop/Proplevel/Yuzu_A</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.0</drawSize>
-    </graphicData>
-    <comps>
-      <li Class="CompProperties_Usable">
-        <useJob>UseItem</useJob>
-        <useLabel>使用柚子(女仆)的神明文字</useLabel>
-        <useDuration>60</useDuration>
-      </li>
-      <li Class="BANWlLib.CompProperties_UseEffectUpdateCustomInt">
-        <updateValue>1</updateValue>
-        <Race>BANW_Yuzu_A</Race>
-        <checkMaxLimit>true</checkMaxLimit>
-        <checkMinLimit>true</checkMinLimit>
-        <batchUseCount>
-          <li>1</li>
-          <li>10</li>
-          <li>100</li>
-        </batchUseCount>
-      </li>
-    </comps>
-  </ThingDef>
-  <ThingDef ParentName="BANW_Proplevel">
-    <defName>BANW_Arisu_A_Proplevel</defName>
-    <label>爱丽丝(女仆)的神明文字</label>
-    <description>一种神秘的文字，蕴含着未知的力量。可以用来给学生升星</description>
-    <graphicData>
-      <texPath>Prop/Proplevel/Arisu_A</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.0</drawSize>
-    </graphicData>
-    <comps>
-      <li Class="CompProperties_Usable">
-        <useJob>UseItem</useJob>
-        <useLabel>使用爱丽丝(女仆)的神明文字</useLabel>
-        <useDuration>60</useDuration>
-      </li>
-      <li Class="BANWlLib.CompProperties_UseEffectUpdateCustomInt">
-        <updateValue>1</updateValue>
-        <Race>BANW_Arisu_A</Race>
-        <checkMaxLimit>true</checkMaxLimit>
-        <checkMinLimit>true</checkMinLimit>
-        <batchUseCount>
-          <li>1</li>
-          <li>10</li>
-          <li>100</li>
-        </batchUseCount>
-      </li>
-    </comps>
-  </ThingDef>
+    <iconPath>Common/Textures/Prop/Proplevel/Yuzu_A</iconPath>
+    <category>Eleph</category>
+    <frame>Purple</frame>
+    <student>BANW_Yuzu_A</student>
+  </BANWlLib.Warehouse.WarehouseItemDef>
   <!-- ==== NewStudents proplevel end ==== -->
 </Defs>
