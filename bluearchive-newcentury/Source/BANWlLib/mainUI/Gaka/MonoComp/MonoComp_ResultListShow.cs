@@ -18,12 +18,12 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
         public Image Image;
         public GameObject CharacteShow;
         public GameObject ItemShow;
-        public Dictionary<ThingDef, int> goodThings = new Dictionary<ThingDef, int>();
+        public Dictionary<Warehouse.WarehouseItemDef, int> goodThings = new();
         //初始化抽卡结果卡片并启动展示动画。
         void Start()
         {
             GetComponentInParent<BANWlLib.mainUI.Initialization.BAGachaRenderOrder>().ConfigureResult(gameObject);
-            Dictionary<ThingDef, int> rewards = gacaData?.RewardItems;
+            var rewards = gacaData?.RewardItems;
             if (rewards != null)
             {
                 goodThings.AddRange(rewards);
@@ -67,13 +67,13 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
                 ItemShow.SetActive(true);
                 CharacteShow.SetActive(false);
 
-                foreach (KeyValuePair<ThingDef, int> entry in goodThings)
+                foreach (var entry in goodThings)
                 {
-                    ThingDef thing = entry.Key;
+                    var item = entry.Key;
                     int count = entry.Value;
 
                     ItemShow.transform.localScale = Vector3.zero;
-                    ItemShow.transform.Find("ItemIcon").GetComponent<Image>().sprite = RimWorldUISpriteUtil.GetSpriteFromThingDef(thing);
+                    Images.BAUIImageCache.SetImage(ItemShow.transform.Find("ItemIcon").GetComponent<Image>(), item.iconPath);
                     ItemShow.transform.Find("ItemCont").GetComponent<Engine.UI.Text>().text = "X" + count;
 
                     // 动画播放

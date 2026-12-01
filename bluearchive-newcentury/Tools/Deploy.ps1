@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $mod = Split-Path $PSScriptRoot -Parent
 if (Get-Process RimWorld,RimWorldWin64 -ErrorAction SilentlyContinue) { throw '请先关闭 RimWorld，部署不会自动结束游戏进程。' }
 if (!(Test-Path -LiteralPath (Join-Path $GameRoot 'Assembly-CSharp.dll'))) { throw '游戏目录无效。' }
-foreach ($file in @('1.7\Assemblies\BANWlLib.dll', '1.7\Data\RimUnity\catalog.json', '1.7\Textures\Ability\Icon\Airy\Airy_EX.png', '1.7\Textures\UI\StarIcon.png')) {
+foreach ($file in @('1.7\Assemblies\BANWlLib.dll', '1.7\Data\RimUnity\catalog.json', 'Common\Textures\Ability\Icon\Airy\Airy_EX.png', '1.7\Textures\UI\StarIcon.png')) {
     if (!(Test-Path -LiteralPath (Join-Path $mod $file))) { throw "缺少 1.7 构建产物：$file" }
 }
 $id = Get-Date -Format 'yyyyMMdd-HHmmss'
@@ -18,11 +18,14 @@ if (Test-Path -LiteralPath $stage) { throw '暂存目录已经存在。' }
 foreach ($folder in @('About', 'Common', 'Sounds', 'Docs')) {
     Copy-Item -LiteralPath (Join-Path $mod $folder) -Destination $stage -Recurse
 }
-foreach ($folder in @('Assemblies', 'Data', 'Defs', 'Languages', 'Patches', 'UI', 'Textures')) {
+foreach ($folder in @('Assemblies', 'Data', 'Defs', 'Languages', 'Patches', 'UI', 'UIAssets', 'Textures')) {
     $target = Join-Path $stage '1.7'
     [IO.Directory]::CreateDirectory($target) | Out-Null
     Copy-Item -LiteralPath (Join-Path $mod "1.7\$folder") -Destination $target -Recurse
 }
+#增量导出会留下编辑器使用的锁文件，游戏只读取资源清单和载荷。
+$exportLock = Join-Path $stage '1.7\Data\RimUnity\.export.lock'
+if (Test-Path -LiteralPath $exportLock -PathType Leaf) { Remove-Item -LiteralPath $exportLock }
 Copy-Item -LiteralPath (Join-Path $mod 'LoadFolders.xml') -Destination $stage
 if (Get-Process RimWorld,RimWorldWin64 -ErrorAction SilentlyContinue) { throw "游戏已启动，暂存保留在：$stage" }
 #替换前确认绝对路径，并保留原部署以便恢复。

@@ -3,6 +3,7 @@ using AssetBundle = BANWlLib.RimUnityMigration.BAUiAssets;
 using BANWlLib.BaDef;
 using BANWlLib.mainUI.pojo;
 using BANWlLib.uicreater.tool;
+using BANWlLib.Warehouse;
 using MyCoolMusicMod;
 using MyCoolMusicMod.MyCoolMusicMod;
 using newpro;
@@ -18,6 +19,7 @@ using Verse;
 
 namespace BANWlLib.mainUI.MonoComp
 {
+    //按商品份数结算仓库或地图上的货币与商品。
     public class pilianggoumai:MonoBehaviour
     {
         public shotData shotData;
@@ -37,16 +39,20 @@ namespace BANWlLib.mainUI.MonoComp
         public Engine.UI.Text totalText;
         //滑条
         public Slider Slider;
+        private WarehouseItemDef warehouseProduct;
+
+        //从商品条目绑定价格、预览和购买事件。
         void Start()
         {
             goodName = shotData.shot.ProductDefName;
+            warehouseProduct = WarehouseItemDef.Find(goodName);
             goodPrice = shotData.shot.CurrencyAmount;
             currency = shotData.shot.CurrencyDefName;
             goodAmount = shotData.shot.ProductAmount;
             this.transform.Find("pilianggoumai/shangpingname").GetComponent<Engine.UI.Text>().text = shotData.gameObject.transform.Find("title").GetComponent<Engine.UI.Text>().text;
-            this.transform.Find("pilianggoumai/goodback/good").GetComponent<Image>().sprite = shotData.gameObject.transform.Find("bodytitle").GetComponent<Image>().sprite;
-            this.transform.Find("pilianggoumai/buttommin2/huobiimage").GetComponent<Image>().sprite = shotData.gameObject.transform.Find("goumai/jiageback/shotimag").GetComponent<Image>().sprite;
-            this.transform.Find("pilianggoumai/buttommin1/huobiimage").GetComponent<Image>().sprite = shotData.gameObject.transform.Find("goumai/jiageback/shotimag").GetComponent<Image>().sprite;
+            imgcvT2d.SetImage(transform.Find("pilianggoumai/goodback/good").GetComponent<Image>(), shotData.ProductIcon);
+            imgcvT2d.SetImage(transform.Find("pilianggoumai/buttommin2/huobiimage").GetComponent<Image>(), shotData.CurrencyIcon);
+            imgcvT2d.SetImage(transform.Find("pilianggoumai/buttommin1/huobiimage").GetComponent<Image>(), shotData.CurrencyIcon);
             this.transform.Find("pilianggoumai/buttommin2/cont").GetComponent<Engine.UI.Text>().text = goodPrice.ToString();
             this.transform.Find("pilianggoumai/goodback").GetComponent<Image>().sprite = shotData.gameObject.transform.Find("pingzhi/" + shotData.shot.ProductQuality).GetComponent<Image>().sprite;
             amountText = this.transform.Find("pilianggoumai/goodback/cont").GetComponent<Engine.UI.Text>();
@@ -58,16 +64,31 @@ namespace BANWlLib.mainUI.MonoComp
             setCloseButtom();
             setBuyButtom();
         }
+        //用整数计算余额和商品容量，滑条只负责选择份数。
+        private int MaxUnits()
+        {
+            int room = int.MaxValue - (warehouseProduct == null ? 0 : WarehouseStock.Current.Count(warehouseProduct));
+            return Math.Min(ItemUtility.GetTotalItemCount(currency) / goodPrice, room / goodAmount);
+        }
+
+        //大额交易取整到实际可购买的份数，避免浮点显示超出库存。
+        private int SelectedUnits(int limit) => (int)Math.Min((double)Slider.value, limit);
+
+        //余额或仓库占用变化时，同步滑条范围与总价。
         void Update()
         {
-            amountText.text = "X"+Slider.value.ToString();
-            totalText.text = (goodPrice * Slider.value).ToString();
-            Slider.maxValue = (ItemUtility.GetTotalItemCount(currency) / goodPrice);
+            int limit = MaxUnits();
+            Slider.minValue = limit == 0 ? 0 : 1;
+            Slider.maxValue = limit;
+            int units = SelectedUnits(limit);
+            amountText.text = "X" + units;
+            totalText.text = (goodPrice * units).ToString();
             if (!UiMapData.isOpenShop) 
             {
                 GameObject.Destroy(this.gameObject);
             }
         }
+        //关闭按钮和取消按钮共用本次购买窗口。
         void setCloseButtom()
         {
             this.transform.Find("pilianggoumai/Close").GetComponent<Button>().onClick.AddListener(() =>
@@ -80,19 +101,30 @@ namespace BANWlLib.mainUI.MonoComp
             });
         }
 
+        //成功交付后刷新余额与商店条目。
         void setBuyButtom()
         {
             this.transform.Find("pilianggoumai/goumai").GetComponent<Button>().onClick.AddListener(() =>
             {
-                if (ItemUtility.GetTotalItemCount(currency) < goodPrice * Slider.value)
+                int limit = MaxUnits();
+                int units = SelectedUnits(limit);
+                if (units < 1 || Slider.value > (float)limit)
                 {
-                    BamessageUI.ShowBaMessageUI("购买失败", "当前所需货币数量已不够支持本次购买，请减少购买数量", "返回");
+                    BamessageUI.ShowBaMessageUI("购买失败", "余额或仓库可存数量不足。", "返回");
                     return;
                 }
-                int a = (int)(goodPrice * Slider.value);
-                ItemUtility.TryRemoveItem(currency, a);
-                ThingDef thing = DefDatabase<ThingDef>.GetNamed(goodName);
-                PawnDropHelper.DropProp(Find.CurrentMap, thing, (int)(Slider.value* goodAmount));
+                var physical = warehouseProduct == null ? DefDatabase<ThingDef>.GetNamed(goodName) : null;
+                int quantity = checked(units * goodAmount);
+                if (!ItemUtility.TryRemoveItem(currency, checked(units * goodPrice), () =>
+                {
+                    if (warehouseProduct == null) return PawnDropHelper.DropProp(Find.CurrentMap, physical, quantity) != null;
+                    WarehouseStock.Current.Add(warehouseProduct, quantity);
+                    return true;
+                }))
+                {
+                    BamessageUI.ShowBaMessageUI("购买失败", "余额不足或商品无法交付。", "返回");
+                    return;
+                }
                 LoopBGMManager.playEffAudio("shotgoumai");
                 ShopEvents.RaiseRefresh();
                 GameObject.Destroy(this.gameObject);

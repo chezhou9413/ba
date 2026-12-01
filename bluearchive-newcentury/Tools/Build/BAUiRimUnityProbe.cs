@@ -15,11 +15,39 @@ using Object = UnityEngine.Object;
 public static class BAUiRimUnityProbe
 {
     private const string Mod = "E:/RimModDev/bluearchive-newcentury/bluearchive-newcentury";
+    private const string WarehouseCellGuid = "7d8c5f9bf6371df448dbe0576f98b075";
     private static readonly BindingFlags Internal = BindingFlags.Static | BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
     private static readonly List<object> Results = new List<object>();
     private static readonly List<object> Issues = new List<object>();
     private static readonly Dictionary<string, int> Types = new Dictionary<string, int>();
     private static string output;
+
+    //发布键供游戏加载，源文件通过 Unity GUID 定位。
+    private static Dictionary<string, string> ReadExportSources()
+    {
+        var sources = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (string line in File.ReadLines(Path.Combine(Mod, "Tools/Build/UIExportAssets.txt")))
+        {
+            string[] row = line.Split('\t');
+            if (row.Length != 2) throw new InvalidDataException("UI 导出条目缺少发布键或 GUID：" + line);
+            string path = AssetDatabase.GUIDToAssetPath(row[1]);
+            if (string.IsNullOrEmpty(path)) throw new FileNotFoundException("Unity 找不到导出资源：" + line);
+            sources.Add(row[0], path);
+        }
+        return sources;
+    }
+
+    //将手动保存的仓库物品格和它的贴图导出到模组。
+    [MenuItem("碧蓝档案/仓库/导出列表元素到模组")]
+    public static void ExportWarehouseItemCell()
+    {
+        string path = AssetDatabase.GUIDToAssetPath(WarehouseCellGuid);
+        var stage = UnityEditor.SceneManagement.PrefabStageUtility.GetCurrentPrefabStage();
+        if (stage != null && stage.assetPath == path && stage.scene.isDirty)
+            throw new InvalidOperationException("请先保存正在编辑的仓库列表元素。");
+        var cell = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        PrefabExporter.Export(Mod, new ExportRequest { asset = cell, path = "Prefabs/WarehouseItemCell" });
+    }
 
     //仅刷新主画布的相机绘制变体，其余已完成入口保持原有清单。
     public static void RefreshMain()
@@ -32,8 +60,8 @@ public static class BAUiRimUnityProbe
             EditorPrefs.SetString("RimUnity.ShaderTool", "E:/RimModDev/RimUnity/Tools/bin/ShaderTool/RimUnity.ShaderTool.exe");
             EditorPrefs.SetString("RimUnity.GameRoot", "E:/steam/steamapps/common/RimWorld");
             PrefabExporter.Export(root, new ExportOptions { cameraUi = true }, new ExportRequest
-            { asset = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Scenes/Resources/UI/mainUI.prefab"), path = "Prefabs/mainUI" });
-            BAAssetPublish.Prepare(root, "E:/ModdevMics/Outputs/BlueArchive/RimUnityImages-20261015");
+            { asset = AssetDatabase.LoadAssetAtPath<GameObject>(ReadExportSources()["Assets/Scenes/Resources/UI/mainUI.prefab"]), path = "Prefabs/mainUI" });
+            BAAssetPublish.Prepare(root, ImageExportDirectory());
         }
         finally
         {
@@ -41,10 +69,33 @@ public static class BAUiRimUnityProbe
         }
     }
 
-    //逐资源记录成功或完整异常；不删组件、不使用降级导出选项。
+    //合并本次两个工程各自生成的资源。
     public static void Export()
     {
-        output = "E:/ModdevMics/Outputs/BlueArchive/RimUnityProbe-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
+        string images = ImageExportDirectory();
+        ExportUi();
+        BAAssetPublish.Prepare(output, images);
+    }
+
+    //图片工程的批处理导出和界面发布共用同一个本次输出路径。
+    private static string ImageExportDirectory()
+    {
+        string path = Environment.GetEnvironmentVariable("BA_RIMUNITY_IMAGE_OUTPUT");
+        if (string.IsNullOrWhiteSpace(path) || !File.Exists(Path.Combine(path, "1.7/Data/RimUnity/catalog.json")))
+            throw new DirectoryNotFoundException("BA_RIMUNITY_IMAGE_OUTPUT 需要指向本次图片导出的目录。");
+        return path;
+    }
+
+    //从当前工程完整导出界面资源，报告随本次结果独立保存。
+    public static void ExportUi()
+    {
+        output = Environment.GetEnvironmentVariable("BA_RIMUNITY_UI_OUTPUT");
+        if (string.IsNullOrWhiteSpace(output))
+            output = "E:/ModdevMics/Outputs/BlueArchive/RimUnityProbe-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
+        if (Directory.Exists(output)) throw new IOException("本次全量导出需要新的目录：" + output);
+        Results.Clear();
+        Issues.Clear();
+        Types.Clear();
         Directory.CreateDirectory(output + "/About");
         File.Copy(Mod + "/About/About.xml", output + "/About/About.xml");
         string oldTool = EditorPrefs.GetString("RimUnity.ShaderTool", "");
@@ -53,31 +104,35 @@ public static class BAUiRimUnityProbe
         {
             EditorPrefs.SetString("RimUnity.ShaderTool", "E:/RimModDev/RimUnity/Tools/bin/ShaderTool/RimUnity.ShaderTool.exe");
             EditorPrefs.SetString("RimUnity.GameRoot", "E:/steam/steamapps/common/RimWorld");
-            var paths = File.ReadAllLines(Mod + "/Tools/Build/UIExportAssets.txt");
-            foreach (string path in paths.Distinct())
+            var sources = ReadExportSources();
+            const string atlas = "Assets/Scenes/Resources/Gaka/abImage/card.spriteatlas";
+            const string digits = "Assets/Scenes/Resources/Cost/CostDigitsAtlas.png";
+            foreach (var entry in sources)
             {
-                if (!path.EndsWith(".prefab"))
+                string path = entry.Key;
+                if (path == atlas)
                 {
-                    var asset = AssetDatabase.LoadMainAssetAtPath(path);
-                    if (asset is Texture2D) TryExport(asset, path, "Texture2D/" + path);
-                    foreach (var sprite in AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>())
-                        TryExport(sprite, path + "/" + sprite.name, "Sprite/" + path + "/" + sprite.name);
+                    TryExport(AssetDatabase.LoadMainAssetAtPath(entry.Value), path, "Atlases/card");
                     continue;
                 }
-                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                if (!path.EndsWith(".prefab"))
+                {
+                    TryExport(AssetDatabase.LoadAssetAtPath<Texture2D>(entry.Value), path, "Texture2D/" + path);
+                    foreach (var sprite in AssetDatabase.LoadAllAssetsAtPath(entry.Value).OfType<Sprite>())
+                    {
+                        string logical = path == digits ? "Sprites/Cost/" + sprite.name : "Sprite/" + path + "/" + sprite.name;
+                        TryExport(sprite, path + "/" + sprite.name, logical);
+                    }
+                    continue;
+                }
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(entry.Value);
                 TryExport(prefab, path, "Prefabs/" + Path.GetFileNameWithoutExtension(path));
-                if (prefab != null) InspectComponents(prefab, path);
+                if (prefab != null) InspectComponents(prefab, entry.Value, UsesUiCamera(path));
                 Save();
             }
-            string atlas = "Assets/Scenes/Resources/Gaka/abImage/card.spriteatlas";
-            TryExport(AssetDatabase.LoadMainAssetAtPath(atlas), atlas, "Atlases/card");
-            string digits = "Assets/Scenes/Resources/Cost/CostDigitsAtlas.png";
-            foreach (var sprite in AssetDatabase.LoadAllAssetsAtPath(digits).OfType<Sprite>())
-                TryExport(sprite, digits + "/" + sprite.name, "Sprites/Cost/" + sprite.name);
             Save();
             if (Results.Any(r => (string)r.GetType().GetProperty("status").GetValue(r) != "exported"))
                 throw new InvalidOperationException("导出仍有失败项，详情见 " + output + "/report.json");
-            BAAssetPublish.Prepare(output, "E:/ModdevMics/Outputs/BlueArchive/RimUnityImages-20261015");
             Debug.Log("BA_RIMUNITY_PROBE_COMPLETE " + output);
         }
         finally
@@ -93,15 +148,18 @@ public static class BAUiRimUnityProbe
         try
         {
             if (asset == null) throw new FileNotFoundException("源资源不存在：" + source);
-            bool cameraUi = source.Contains("/GakaObj/") || source.Contains("/MissionGameObj/") || source.EndsWith("/lizi.prefab") || source.EndsWith("/mainUI.prefab");
-            PrefabExporter.Export(output, new ExportOptions { cameraUi = cameraUi }, new ExportRequest { asset = asset, path = logical });
+            PrefabExporter.Export(output, new ExportOptions { cameraUi = UsesUiCamera(source) }, new ExportRequest { asset = asset, path = logical });
             Results.Add(new { source, status = "exported" });
         }
         catch (Exception e) { Results.Add(new { source, status = "failed", error = Unwrap(e).ToString() }); }
     }
 
+    //正式导出和组件诊断使用同一套 UI 相机粒子设置。
+    private static bool UsesUiCamera(string key) => key.Contains("/GakaObj/") || key.Contains("/MissionGameObj/")
+        || key.EndsWith("/lizi.prefab") || key.EndsWith("/mainUI.prefab");
+
     //沿用正式导出器的对象编号与组件转换，继续收集首个失败之后的独立阻塞点。
-    private static void InspectComponents(GameObject prefab, string path)
+    private static void InspectComponents(GameObject prefab, string path, bool cameraUi)
     {
         Assembly assembly = typeof(PrefabExporter).Assembly;
         Type prefabWriter = assembly.GetType("RimUnity.Editor.PrefabWriter", true);
@@ -111,7 +169,7 @@ public static class BAUiRimUnityProbe
         string directory = output + "/diagnostics/" + prefab.name;
         Directory.CreateDirectory(directory);
         object resources = Activator.CreateInstance(resourceWriter, Internal, null,
-            new object[] { directory, "diagnostics/" + prefab.name, new Dictionary<string, AssetRecord>(), new ExportOptions() }, null);
+            new object[] { directory, "diagnostics/" + prefab.name, new Dictionary<string, AssetRecord>(), new ExportOptions { cameraUi = cameraUi } }, null);
         GameObject root = PrefabUtility.LoadPrefabContents(path);
         try
         {

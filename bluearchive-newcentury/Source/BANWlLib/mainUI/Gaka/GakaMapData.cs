@@ -23,7 +23,7 @@ namespace BANWlLib.mainUI.Gaka
         public bool isUp = false;
 
         //发放与展示共用本次奖励，首次获得非UP学生时没有附赠道具。
-        public Dictionary<ThingDef, int> RewardItems
+        public Dictionary<Warehouse.WarehouseItemDef, int> RewardItems
         {
             get
             {

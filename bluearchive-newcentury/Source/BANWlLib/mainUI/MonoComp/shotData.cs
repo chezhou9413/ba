@@ -13,6 +13,10 @@ using BANWlLib.mainUI.MonoComp;
 //商品条目组件把商店配置绑定到单个商品预制体，并处理显示、购买按钮和刷新状态。
 public class shotData : MonoBehaviour
 {
+    internal string ProductIcon => BANWlLib.Warehouse.WarehouseItemDef.Find(shot.ProductDefName)?.iconPath
+        ?? "Common/Textures/" + shot.ProductImage;
+    internal string CurrencyIcon => BANWlLib.Warehouse.WarehouseItemDef.Find(shot.CurrencyDefName)?.iconPath
+        ?? "Common/Textures/" + shot.CurrencyImage;
     public shot shot;
     public string shoptype;
     public GameObject goumaiback;
@@ -53,10 +57,8 @@ public class shotData : MonoBehaviour
 
         this.transform.Find("cont").GetComponent<Engine.UI.Text>().text = "x" + shot.ProductAmount;
         this.transform.Find("pingzhi/" + shot.ProductQuality).gameObject.SetActive(true);
-        string bodytitlepath = UiMapData.modRootPath + "/Common/Textures/" + shot.ProductImage + ".png";
-        imgcvT2d.SetImage(this.transform.Find("bodytitle").GetComponent<Engine.UI.Image>(), bodytitlepath);
-        string shotimagpath = UiMapData.modRootPath + "/Common/Textures/" + shot.CurrencyImage + ".png";
-        imgcvT2d.SetImage(this.transform.Find("goumai/jiageback/shotimag").GetComponent<Engine.UI.Image>(), shotimagpath);
+        imgcvT2d.SetImage(this.transform.Find("bodytitle").GetComponent<Engine.UI.Image>(), ProductIcon);
+        imgcvT2d.SetImage(this.transform.Find("goumai/jiageback/shotimag").GetComponent<Engine.UI.Image>(), CurrencyIcon);
         this.transform.Find("goumai/jiageback/JIAGESHOW").GetComponent<Engine.UI.Text>().text = shot.CurrencyAmount.ToString();
 
         this.GetComponent<Button>().onClick.AddListener(() =>

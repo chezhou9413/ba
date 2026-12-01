@@ -54,6 +54,7 @@ namespace BANWlLib.BaDef
     public class MissionReward
     {
         public ThingDef thingDef;
+        public Warehouse.WarehouseItemDef warehouseItem;
         public BaMissionQuality quality;
         public int count;
     }

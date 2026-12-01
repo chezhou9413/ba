@@ -1,8 +1,15 @@
 using Spine.Unity;
+#if UNITY_5_3_OR_NEWER
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+#else
 using RimUnity;
 using RimUnity.EventSystems;
 using RimUnity.UI;
+#endif
 
+//将长按拖动换算为骨骼偏移，轻点时触发交互按钮。
 public class BoneDragControl : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
 {
     public SkeletonGraphic skeletonGraphic;
@@ -39,12 +46,14 @@ public class BoneDragControl : MonoBehaviour, IPointerDownHandler, IDragHandler,
     private bool isPointerDown = false;   // 手指是否按在屏幕上
     private float pressTimer = 0f;        // 按下的计时器
     
+    //订阅骨骼本地姿态更新。
     private void Start()
     {
         if (skeletonGraphic != null)
             skeletonGraphic.UpdateLocal += MoveBone;
     }
 
+    //累计按压时间，达到阈值后开始拖动。
     private void Update()
     {
         if (skeletonGraphic.AnimationState.GetCurrent(0).Animation.Name != ResetAnimation)
@@ -138,6 +147,7 @@ public class BoneDragControl : MonoBehaviour, IPointerDownHandler, IDragHandler,
         bone.Y = startPos.y + currentSmoothedOffset.y;
     }
 
+    //按输入角度旋转拖动向量。
     private Vector2 RotateVector(Vector2 v, float angleDegrees)
     {
         float rad = angleDegrees * Mathf.Deg2Rad;
@@ -146,6 +156,7 @@ public class BoneDragControl : MonoBehaviour, IPointerDownHandler, IDragHandler,
         return new Vector2(v.x * c - v.y * s, v.x * s + v.y * c);
     }
 
+    //解除嘴部骨骼的更新回调。
     private void OnDestroy()
     {
         if (skeletonGraphic != null)

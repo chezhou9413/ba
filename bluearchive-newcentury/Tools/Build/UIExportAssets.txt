@@ -1,69 +1,70 @@
-Assets/Scenes/Resources/Gaka/abImage/card.spriteatlas
-Assets/Scenes/Resources/GakaObj/ShotMaskBack.prefab
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Explosion_def.png
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Composite_main.png
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Mysterious_def.png
-Assets/Scenes/Resources/UI/StudentList.prefab
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/None_Box.png
-Assets/Scenes/Resources/Gaka/abImage/FX_TEX_GT_SRCard.png
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Explosion_box.png
-Assets/Scenes/Resources/GakaObj/ResultList.prefab
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Vehicle_big.png
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Vibration_box.png
-Assets/Scenes/Resources/Gaka/abImage/srstar.png
-Assets/Scenes/Resources/MissionGameObj/selectQue.prefab
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Assist_big.png
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Tank_min.png
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Vibration_def.png
-Assets/Scenes/Resources/MissionGameObj/MissionTarget_Node.prefab
-Assets/Scenes/Resources/Gaka/abImage/gtwenhaoback.png
-Assets/Scenes/Resources/MissionGameObj/EnemyListNode.prefab
-Assets/Scenes/Resources/MissionGameObj/MissionRewardNode.prefab
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Through_def.png
-Assets/Scenes/Resources/Cost/CostDigitsAtlas.png
-Assets/Scenes/Resources/Gaka/abImage/srwenhaoback.png
-Assets/Scenes/Resources/UI/mainUI.prefab
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Composite_def.png
-Assets/Scenes/Resources/Image/xuanzhonghuise.png
-Assets/Scenes/Resources/UI/Main Camera.prefab
-Assets/Scenes/Resources/Gaka/abImage/gtstar.png
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Mysterious_main.png
-Assets/Scenes/Resources/UI/weixuanzeianliutex.prefab
-Assets/Scenes/Resources/Gaka/abImage/ssrwenhaoback.png
-Assets/Scenes/Resources/Gaka/abImage/srrback.png
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Henc_min.png
-Assets/Scenes/Resources/Gaka/abImage/srback.png
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Explosion_main.png
-Assets/Scenes/Resources/Gaka/abImage/Gacha_BG_SSR.png
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Henc_big.png
-Assets/Scenes/Resources/UI/lizi.prefab
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Through_box.png
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Medical_min.png
-Assets/Scenes/Resources/MissionGameObj/MissionType.prefab
-Assets/Scenes/Resources/UI/messageUIQuek.prefab
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Medical_big.png
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Assist_min.png
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Mysterious_box.png
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Vibration_main.png
-Assets/Scenes/Resources/GakaObj/showGaList.prefab
-Assets/Scenes/Resources/MissionGameObj/selectList.prefab
-Assets/Scenes/Resources/UI/CostUI.prefab
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Tank_big.png
-Assets/Scenes/Resources/Gaka/abImage/gtback.png
-Assets/Scenes/Resources/Gaka/abImage/FX_TEX_GT_RCard_1.png
-Assets/Scenes/Resources/UI/messageUI.prefab
-Assets/Scenes/Resources/UI/shot.prefab
-Assets/Scenes/Resources/MissionGameObj/MissionNodeGameObj.prefab
-Assets/Scenes/Resources/UI/OpenUi.prefab
-Assets/Scenes/Resources/GakaObj/GakaAnimation.prefab
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Vehicle_min.png
-Assets/Scenes/Resources/Gaka/abImage/FX_TEX_GT_SSRCard.png
-Assets/Scenes/Resources/Gaka/abImage/srrstar.png
-Assets/Scenes/Resources/GakaObj/GakaHead.prefab
-Assets/Scenes/Resources/Gaka/abImage/Growth_Bg.png
-Assets/Scenes/Resources/GakaObj/GakaShotList.prefab
-Assets/Scenes/Resources/UI/goumaiMack.prefab
-Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Through_main.png
-Assets/Scenes/Resources/UI/star.prefab
-Assets/Scenes/Resources/GameObj/FontCanvas.prefab
-Assets/Scenes/Resources/GameObj/CriticalFont.prefab
+Assets/BAWarehouse/WarehouseItemCell.prefab	7d8c5f9bf6371df448dbe0576f98b075
+Assets/Scenes/Resources/Cost/CostDigitsAtlas.png	c727dbe871341344a9266c45bd08b30c
+Assets/Scenes/Resources/Gaka/abImage/FX_TEX_GT_RCard_1.png	caf2c684946431b4091ae9a09f1d1826
+Assets/Scenes/Resources/Gaka/abImage/FX_TEX_GT_SRCard.png	5fd8eb5dd7f2bfd4f84f4a822482709a
+Assets/Scenes/Resources/Gaka/abImage/FX_TEX_GT_SSRCard.png	b090fd7eefd34e44aa4b5f83e46c3b3d
+Assets/Scenes/Resources/Gaka/abImage/Gacha_BG_SSR.png	0bf082e6f81771f4d9f08825c09b6540
+Assets/Scenes/Resources/Gaka/abImage/Growth_Bg.png	a510229a3364a564483b44c319f9fa63
+Assets/Scenes/Resources/Gaka/abImage/card.spriteatlas	f63372cb488372e4c9193786378f87d6
+Assets/Scenes/Resources/Gaka/abImage/gtback.png	fa0c99f03ecf56a42912da6e9f492e39
+Assets/Scenes/Resources/Gaka/abImage/gtstar.png	943efa984632fc044828d88124f31b93
+Assets/Scenes/Resources/Gaka/abImage/gtwenhaoback.png	2d0a5a7c71c73db45b5cba85ee71eb10
+Assets/Scenes/Resources/Gaka/abImage/srback.png	c5aa0711558675642980e4d9000f54fb
+Assets/Scenes/Resources/Gaka/abImage/srrback.png	c5f3b54e4e721b4408ddefb03a922dfc
+Assets/Scenes/Resources/Gaka/abImage/srrstar.png	bf3f613bc71167e46ae54f0ddd5e8e53
+Assets/Scenes/Resources/Gaka/abImage/srstar.png	8dea6de87133d404faaa415b58f0d861
+Assets/Scenes/Resources/Gaka/abImage/srwenhaoback.png	05b4dd9ab595beb448bfacc0a195b262
+Assets/Scenes/Resources/Gaka/abImage/ssrwenhaoback.png	a28b740dab0412e478a5e22156a8ab14
+Assets/Scenes/Resources/GakaObj/GakaAnimation.prefab	320d1d84b20a64a4da0828af130451a3
+Assets/Scenes/Resources/GakaObj/GakaHead.prefab	a8c9b6956dd10a843aabef7fb1d17c9c
+Assets/Scenes/Resources/GakaObj/GakaShotList.prefab	65f0986fefa4352409830c952d09c123
+Assets/Scenes/Resources/GakaObj/ResultList.prefab	a5980f1546d4cec49a2ca125dec4479f
+Assets/Scenes/Resources/GakaObj/ShotMaskBack.prefab	39b5cc2e130053d4b9013d600f57ac3a
+Assets/Scenes/Resources/GakaObj/showGaList.prefab	decae14f3cf16314e8e4c82c83ae9466
+Assets/Scenes/Resources/GameObj/CriticalFont.prefab	d27236a582398a34cbd2a71e036213ee
+Assets/Scenes/Resources/GameObj/FontCanvas.prefab	6bbb405f42051914aa3d61982f454b61
+Assets/Scenes/Resources/Image/xuanzhonghuise.png	c2e5a30bce84f1240916f2a59d68636e
+Assets/Scenes/Resources/MissionGameObj/EnemyListNode.prefab	0dff5807edc4c404093e27282eee2251
+Assets/Scenes/Resources/MissionGameObj/MissionNodeGameObj.prefab	2289b8fb199b4a84a90c02d6c57f34f8
+Assets/Scenes/Resources/MissionGameObj/MissionRewardNode.prefab	cdd3239ceefdc554a966145187ed3afb
+Assets/Scenes/Resources/MissionGameObj/MissionTarget_Node.prefab	c54b369b32367834bb46bb1f227796b5
+Assets/Scenes/Resources/MissionGameObj/MissionType.prefab	3cbd70c875042ba4e98a5c17eb14dd36
+Assets/Scenes/Resources/MissionGameObj/selectList.prefab	b23efdd3a2f879f49aeac82a0b74d7ba
+Assets/Scenes/Resources/MissionGameObj/selectQue.prefab	ad50683cd36ec2e419316d9b9cfb0f59
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Assist_big.png	b1a812ee982c1ed45b132d85951e1183
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Assist_min.png	707780c7bbd1b134fbbb7607986fba3a
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Composite_def.png	0fca0ccc7cf462941a746f4b29434523
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Composite_main.png	2015813415845744aaa7f3ba7967b962
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Explosion_box.png	d1e4f841f61b39d4a87127f606332fb9
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Explosion_def.png	1012573dcb6759b48bfaab29e3f7ee83
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Explosion_main.png	49edc8dceff2a3e4cafa199053367f0c
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Henc_big.png	20622d9d9a28c774aaf5f3b5c24e3035
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Henc_min.png	43a82ca3fcaaf1c40b62329983befc88
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Medical_big.png	71d71637b8f964349b19a52a35d5aea0
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Medical_min.png	5ce27bf845bd0954ca4d0bf6a85dff2e
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Mysterious_box.png	92df05893c25a7f43b858a2b06f64401
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Mysterious_def.png	b279f0921c913b447a48e2841d0261ca
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Mysterious_main.png	c764c23ef6fa8b7499bc4c57591950cc
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/None_Box.png	4e935feafacb62c4ab0f0ca0376355c5
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Tank_big.png	ef224043784889448a6ef97cb5926516
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Tank_min.png	c0d4c90f3bfbda34088e447c7103cc7b
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Through_box.png	f38e2d275151a9a4cb458c0c786fa77e
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Through_def.png	4db28fac2ade0c44da99bbbf1dd0d2e5
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Through_main.png	16add4f14d06ef64ba596b1ce273bec2
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Vehicle_big.png	42c9e3f1fd579134aa5f51228eb4363b
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Vehicle_min.png	5d80e190d3bb2c64d9137fda3bd64573
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Vibration_box.png	76011936187c4374a9071266af3cb16c
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Vibration_def.png	509f204e8f95a5f4188230d0c29c7090
+Assets/Scenes/Resources/Tex/Mission/P4/chooseType/Vibration_main.png	b0cefd627e81a7a44b2b5a42f9dad48b
+Assets/Scenes/Resources/UI/CostUI.prefab	527ea9bc5fff33044b1b4e103d57b51d
+Assets/Scenes/Resources/UI/Main Camera.prefab	d81b584de0cf99d4092e10d47dfb36b7
+Assets/Scenes/Resources/UI/OpenUi.prefab	8ca52510ebcfa774099c8c8c0597224b
+Assets/Scenes/Resources/UI/StudentList.prefab	79ee796830516584285a52de56a18051
+Assets/Scenes/Resources/UI/goumaiMack.prefab	1586347d4d86f4744b8e103d7f598043
+Assets/Scenes/Resources/UI/lizi.prefab	39ca97c4eeb445c49823505cb2d01110
+Assets/Scenes/Resources/UI/mainUI.prefab	f95039d269dc98c4ea8de1d39bc779df
+Assets/Scenes/Resources/UI/messageUI.prefab	7363064a2957d0e4cb0ed6fa3d85f36a
+Assets/Scenes/Resources/UI/messageUIQuek.prefab	8adb1f85a1dc0f94bba7b47c05bc1457
+Assets/Scenes/Resources/UI/shot.prefab	99efd022c3002dd4eb9418854865b19f
+Assets/Scenes/Resources/UI/star.prefab	2e3bcf941c48afd48836698ea631aec2
+Assets/Scenes/Resources/UI/weixuanzeianliutex.prefab	76b33f802149e8c46aa44877f0570d05

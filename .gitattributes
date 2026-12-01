@@ -1,0 +1,2 @@
+# RimUnity 使用文件内容的 SHA-256 命名资源，检入和检出时须保留原始字节。
+/bluearchive-newcentury/1.7/Data/RimUnity/blobs/** -text

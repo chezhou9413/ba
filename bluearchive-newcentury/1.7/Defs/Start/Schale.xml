@@ -68,11 +68,10 @@
 					<count>3600</count>
 					<allowRoofed>True</allowRoofed>
 				</li>
-				<li Class="ScenPart_ScatterThingsNearPlayerStart">
-					<def>ScatterThingsNearPlayerStart</def>
-					<thingDef>Kami_Proplevel</thingDef>
+				<li Class="BANWlLib.Warehouse.ScenPart_WarehouseStock">
+					<def>BANW_WarehouseStock</def>
+					<item>Kami_Proplevel</item>
 					<count>50</count>
-					<allowRoofed>True</allowRoofed>
 				</li>
 				<li Class="ScenPart_ScatterThingsNearPlayerStart">
 					<def>ScatterThingsNearPlayerStart</def>

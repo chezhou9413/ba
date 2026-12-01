@@ -1,6 +1,10 @@
 using Spine;
 using Spine.Unity;
+#if UNITY_5_3_OR_NEWER
+using UnityEngine;
+#else
 using RimUnity;
+#endif
 
 //驱动阿罗娜眨眼和随语音变化的嘴型。
 public class aronaSpineUI : MonoBehaviour
@@ -27,6 +31,7 @@ public class aronaSpineUI : MonoBehaviour
     public bool isMotou = true;
     public aronaSpineUIController controller;
     
+    //读取音源并准备音量采样缓冲区。
     private void Awake()
     {
         graphic = GetComponent<SkeletonGraphic>();
@@ -34,6 +39,7 @@ public class aronaSpineUI : MonoBehaviour
         samples = new float[256];
     }
 
+    //找到嘴部骨骼并订阅姿态更新。
     private void Start()
     {
         mouthBone = graphic.Skeleton.FindBone(controller.MouseDefaultName);
@@ -63,11 +69,13 @@ public class aronaSpineUI : MonoBehaviour
             }
         }
     }
+    //解除嘴部骨骼的更新回调。
     private void OnDestroy()
     {
         graphic.UpdateLocal -= ApplyMouthAnimation;
     }
 
+    //将嘴部插槽切换到指定附件。
     private void SetMouthAttachment(string attachmentName)
     {
         var slot = graphic.Skeleton.FindSlot(controller.MouseDefaultName);

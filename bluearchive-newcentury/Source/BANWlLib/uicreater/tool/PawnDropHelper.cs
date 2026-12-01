@@ -5,6 +5,7 @@ using BANWlLib.mainUI.pojo;
 using BANWlLib.mainUI.StudentManual;
 using BANWlLib.mainUI.StudentManual.MonoComp;
 using BANWlLib.Tool;
+using BANWlLib.Warehouse;
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
@@ -42,10 +43,9 @@ namespace newpro
         public static void DropPawnsByDefNames(List<string> defNames)
         {
             ManualDataGameComp tracker = Current.Game.GetComponent<ManualDataGameComp>();
-            Map map = Find.CurrentMap;
-
-            foreach (string studentname in defNames)
+            foreach (string name in defNames)
             {
+                string studentname = StudentIdentityUtility.GetStudentId(name);
                 //检查是否已拥有该学生。
                 if (!StudentRosterUtility.IsStudentDef(tracker, studentname))
                 {
@@ -54,27 +54,10 @@ namespace newpro
                 }
                 else
                 {
-                    // 重复获得：生成升级道具代替
-
-                    // 检查该角色是否已经在地图上（此变量目前未使用，可能是预留逻辑）
-                    Pawn existingPawn = map.mapPawns.AllPawns.FirstOrDefault(p =>
-                        StudentIdentityUtility.GetStudentId(p) == studentname && p.Spawned && p.Map == map);
-
-                    // 尝试查找对应的升级道具（命名规则：当前 studentId + "_Proplevel"）
-                    string propDefName = studentname + "_Proplevel";
-                    ThingDef propDef = DefDatabase<ThingDef>.GetNamedSilentFail(propDefName);
-
-                    if (propDef != null)
-                    {
-                        // 找到专属道具，空投它
-                        DropProp(map, propDef, 1);
-                    }
-                    else
-                    {
-                        //缺少专属道具时使用 Kami_Proplevel。
-                        ThingDef dropDef = DefDatabase<ThingDef>.GetNamedSilentFail("Kami_Proplevel");
-                        DropProp(map, dropDef, 1);
-                    }
+                    //重复学生发放专属文字，无专属道具的学生沿用精髓补偿。
+                    var item = DefDatabase<WarehouseItemDef>.AllDefsListForReading.FirstOrDefault(i => i.student == studentname)
+                        ?? WarehouseItemDef.Named("Kami_Proplevel");
+                    WarehouseStock.Current.Add(item, 1);
                 }
             }
         }

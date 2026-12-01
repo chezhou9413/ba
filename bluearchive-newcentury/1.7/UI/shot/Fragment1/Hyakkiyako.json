@@ -103,8 +103,8 @@
         "CurrencyAmount": 4,
         "CurrencyImage": "Prop/Proplevel/Kami",
         "ProductAmount": 1,
-        "ProductImage": "Prop/Proplevel/kikyou",
-        "ProductDefName": "BANW_kikyou_Proplevel",
+        "ProductImage": "Prop/Proplevel/Kikyou",
+        "ProductDefName": "BANW_Kikyou_Proplevel",
         "ProductName": "桔梗的神明文字",
         "ProductDescription": "一种神秘的文字，蕴含着未知的力量。似乎只能用于某些特殊的用途",
         "ProductQuality": "low"
@@ -221,4 +221,4 @@
     }
   
   
-] 
+]

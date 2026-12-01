@@ -5,6 +5,7 @@ BlueArchive-NewWorld / RimUnity 1.7 配置
 依赖 Harmony、RimUnity、ChezhouLib、HAR 的对应版本及 Royalty。
 RimUnity 必须在本模组和 ChezhouLib 之前。模组程序集只保留 BANWlLib、MuiceLib 和 Newtonsoft.Json。
 Spine 渲染由 RimUnity.Spine 提供，公告由 BANWlLib.Announcements.UpdateAnnouncementDef 处理。
+角色的 Spine 交互脚本在 1.7/Source/BANWlLib/SpineUI，随 BANWlLib 一起编译。BAUIMIAN 的 Assets/BlueArchive/Characters/Scripts 通过目录联接直接使用这份源码。
 
 资源路径
 1.7/Data/RimUnity/catalog.json 是预制体、材质、Shader、Spine 等资源的运行入口。
@@ -24,7 +25,7 @@ Tools/Build/Build-1.7.ps1 编译 BANWlLib 和 MuiceLib 到 1.7/Assemblies。
 构建仅需要已编译的 RimUnity 与 ChezhouLib 对应程序集，不自动重编译依赖或启动游戏。
 
 导出工具
-Tools/Build/BAUiRimUnityProbe.cs 维护主界面工程的导出流程；UIExportAssets.txt 保存源资源路径，不依赖运行时资源包的 manifest。
+Tools/Build/BAUiRimUnityProbe.cs 维护主界面工程的导出流程。UIExportAssets.txt 按发布键和 Unity GUID 登记资源，导出时由 GUID 定位当前文件。
 Tools/Build/BAImageRimUnityExport.cs 读取 1.7/UI/images/bundles.xml，维护图片工程的 RimUnity 导出流程。
 两者调用 RimUnity PrefabExporter；BAAssetPublish 使用 ExportStorage.CopyForPublish 整理并合并清单。
 后台导出需要图形设备读回贴图，不使用 -nographics。

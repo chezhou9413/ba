@@ -19,13 +19,16 @@ namespace BANWlLib.mainUI.Images
         private static long pooledLoadTicks;
 
         //为图片控件绑定资源路径，控件显示、滚动与关闭时自动管理引用。
-        public static void SetImage(Image image, string path)
+        public static void SetImage(Image image, string path) => SetImage(image, path, Vector4.zero);
+
+        //伸缩面板可指定原图的九宫格边距，和普通图片共用底层纹理。
+        internal static void SetImage(Image image, string path, Vector4 border)
         {
             if (image == null) return;
             BAUIImageCacheDriver.Ensure();
             BAUIImageBinding binding = image.GetComponent<BAUIImageBinding>() ?? image.gameObject.AddComponent<BAUIImageBinding>();
             bindings.Add(binding);
-            binding.Configure(image, path);
+            binding.Configure(image, path, border: border);
         }
 
         //虚拟列表已限定卡片数量，预留行提前加载图片，不再逐张轮询视口。
