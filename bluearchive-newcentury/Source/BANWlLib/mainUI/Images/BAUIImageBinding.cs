@@ -11,6 +11,8 @@ namespace BANWlLib.mainUI.Images
         private Image target;
         private string path;
         private BAUIImageEntry entry;
+        private Vector4 spriteBorder;
+        private Sprite slicedSprite;
         private ScrollRect[] scrolls;
         private CanvasGroup[] groups;
         private Canvas[] canvases;
@@ -21,13 +23,14 @@ namespace BANWlLib.mainUI.Images
         private bool preloadWhileEnabled;
 
         //替换控件的资源路径，延后一帧等待列表布局完成后判断可见性。
-        internal void Configure(Image image, string resourcePath, bool preload = false)
+        internal void Configure(Image image, string resourcePath, bool preload = false, Vector4 border = default)
         {
-            if (target == image && path == resourcePath && preloadWhileEnabled == preload && !failed) return;
+            if (target == image && path == resourcePath && preloadWhileEnabled == preload && spriteBorder == border && !failed) return;
             Release();
             target = image;
             target.sprite = null;
             path = resourcePath;
+            spriteBorder = border;
             preloadWhileEnabled = preload;
             failed = false;
             RefreshParents();
@@ -77,7 +80,16 @@ namespace BANWlLib.mainUI.Images
             {
                 entry = BAUIImageCache.Acquire(path);
                 failed = entry == null;
-                if (entry != null) target.sprite = entry.Sprite;
+                if (entry != null)
+                {
+                    if (spriteBorder != Vector4.zero)
+                    {
+                        var original = entry.Sprite;
+                        slicedSprite = Sprite.Create(original.texture, original.rect, new Vector2(.5f, .5f),
+                            original.pixelsPerUnit, border: spriteBorder);
+                    }
+                    target.sprite = slicedSprite ?? entry.Sprite;
+                }
             }
         }
 
@@ -152,7 +164,12 @@ namespace BANWlLib.mainUI.Images
         private void Release()
         {
             if (entry == null) return;
-            if (target != null && target.sprite == entry.Sprite) target.sprite = null;
+            if (target != null && target.sprite == (slicedSprite ?? entry.Sprite)) target.sprite = null;
+            if (slicedSprite != null)
+            {
+                Engine.Object.Destroy(slicedSprite);
+                slicedSprite = null;
+            }
             BAUIImageCache.Release(entry);
             entry = null;
         }

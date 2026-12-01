@@ -1,8 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
+#if UNITY_5_3_OR_NEWER
+using UnityEngine;
+using UnityEngine.UI;
+#else
 using RimUnity;
 using RimUnity.UI;
+#endif
 
+//控制阿罗娜的互动台词、语音和表情。
 public class aronaSpineUIController : MonoBehaviour
 {
     public AudioSource audioSource;
@@ -32,11 +38,13 @@ public class aronaSpineUIController : MonoBehaviour
         targetIext = targetImage.transform.Find("Text").GetComponent<Text>();
     }
 
+    //打开界面后安排播放入场台词。
     void OnEnable()
     {
         StartCoroutine(PlayOnEnableRoutine());
     }
 
+    //等一帧后选择并播放入场台词。
     private IEnumerator PlayOnEnableRoutine()
     {
         // 等一帧，让 Awake 等初始化先跑
@@ -45,7 +53,7 @@ public class aronaSpineUIController : MonoBehaviour
         // 额外再检查一次依赖，避免 null
         if (start == null || start.Count == 0)
         {
-            Debug.LogWarning("aronaSpineUIController: start 列表为空，无法播放。");
+            Warn("aronaSpineUIController: start 列表为空，无法播放。");
             yield break;
         }
         int count = start.Count;
@@ -60,12 +68,23 @@ public class aronaSpineUIController : MonoBehaviour
         var anim = start[nextIndex2];
         if (anim == null)
         {
-            Debug.LogWarning("aronaSpineUIController: 从 start 列表取到 null 元素。");
+            Warn("aronaSpineUIController: 从 start 列表取到 null 元素。");
             yield break;
         }
 
         PlayArona(anim);
     }
+    //在制作工程的控制台中关联发出警告的组件。
+    private void Warn(string message)
+    {
+#if UNITY_5_3_OR_NEWER
+        Debug.LogWarning(message, this);
+#else
+        Debug.LogWarning(message);
+#endif
+    }
+
+    //语音播放完毕后响应下一次点击。
     public void ControllerArona()
     {
         if (!audioSource.isPlaying)
@@ -83,6 +102,7 @@ public class aronaSpineUIController : MonoBehaviour
         }
     }
 
+    //同步触发表情、语音、口型和台词。
     public void PlayArona(aronaAnimation aronaAnimation)
     {
         //对话表情只播放一次，语音结束后由口型组件恢复待机，避免短动作反复抽动。
@@ -99,12 +119,13 @@ public class aronaSpineUIController : MonoBehaviour
 
     }
 
+    //显示台词，并按播放时间安排淡出。
     public void StartFadeOut(float delay, float fadeDuration, string text)
     {
         delay -= 2f;
         targetIext.text = text;
-        RimUnity.Color color = targetImage.color;
-        RimUnity.Color color2 = targetIext.color;
+        var color = targetImage.color;
+        var color2 = targetIext.color;
         color.a = 1f;
         color2.a = 1f;
         targetImage.color = color;
@@ -114,12 +135,13 @@ public class aronaSpineUIController : MonoBehaviour
         StartCoroutine(FadeOutAndDisable(delay, fadeDuration));
     }
 
+    //等待台词结束后淡出并收起对话框。
     private IEnumerator FadeOutAndDisable(float delay, float fadeDuration)
     {
         // 等待 delay 秒后开始淡出
         yield return new WaitForSeconds(delay);
-        RimUnity.Color color = targetImage.color;
-        RimUnity.Color color2 = targetIext.color;
+        var color = targetImage.color;
+        var color2 = targetIext.color;
         float startAlpha = color.a;
         float time = 0f;
 

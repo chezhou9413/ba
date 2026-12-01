@@ -13,7 +13,7 @@ public sealed class BAUiAssets
     private static ModContentPack Mod => LoadedModManager.GetMod<newpro>().Content;
     public static BAUiAssets Open() => new();
 
-    //保留源工程资源路径用于定位，清单中的类型目录区分 Sprite 与原始贴图。
+    //根据发布键和资源类型查找清单条目，制作工程中的文件可以移动或改名。
     public T LoadAsset<T>(string path) where T : RimUnity.Object
     {
         string logical = typeof(T) == typeof(GameObject) ? "Prefabs/" + Path.GetFileNameWithoutExtension(path)

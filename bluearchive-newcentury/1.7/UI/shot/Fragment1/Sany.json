@@ -346,7 +346,7 @@
         "CurrencyImage": "Prop/Proplevel/Kami",
         "ProductAmount": 1,
         "ProductImage": "Prop/Proplevel/Suzumi_A",
-        "ProductDefName": "BANW_Suzumi_A_Proplevel",
+        "ProductDefName": "BANW_SuzumiA_Proplevel",
         "ProductName": "铃美(魔法)的神明文字",
         "ProductDescription": "一种神秘的文字，蕴含着未知的力量。似乎只能用于某些特殊的用途",
         "ProductQuality": "low"

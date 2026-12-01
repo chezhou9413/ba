@@ -21,7 +21,7 @@ public class keyevents : MonoBehaviour
     {
         if (UiMapData.uiclose)
         {
-            if (Input.GetKeyDown(global::UnityEngine.KeyCode.Escape))
+            if (Input.GetKeyDown(global::UnityEngine.KeyCode.Escape) && !BANWlLib.Warehouse.WarehouseInput.HandlesEscape)
             {
                 MonoComp_BackButton.instance.onback();
             }

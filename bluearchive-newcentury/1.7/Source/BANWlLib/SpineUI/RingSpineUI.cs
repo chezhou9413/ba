@@ -4,9 +4,15 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Net.NetworkInformation;
+#if UNITY_5_3_OR_NEWER
+using UnityEngine;
+using UnityEngine.UI;
+#else
 using RimUnity;
 using RimUnity.UI;
+#endif
 
+//播放凛的入场动作和互动台词。
 public class RingSpineUI : MonoBehaviour
 {
     public SkeletonGraphic graphic;
@@ -43,6 +49,7 @@ public class RingSpineUI : MonoBehaviour
         RingText.Add("老师的活跃，\n值得学习。&&20");
     }
 
+    //打开界面时播放入场动作和台词。
     private void OnEnable()
     {
         if (graphic == null)
@@ -90,11 +97,13 @@ public class RingSpineUI : MonoBehaviour
         }
         graphic.Update(0);
     }
+    //绑定角色的点击交互。
     void Start()
     {
         button.onClick.AddListener(OnButtonClick);
     }
 
+    //在待机动作中触发一段对话。
     private void OnButtonClick()
     {
         if (graphic == null) return;
@@ -121,12 +130,14 @@ public class RingSpineUI : MonoBehaviour
         
     }
 
+    //在动画对应的时间点播放语音。
     private IEnumerator PlaySoundAfterDelay(string key, float delay)
     {
         yield return new WaitForSeconds(delay);
         if (audioDict.ContainsKey(key))
             audioSource.PlayOneShot(audioDict[key]);
     }
+    //为本次互动选择台词，避开上次的编号。
     public int GetRandomNumber()
     {
         int newValue;
@@ -140,12 +151,13 @@ public class RingSpineUI : MonoBehaviour
         lastValue = newValue; // 更新记录
         return newValue;
     }
+    //显示台词，并按播放时间安排淡出。
     public void StartFadeOut(float delay, float fadeDuration, string text)
     {
         delay -= 2f;
         targetIext.text = text;
-        RimUnity.Color color = targetImage.color;
-        RimUnity.Color color2 = targetIext.color;
+        var color = targetImage.color;
+        var color2 = targetIext.color;
         color.a = 1f;
         color2.a = 1f;
         targetImage.color = color;
@@ -155,12 +167,13 @@ public class RingSpineUI : MonoBehaviour
         StartCoroutine(FadeOutAndDisable(delay, fadeDuration));
     }
 
+    //等待台词结束后淡出并收起对话框。
     private IEnumerator FadeOutAndDisable(float delay, float fadeDuration)
     {
         // 等待 delay 秒后开始淡出
         yield return new WaitForSeconds(delay);
-        RimUnity.Color color = targetImage.color;
-        RimUnity.Color color2 = targetIext.color;
+        var color = targetImage.color;
+        var color2 = targetIext.color;
         float startAlpha = color.a;
         float time = 0f;
 

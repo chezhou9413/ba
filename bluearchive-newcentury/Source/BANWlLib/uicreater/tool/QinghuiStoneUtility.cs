@@ -1,5 +1,6 @@
 using Engine = RimUnity;
 using AssetBundle = BANWlLib.RimUnityMigration.BAUiAssets;
+using BANWlLib.Warehouse;
 using RimWorld;
 using System.Collections.Generic;
 using RimUnity;
@@ -7,7 +8,7 @@ using Verse;
 
 namespace newpro
 {
-    //统计并扣除地图中玩家拥有的物品。
+    //按道具定义选择仓库余额或当前地图的实体货币。
     public static class ItemUtility
     {
         //按 defName 缓存 ThingDef。
@@ -33,6 +34,8 @@ namespace newpro
         //获取当前地图中指定物品的总数
         public static int GetTotalItemCount(string defName)
         {
+            var item = WarehouseItemDef.Find(defName);
+            if (item != null) return WarehouseStock.Current.Count(item);
             Map map = Find.CurrentMap;
             if (map == null)
             {
@@ -61,11 +64,22 @@ namespace newpro
         }
 
         //扣除指定物品的数量
-        public static bool TryRemoveItem(string defName, int amount)
+        public static bool TryRemoveItem(string defName, int amount, System.Func<bool> deliver = null)
         {
             if (amount <= 0)
             {
                 return false;
+            }
+
+            var item = WarehouseItemDef.Find(defName);
+            if (item != null)
+            {
+                var stock = WarehouseStock.Current;
+                if (!stock.TryTake(item, amount)) return false;
+                if (deliver == null) return true;
+                bool issued = false;
+                try { return issued = deliver(); }
+                finally { if (!issued) stock.Add(item, amount); }
             }
 
             Map map = Find.CurrentMap;
@@ -101,6 +115,8 @@ namespace newpro
 
             availableItems.Sort((a, b) => b.stackCount.CompareTo(a.stackCount));
 
+            //交付商品后，从已经清点的地图物资堆中扣款。
+            if (deliver != null && !deliver()) return false;
             int remaining = amount;
             for (int i = 0; i < availableItems.Count && remaining > 0; i++)
             {
@@ -165,17 +181,7 @@ namespace newpro
         //更新 UI 上的资源数量显示
         private void UpdateResourceDisplay()
         {
-            // 青辉石数量
-            string qinghuiCount = ItemUtility.GetTotalItemCount("QinghuiStone").ToString();
-            if (UiMapData.stoneText != null)
-            {
-                UiMapData.stoneText.text = qinghuiCount;
-            }
-            if (UiMapData.qinghuishitext1 != null)
-            {
-                UiMapData.qinghuishitext1.text = qinghuiCount;
-            }
-
+            RefreshStoneBalance();
             // 积分数量
             string poitCount = (GetCachedPoitComp()?.poit ?? 0).ToString();
             if (UiMapData.poitText != null)
@@ -192,12 +198,14 @@ namespace newpro
             {
                 UiMapData.huangpiaotext1.text = ItemUtility.GetTotalItemCount("Silver").ToString();
             }
+        }
 
-            // 精粹数量
-            if (UiMapData.jingcuixianshi != null)
-            {
-                UiMapData.jingcuixianshi.text = ItemUtility.GetTotalItemCount("Kami_Proplevel").ToString();
-            }
+        //首页顶栏和招募页都显示当前地图可扣除的青辉石。
+        internal static void RefreshStoneBalance()
+        {
+            string count = ItemUtility.GetTotalItemCount("QinghuiStone").ToString();
+            if (UiMapData.qinghuishitext1 != null) UiMapData.qinghuishitext1.text = count;
+            if (UiMapData.stoneText != null) UiMapData.stoneText.text = count;
         }
 
         //获取缓存的 PoitSaveComponent

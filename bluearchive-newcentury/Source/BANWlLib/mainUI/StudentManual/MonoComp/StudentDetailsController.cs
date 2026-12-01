@@ -433,7 +433,9 @@ namespace BANWlLib.mainUI.StudentManual.MonoComp
                 humanIntProperty.SetValue(studentSave.StudentExtra);
                 foreach (SkillRecord record in pawn.skills.skills)
                 {
-                    record.levelInt = studentSave.SkillXPs[record.def.defName];
+                    //首次出击前使用过仓库道具的学生还没有地图技能快照。
+                    if (studentSave.SkillXPs.TryGetValue(record.def.defName, out int level))
+                        record.levelInt = level;
                 }
             }
         }

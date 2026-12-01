@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ScenPartDef>
+    <defName>BANW_WarehouseStock</defName>
+    <label>起始仓库道具</label>
+    <scenPartClass>BANWlLib.Warehouse.ScenPart_WarehouseStock</scenPartClass>
+    <category>StartingItem</category>
+    <canBeRandomlyAdded>false</canBeRandomlyAdded>
+  </ScenPartDef>
+</Defs>

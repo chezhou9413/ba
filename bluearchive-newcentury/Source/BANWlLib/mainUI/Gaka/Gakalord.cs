@@ -199,21 +199,16 @@ namespace BANWlLib.mainUI.Gaka
         //发放UP首获附赠奖励和重复学生兑换奖励。
         public static void spawStudentThing()
         {
-            Map map = Find.CurrentMap;
             foreach (gacaData gacaData in GakaMapData.gacaDatas)
             {
-                Dictionary<ThingDef, int> rewards = gacaData.RewardItems;
+                var rewards = gacaData.RewardItems;
                 if (rewards == null)
                 {
                     continue;
                 }
 
-                foreach (KeyValuePair<ThingDef, int> kvp in rewards)
-                {
-                    Thing thing = ThingMaker.MakeThing(kvp.Key);
-                    thing.stackCount = kvp.Value;
-                    PawnDropHelper.DropThing(map, thing);
-                }
+                foreach (var reward in rewards)
+                    Warehouse.WarehouseStock.Current.Add(reward.Key, reward.Value);
             }
             GakaMapData.isP3 = false;
             foreach (gacaData gacaData in GakaMapData.gacaDatas)

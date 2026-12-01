@@ -11,7 +11,7 @@ namespace BANWlLib.comp
         public int min = 2;
         public int max = 5;
         public float maxDropRate = 0.3f; // 掉落概率，0.0-1.0之间
-        public ThingDef thingToDrop; // 在 XML 里写物品的 defName
+        public ThingDef thingToDrop;
         public List<string> RaceRemove = new List<string>(); // 在 XML 里写物品的 defName
     }
 
@@ -66,12 +66,13 @@ namespace BANWlLib.comp
         }
     }
 
-    // 拦截 Pawn.Kill，死亡后在死亡位置掉落
+    //符合掉落条件的生物死亡时，在原地附近放置青辉石。
     [HarmonyPatch(typeof(Pawn))]
     [HarmonyPatch("Kill")]
     [HarmonyPatch(new Type[] { typeof(DamageInfo?), typeof(Hediff) })]
     public static class Patch_Pawn_Kill_DropGreenstone
     {
+        //按物品的堆叠上限放置在死亡地图。
         public static void Postfix(Pawn __instance)
         {
             try
@@ -86,10 +87,6 @@ namespace BANWlLib.comp
                 if (!cell.IsValid) return;
 
                 var cfg = GreenstoneDrop.Def;
-                if (cfg == null || cfg.thingToDrop == null)
-                {
-                    return;
-                }
                 // 检查种族是否在排除列表中，如果在则跳过掉落
                 if (GreenstoneDrop.RaceRemove.Contains(__instance.def.defName))
                 {
@@ -101,19 +98,20 @@ namespace BANWlLib.comp
                     return; // 概率未命中，不掉落物品
                 }
 
-                int total = GreenstoneDrop.RandomCount();
-                if (total <= 0) return;
-
-                // 拆堆按堆叠上限掉落
-                int remaining = total;
-                int limit = Math.Max(1, cfg.thingToDrop.stackLimit);
+                ThingDef stone = cfg.thingToDrop;
+                int stackLimit = Math.Max(1, stone.stackLimit);
+                int remaining = GreenstoneDrop.RandomCount();
                 while (remaining > 0)
                 {
-                    int toMake = remaining > limit ? limit : remaining;
-                    Thing thing = ThingMaker.MakeThing(cfg.thingToDrop);
-                    thing.stackCount = toMake;
-                    GenPlace.TryPlaceThing(thing, cell, map, ThingPlaceMode.Near);
-                    remaining -= toMake;
+                    int count = Math.Min(remaining, stackLimit);
+                    Thing stack = ThingMaker.MakeThing(stone);
+                    stack.stackCount = count;
+                    if (!GenPlace.TryPlaceThing(stack, cell, map, ThingPlaceMode.Near))
+                    {
+                        Log.Warning($"[GreenstoneDrop] 无法在 {cell} 附近放置{stone.LabelCap}。");
+                        return;
+                    }
+                    remaining -= count;
                 }
             }
             catch (Exception e)

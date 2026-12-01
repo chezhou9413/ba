@@ -53,7 +53,7 @@
             
             <li>
                 
-                <thingDef>BANW_Huodongbaogao_D</thingDef>
+                <warehouseItem>BANW_Huodongbaogao_D</warehouseItem>
                 
                 <count>10</count>
                 
@@ -100,7 +100,7 @@
             
             <li>
                 
-                <thingDef>Kami_Proplevel</thingDef>
+                <warehouseItem>Kami_Proplevel</warehouseItem>
                 
                 <count>100</count>
                 

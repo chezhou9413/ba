@@ -52,8 +52,14 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Amulet_One>1</BANC_Amulet_One>
-        <BANW_Amulet_2_Piece>15</BANW_Amulet_2_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Amulet_2_Piece</key><value>15</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -87,8 +93,14 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Amulet_Tow>1</BANC_Amulet_Tow>
-        <BANW_Amulet_3_Piece>20</BANW_Amulet_3_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Amulet_3_Piece</key><value>20</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -123,9 +135,15 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Amulet_Three>1</BANC_Amulet_Three>
-        <BANW_Amulet_4_Piece>30</BANW_Amulet_4_Piece><!--材料-->
-        <BANW_Amulet_2_Piece>10</BANW_Amulet_2_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Amulet_4_Piece</key><value>30</value></li>
+              <li><key>BANW_Amulet_2_Piece</key><value>10</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -161,10 +179,16 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Amulet_Four>1</BANC_Amulet_Four>
-        <BANW_Amulet_5_Piece>35</BANW_Amulet_5_Piece><!--材料-->
-        <BANW_Amulet_3_Piece>20</BANW_Amulet_3_Piece><!--材料-->
-        <BANW_Amulet_2_Piece>10</BANW_Amulet_2_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Amulet_5_Piece</key><value>35</value></li>
+              <li><key>BANW_Amulet_3_Piece</key><value>20</value></li>
+              <li><key>BANW_Amulet_2_Piece</key><value>10</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -200,10 +224,16 @@
         </equippedStatOffsets>
          <costList>
         <BANC_Amulet_Five>1</BANC_Amulet_Five>
-        <BANW_Amulet_6_Piece>40</BANW_Amulet_6_Piece><!--材料-->
-        <BANW_Amulet_4_Piece>15</BANW_Amulet_4_Piece><!--材料-->
-        <BANW_Amulet_3_Piece>5</BANW_Amulet_3_Piece><!--材料-->
         </costList>
+         <modExtensions>
+           <li Class="BANWlLib.Warehouse.WarehouseCost">
+             <items>
+               <li><key>BANW_Amulet_6_Piece</key><value>40</value></li>
+               <li><key>BANW_Amulet_4_Piece</key><value>15</value></li>
+               <li><key>BANW_Amulet_3_Piece</key><value>5</value></li>
+             </items>
+           </li>
+         </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -238,10 +268,16 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Amulet_Six>1</BANC_Amulet_Six>
-        <BANW_Amulet_7_Piece>40</BANW_Amulet_7_Piece><!--材料-->
-        <BANW_Amulet_5_Piece>15</BANW_Amulet_5_Piece><!--材料-->
-        <BANW_Amulet_4_Piece>5</BANW_Amulet_4_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Amulet_7_Piece</key><value>40</value></li>
+              <li><key>BANW_Amulet_5_Piece</key><value>15</value></li>
+              <li><key>BANW_Amulet_4_Piece</key><value>5</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -276,10 +312,16 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Amulet_Seven>1</BANC_Amulet_Seven>
-        <BANW_Amulet_8_Piece>40</BANW_Amulet_8_Piece><!--材料-->
-        <BANW_Amulet_6_Piece>15</BANW_Amulet_6_Piece><!--材料-->
-        <BANW_Amulet_5_Piece>5</BANW_Amulet_5_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Amulet_8_Piece</key><value>40</value></li>
+              <li><key>BANW_Amulet_6_Piece</key><value>15</value></li>
+              <li><key>BANW_Amulet_5_Piece</key><value>5</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -314,10 +356,16 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Amulet_Eight>1</BANC_Amulet_Eight>
-        <BANW_Amulet_9_Piece>50</BANW_Amulet_9_Piece><!--材料-->
-        <BANW_Amulet_7_Piece>15</BANW_Amulet_7_Piece><!--材料-->
-        <BANW_Amulet_6_Piece>10</BANW_Amulet_6_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Amulet_9_Piece</key><value>50</value></li>
+              <li><key>BANW_Amulet_7_Piece</key><value>15</value></li>
+              <li><key>BANW_Amulet_6_Piece</key><value>10</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -352,10 +400,16 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Amulet_Nine>1</BANC_Amulet_Nine>
-        <BANW_Amulet_10_Piece>60</BANW_Amulet_10_Piece><!--材料-->
-        <BANW_Amulet_8_Piece>20</BANW_Amulet_8_Piece><!--材料-->
-        <BANW_Amulet_7_Piece>10</BANW_Amulet_7_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Amulet_10_Piece</key><value>60</value></li>
+              <li><key>BANW_Amulet_8_Piece</key><value>20</value></li>
+              <li><key>BANW_Amulet_7_Piece</key><value>10</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -420,8 +474,14 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Watch_One>1</BANC_Watch_One>
-        <BANW_Watch_2_Piece>15</BANW_Watch_2_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Watch_2_Piece</key><value>15</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -454,8 +514,14 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Watch_Tow>1</BANC_Watch_Tow>
-        <BANW_Watch_3_Piece>20</BANW_Watch_3_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Watch_3_Piece</key><value>20</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -489,9 +555,15 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Watch_Three>1</BANC_Watch_Three>
-        <BANW_Watch_4_Piece>30</BANW_Watch_4_Piece><!--材料-->
-        <BANW_Watch_2_Piece>10</BANW_Watch_2_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Watch_4_Piece</key><value>30</value></li>
+              <li><key>BANW_Watch_2_Piece</key><value>10</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -526,10 +598,16 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Watch_Four>1</BANC_Watch_Four>
-        <BANW_Watch_5_Piece>35</BANW_Watch_5_Piece><!--材料-->
-        <BANW_Watch_3_Piece>20</BANW_Watch_3_Piece><!--材料-->
-        <BANW_Watch_2_Piece>10</BANW_Watch_2_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Watch_5_Piece</key><value>35</value></li>
+              <li><key>BANW_Watch_3_Piece</key><value>20</value></li>
+              <li><key>BANW_Watch_2_Piece</key><value>10</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -564,10 +642,16 @@
         </equippedStatOffsets>
          <costList>
         <BANC_Watch_Five>1</BANC_Watch_Five>
-        <BANW_Watch_6_Piece>40</BANW_Watch_6_Piece><!--材料-->
-        <BANW_Watch_4_Piece>15</BANW_Watch_4_Piece><!--材料-->
-        <BANW_Watch_3_Piece>5</BANW_Watch_3_Piece><!--材料-->
         </costList>
+         <modExtensions>
+           <li Class="BANWlLib.Warehouse.WarehouseCost">
+             <items>
+               <li><key>BANW_Watch_6_Piece</key><value>40</value></li>
+               <li><key>BANW_Watch_4_Piece</key><value>15</value></li>
+               <li><key>BANW_Watch_3_Piece</key><value>5</value></li>
+             </items>
+           </li>
+         </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -602,10 +686,16 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Watch_Six>1</BANC_Watch_Six>
-        <BANW_Watch_7_Piece>40</BANW_Watch_7_Piece><!--材料-->
-        <BANW_Watch_5_Piece>15</BANW_Watch_5_Piece><!--材料-->
-        <BANW_Watch_4_Piece>5</BANW_Watch_4_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Watch_7_Piece</key><value>40</value></li>
+              <li><key>BANW_Watch_5_Piece</key><value>15</value></li>
+              <li><key>BANW_Watch_4_Piece</key><value>5</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -640,10 +730,16 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Watch_Seven>1</BANC_Watch_Seven>
-        <BANW_Watch_8_Piece>40</BANW_Watch_8_Piece><!--材料-->
-        <BANW_Watch_6_Piece>15</BANW_Watch_6_Piece><!--材料-->
-        <BANW_Watch_5_Piece>5</BANW_Watch_5_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Watch_8_Piece</key><value>40</value></li>
+              <li><key>BANW_Watch_6_Piece</key><value>15</value></li>
+              <li><key>BANW_Watch_5_Piece</key><value>5</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -678,10 +774,16 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Watch_Eight>1</BANC_Watch_Eight>
-        <BANW_Watch_9_Piece>50</BANW_Watch_9_Piece><!--材料-->
-        <BANW_Watch_7_Piece>15</BANW_Watch_7_Piece><!--材料-->
-        <BANW_Watch_6_Piece>10</BANW_Watch_6_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Watch_9_Piece</key><value>50</value></li>
+              <li><key>BANW_Watch_7_Piece</key><value>15</value></li>
+              <li><key>BANW_Watch_6_Piece</key><value>10</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -716,10 +818,16 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Watch_Nine>1</BANC_Watch_Nine>
-        <BANW_Watch_10_Piece>60</BANW_Watch_10_Piece><!--材料-->
-        <BANW_Watch_8_Piece>20</BANW_Watch_8_Piece><!--材料-->
-        <BANW_Watch_7_Piece>10</BANW_Watch_7_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Watch_10_Piece</key><value>60</value></li>
+              <li><key>BANW_Watch_8_Piece</key><value>20</value></li>
+              <li><key>BANW_Watch_7_Piece</key><value>10</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -786,8 +894,14 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Necklace_One>1</BANC_Necklace_One>
-        <BANW_Necklace_2_Piece>15</BANW_Necklace_2_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Necklace_2_Piece</key><value>15</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -822,8 +936,14 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Necklace_Tow>1</BANC_Necklace_Tow>
-        <BANW_Necklace_3_Piece>20</BANW_Necklace_3_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Necklace_3_Piece</key><value>20</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -858,9 +978,15 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Necklace_Three>1</BANC_Necklace_Three>
-        <BANW_Necklace_4_Piece>30</BANW_Necklace_4_Piece><!--材料-->
-        <BANW_Necklace_2_Piece>10</BANW_Necklace_2_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Necklace_4_Piece</key><value>30</value></li>
+              <li><key>BANW_Necklace_2_Piece</key><value>10</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -896,10 +1022,16 @@
         </equippedStatOffsets>
          <costList>
         <BANC_Necklace_Four>1</BANC_Necklace_Four>
-        <BANW_Necklace_5_Piece>35</BANW_Necklace_5_Piece><!--材料-->
-        <BANW_Necklace_3_Piece>20</BANW_Necklace_3_Piece><!--材料-->
-        <BANW_Necklace_2_Piece>10</BANW_Necklace_2_Piece><!--材料-->
         </costList>
+         <modExtensions>
+           <li Class="BANWlLib.Warehouse.WarehouseCost">
+             <items>
+               <li><key>BANW_Necklace_5_Piece</key><value>35</value></li>
+               <li><key>BANW_Necklace_3_Piece</key><value>20</value></li>
+               <li><key>BANW_Necklace_2_Piece</key><value>10</value></li>
+             </items>
+           </li>
+         </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -939,10 +1071,16 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Necklace_Five>1</BANC_Necklace_Five>
-        <BANW_Necklace_6_Piece>40</BANW_Necklace_6_Piece><!--材料-->
-        <BANW_Necklace_4_Piece>15</BANW_Necklace_4_Piece><!--材料-->
-        <BANW_Necklace_3_Piece>5</BANW_Necklace_3_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Necklace_6_Piece</key><value>40</value></li>
+              <li><key>BANW_Necklace_4_Piece</key><value>15</value></li>
+              <li><key>BANW_Necklace_3_Piece</key><value>5</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -978,10 +1116,16 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Necklace_Six>1</BANC_Necklace_Six>
-        <BANW_Necklace_7_Piece>40</BANW_Necklace_7_Piece><!--材料-->
-        <BANW_Necklace_5_Piece>15</BANW_Necklace_5_Piece><!--材料-->
-        <BANW_Necklace_4_Piece>5</BANW_Necklace_4_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Necklace_7_Piece</key><value>40</value></li>
+              <li><key>BANW_Necklace_5_Piece</key><value>15</value></li>
+              <li><key>BANW_Necklace_4_Piece</key><value>5</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -1017,10 +1161,16 @@
         </equippedStatOffsets>
          <costList>
         <BANC_Necklace_Seven>1</BANC_Necklace_Seven>
-        <BANW_Necklace_8_Piece>40</BANW_Necklace_8_Piece><!--材料-->
-        <BANW_Necklace_6_Piece>15</BANW_Necklace_6_Piece><!--材料-->
-        <BANW_Necklace_5_Piece>5</BANW_Necklace_5_Piece><!--材料-->
         </costList>
+         <modExtensions>
+           <li Class="BANWlLib.Warehouse.WarehouseCost">
+             <items>
+               <li><key>BANW_Necklace_8_Piece</key><value>40</value></li>
+               <li><key>BANW_Necklace_6_Piece</key><value>15</value></li>
+               <li><key>BANW_Necklace_5_Piece</key><value>5</value></li>
+             </items>
+           </li>
+         </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -1056,10 +1206,16 @@
         </equippedStatOffsets>
         <costList>
         <BANC_Necklace_Eight>1</BANC_Necklace_Eight>
-        <BANW_Necklace_9_Piece>50</BANW_Necklace_9_Piece><!--材料-->
-        <BANW_Necklace_7_Piece>15</BANW_Necklace_7_Piece><!--材料-->
-        <BANW_Necklace_6_Piece>10</BANW_Necklace_6_Piece><!--材料-->
         </costList>
+        <modExtensions>
+          <li Class="BANWlLib.Warehouse.WarehouseCost">
+            <items>
+              <li><key>BANW_Necklace_9_Piece</key><value>50</value></li>
+              <li><key>BANW_Necklace_7_Piece</key><value>15</value></li>
+              <li><key>BANW_Necklace_6_Piece</key><value>10</value></li>
+            </items>
+          </li>
+        </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>
@@ -1095,10 +1251,16 @@
         </equippedStatOffsets>
          <costList>
         <BANC_Necklace_Nine>1</BANC_Necklace_Nine>
-        <BANW_Necklace_10_Piece>60</BANW_Necklace_10_Piece><!--材料-->
-        <BANW_Necklace_8_Piece>20</BANW_Necklace_8_Piece><!--材料-->
-        <BANW_Necklace_7_Piece>10</BANW_Necklace_7_Piece><!--材料-->
         </costList>
+         <modExtensions>
+           <li Class="BANWlLib.Warehouse.WarehouseCost">
+             <items>
+               <li><key>BANW_Necklace_10_Piece</key><value>60</value></li>
+               <li><key>BANW_Necklace_8_Piece</key><value>20</value></li>
+               <li><key>BANW_Necklace_7_Piece</key><value>10</value></li>
+             </items>
+           </li>
+         </modExtensions>
         <apparel>
             <wornGraphicPath></wornGraphicPath>
             <bodyPartGroups>

@@ -73,6 +73,7 @@ namespace BANWlLib.mainUI.Gaka
                 else ExtGakaData(students[0]);
                 GakaMapData.gamecomp_GakaAction.updataGacaPoit(tenGacha ? 10 : 1);
                 settled = true;
+                MapComponent_EveryFrame.RefreshStoneBalance();
 
                 GakaMapData.activeAnimation = prepared;
                 UiMapData.isLocKBack = true;

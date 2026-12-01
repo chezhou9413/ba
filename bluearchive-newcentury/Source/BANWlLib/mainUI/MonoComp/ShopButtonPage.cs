@@ -74,17 +74,14 @@ namespace BANWlLib
         private void UpdateVisual(bool selected)
         {
             isSelectedState = selected;
+            ApplyTabStyle(backgroundImageComponent, labelTextComponent, selected);
+        }
 
-            if (selected)
-            {
-                labelTextComponent.color = SelectedTextColor;
-                backgroundImageComponent.sprite = UiMapData.shopButtonImageSelect;
-            }
-            else
-            {
-                labelTextComponent.color = UnselectedTextColor;
-                backgroundImageComponent.sprite = UiMapData.shopButtonImageNoSelect;
-            }
+        //商店分页和仓库选项共用页签底图与选中文字颜色。
+        internal static void ApplyTabStyle(Image background, Text label, bool selected)
+        {
+            label.color = selected ? SelectedTextColor : UnselectedTextColor;
+            background.sprite = selected ? UiMapData.shopButtonImageSelect : UiMapData.shopButtonImageNoSelect;
         }
     }
 }

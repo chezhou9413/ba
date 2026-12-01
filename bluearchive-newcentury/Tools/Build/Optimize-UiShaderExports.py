@@ -1,5 +1,6 @@
 """按已导出的 UI 材质裁剪无效场景采样，并编译检查修改后的着色器。"""
 from pathlib import Path
+import argparse
 import gzip
 import json
 import re
@@ -94,8 +95,9 @@ def specialize_panda(source):
 
 def main():
     """全部阶段通过游戏编译器与布局检查后，才写回资源。"""
-    mod = Path(__file__).resolve().parents[2]
-    root = mod / "1.7/Data/RimUnity"
+    parser = argparse.ArgumentParser(description="编译并整理 UI 导出的着色器")
+    parser.add_argument("mod", nargs="?", type=Path, default=Path(__file__).resolve().parents[2], help="含 1.7/Data/RimUnity 的模组或暂存目录")
+    root = parser.parse_args().mod.resolve(strict=True) / "1.7/Data/RimUnity"
     assets = json.loads(read(root / "catalog.json"))["assets"]
     selected = [(a, json.loads(read(root / a["file"]))) for a in assets if a["type"] == "Shader"]
     selected = [(a, d) for a, d in selected if d["sourceName"] in ("VFX/Pandavfx_v2.3", "BAUIMIAN/UI/Cost Ring Progress")]

@@ -31,6 +31,12 @@ namespace BANWlLib.comp
         //缓存 Hediff 引用。
         private Hediff cachedHediff = null;
         private int lastHediffCheckTick = 0;
+        //同步仓库或出击恢复的等级状态，避免首次更新重建同一个 Hediff。
+        public void TrackExperience(Hediff current)
+        {
+            cachedHediff = hediff = current;
+            Severit = current.Severity;
+        }
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);

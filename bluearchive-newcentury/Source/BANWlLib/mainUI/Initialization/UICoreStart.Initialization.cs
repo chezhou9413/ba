@@ -94,6 +94,7 @@ namespace BANWlLib
                 UiMapData.qinghuishitext1 = UiMapData.mainUI.transform.Find("daohang").transform.Find("qinghuishishuliang").GetComponent<Engine.UI.Text>();
                 UiMapData.huangpiaotext1 = UiMapData.mainUI.transform.Find("daohang").transform.Find("qianxianshi").GetComponent<Engine.UI.Text>();
                 UiMapData.mainUI.transform.Find("fanhui").gameObject.AddComponent<MonoComp_BackButton>();
+                Warehouse.WarehousePage.Install(UiMapData.mainUI);
                 //音乐使用原版播放器，移除旧预制体声源以免重新激活界面时自动播放。
                 Engine.Object.Destroy(UiMapData.mainUI.transform.Find("BgmPlay").gameObject);
                 UiMapData.mainAudioPlay = UiMapData.mainUI.transform.Find("SoundEffectPlay").GetComponent<AudioSource>();
@@ -124,6 +125,7 @@ namespace BANWlLib
                 Gakalord.lordGaka(UiMapData.bundle);
                 timing.Mark("抽卡界面资源");
                 shotlord.Initializeshotlord();
+                UiMapData.mainUI.AddComponent<Warehouse.WarehouseBalanceDisplay>();
                 timing.Mark("商店商品");
                 return true;
             }

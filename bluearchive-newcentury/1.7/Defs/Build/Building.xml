@@ -16,8 +16,14 @@
     <costList>
       <Steel>50</Steel>
       <WoodLog>20</WoodLog>
-      <Kami_Proplevel>5</Kami_Proplevel>
     </costList>
+    <modExtensions>
+      <li Class="BANWlLib.Warehouse.WarehouseCost">
+        <items>
+          <li><key>Kami_Proplevel</key><value>5</value></li>
+        </items>
+      </li>
+    </modExtensions>
     <altitudeLayer>Building</altitudeLayer>
     <fillPercent>0.5</fillPercent>
     <useHitPoints>True</useHitPoints>

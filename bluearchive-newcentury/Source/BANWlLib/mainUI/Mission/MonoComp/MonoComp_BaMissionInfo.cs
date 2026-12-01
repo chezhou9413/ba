@@ -114,7 +114,9 @@ namespace BANWlLib.mainUI.Mission.MonoComp
             {
                 GameObject MissionTargetObj = GameObject.Instantiate(MissionMapData.MissionRewardNode, RewardContent.transform);
                 MissionTargetObj.transform.Find("pingzhi/" + a.quality.ToString().ToLower()).gameObject.SetActive(true);
-                MissionTargetObj.transform.Find("bodyMain").GetComponent<Image>().sprite = RimWorldUISpriteUtil.GetSpriteFromThingDef(a.thingDef);
+                var icon = MissionTargetObj.transform.Find("bodyMain").GetComponent<Image>();
+                if (a.warehouseItem != null) Images.BAUIImageCache.SetImage(icon, a.warehouseItem.iconPath);
+                else icon.sprite = RimWorldUISpriteUtil.GetSpriteFromThingDef(a.thingDef);
                 MissionTargetObj.transform.Find("cont").GetComponent<Engine.UI.Text>().text = "X" + a.count;
             }
         }

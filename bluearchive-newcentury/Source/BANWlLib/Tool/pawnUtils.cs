@@ -123,7 +123,7 @@ namespace BANWlLib.Tool
             return a;
         }
 
-        //在重新出击时恢复等级经验进度。
+        //恢复或写入等级进度，首次出击时等级状态可能尚未生成。
         public static void SetStudentLv(Pawn pawn,float value)
         {
             if (hediffDef == null)
@@ -131,10 +131,14 @@ namespace BANWlLib.Tool
                 hediffDef = HediffDef.Named("BANW_LevelTrait");
             }
             Hediff hediff = pawn.health.hediffSet.GetFirstHediffOfDef(hediffDef);
-            if (hediff != null)
+            if (hediff == null)
             {
+                hediff = HediffMaker.MakeHediff(hediffDef, pawn);
                 hediff.Severity = value;
+                pawn.health.AddHediff(hediff);
             }
+            else hediff.Severity = value;
+            pawn.GetComp<BANWlLib.comp.LevelVisualComp>()?.TrackExperience(hediff);
         }
 
         //获取 Pawn 对应的学生数据，通过当前名册定位 UI 学生定义。

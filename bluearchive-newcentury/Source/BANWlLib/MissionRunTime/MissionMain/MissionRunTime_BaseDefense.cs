@@ -73,6 +73,11 @@ namespace BANWlLib.MissionRunTime.MissionMain
             foreach (MissionReward missionReward in def.Reward)
             {
                 int count = missionReward.count;
+                if (missionReward.warehouseItem != null)
+                {
+                    Warehouse.WarehouseStock.Current.Add(missionReward.warehouseItem, count);
+                    continue;
+                }
                 Thing rewardThing = PawnDropHelper.DropProp(rewardMap, missionReward.thingDef, count);
                 if (rewardThing != null)
                 {
