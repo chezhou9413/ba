@@ -48,13 +48,10 @@
 				<li Class="ScenPart_PlayerPawnsArriveMethod">
 					<def>PlayerPawnsArriveMethod</def>
 				</li>
-				<li Class="ScenPart_ScatterThingsNearPlayerStart">
-					<!-- def 必须是 ScenPartDef，之前误填成 ThingDef（BANW_Huodongbaogao_D）导致 null def 报错。 -->
-					<def>ScatterThingsNearPlayerStart</def>
-					<!-- 开局撒在玩家附近的物品：5 本特级活动报告书。 -->
-					<thingDef>BANW_Huodongbaogao_D</thingDef>
+				<li Class="BANWlLib.Warehouse.ScenPart_WarehouseStock">
+					<def>BANW_WarehouseStock</def>
+					<item>BANW_Huodongbaogao_D</item>
 					<count>5</count>
-					<allowRoofed>True</allowRoofed>
 				</li>
 				<li Class="ScenPart_ScatterThingsNearPlayerStart">
 					<def>ScatterThingsNearPlayerStart</def>
