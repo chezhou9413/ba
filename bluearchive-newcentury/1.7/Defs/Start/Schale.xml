@@ -49,7 +49,6 @@
 					<def>PlayerPawnsArriveMethod</def>
 				</li>
 				<li Class="BANWlLib.Warehouse.ScenPart_WarehouseStock">
-					<!-- 报告书已改为 WarehouseItemDef，不能再当 ThingDef 撒在地图上，改为开局直接入仓库。 -->
 					<def>BANW_WarehouseStock</def>
 					<item>BANW_Huodongbaogao_D</item>
 					<count>5</count>

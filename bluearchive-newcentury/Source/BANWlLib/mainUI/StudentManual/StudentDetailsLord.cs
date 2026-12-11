@@ -3,6 +3,7 @@ using BANWlLib.mainUI.ManualUI;
 using BANWlLib.Tool;
 using BANWlLib.mainUI.MonoComp;
 using BANWlLib.mainUI.StudentManual.MonoComp;
+using BANWlLib.Warehouse;
 using Verse;
 
 namespace BANWlLib.mainUI.StudentManual
@@ -21,7 +22,18 @@ namespace BANWlLib.mainUI.StudentManual
         }
 
         //释放上一页引用后激活并更新数据，图片在布局完成后按当前学生路径加载。
-        public static void ShowStudentDetail(BaStudentUI baStudent)
+        public static void ShowStudentDetail(BaStudentUI baStudent) => ShowStudentDetail(baStudent, true);
+
+        //从仓库直达使用页，返回时直接回到仓库里的原物品。
+        internal static void OpenWarehouseItem(BaStudentDef def, WarehouseItemDef item, WarehouseItemDef upgrade)
+        {
+            ManualLord.ExecuteManualUI();
+            ShowStudentDetail(def.BaStudentUI, false);
+            studentDetails.DetailTabs.OpenForItem(item, upgrade);
+        }
+
+        //从手册列表点开时单独压入详情，仓库入口则共用手册这一层导航。
+        private static void ShowStudentDetail(BaStudentUI baStudent, bool fromList)
         {
             ManualMapData.isOpenDetail = true;
             ManualMapData.StudentDetailOBJ.SetActive(false);
@@ -36,7 +48,7 @@ namespace BANWlLib.mainUI.StudentManual
                 return;
             }
             ManualMapData.StudentDetailOBJ.SetActive(true);
-            MonoComp_BackButton.instance.setNewObj(ManualMapData.StudentDetailOBJ, null);
+            if (fromList) MonoComp_BackButton.instance.setNewObj(ManualMapData.StudentDetailOBJ, null);
             studentDetails.BaStudentUI = baStudent;
             StudentRosterUtility.SyncAllStudentRuntimeState(tracker);
             studentDetails.studentData = StudentRosterUtility.GetStudentData(tracker, baStudent.StudentId);

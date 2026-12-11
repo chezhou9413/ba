@@ -49,11 +49,12 @@ namespace BANWlLib.mainUI.Images
             return null;
         }
 
-        //转换为原版图标路径，其他目录不参与原版资源查找。
+        //共享目录和当前版本的 Textures 都由游戏加载，同一纹理可供界面和遮罩共用。
         internal static string NativePath(string key)
         {
-            const string prefix = "Common/Textures/";
-            return key.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ? key.Substring(prefix.Length) : null;
+            const string common = "Common/Textures/", versioned = "1.7/Textures/";
+            if (key.StartsWith(common, StringComparison.OrdinalIgnoreCase)) return key.Substring(common.Length);
+            return key.StartsWith(versioned, StringComparison.OrdinalIgnoreCase) ? key.Substring(versioned.Length) : null;
         }
     }
 }

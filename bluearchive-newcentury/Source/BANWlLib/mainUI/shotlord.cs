@@ -192,5 +192,32 @@ namespace BANWlLib
             }
         }
 
+        //从强化材料定位到实际出售它的商品和分页，保留商店原有购买流程。
+        internal static bool ShowProduct(string defName)
+        {
+            var tabs = UiMapData.mainUI.transform.Find("shangdian/xuanze");
+            foreach (var page in new[] { (UiMapData.Fragment2OBJ, "Fragment2", "shenmingwenzi2"),
+                (UiMapData.ordinaryOBJ, "ordinary", "yiban"), (UiMapData.Fragment1OBJ, "Fragment1", "shenmingwenzi1") })
+            {
+                int index = page.Item1.FindIndex(go => go.GetComponent<shotData>().shot.ProductDefName == defName);
+                if (index < 0) continue;
+                UICoreStart.ShowShopUI();
+                UiMapData.selectShotPage = tabs.Find(page.Item3).gameObject;
+                showpageUI(page.Item2);
+                var content = (RectTransform)UiMapData.shotpet.transform;
+                var scroll = content.GetComponentInParent<RimUnity.UI.ScrollRect>();
+                var grid = content.GetComponent<RimUnity.UI.GridLayoutGroup>();
+                RimUnity.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+                float top = ((RectTransform)page.Item1[index].transform).anchoredPosition.y;
+                scroll.StopMovement();
+                float offset = Math.Clamp(-top - grid.cellSize.y * .5f, 0, Math.Max(0, content.rect.height - scroll.viewport.rect.height));
+                content.anchoredPosition = new Vector2(content.anchoredPosition.x, offset);
+                UiMapData.dsptext.text = page.Item1[index].GetComponent<shotData>().shot.ProductDescription;
+                page.Item1[index].GetComponent<RimUnity.UI.Button>().Select();
+                return true;
+            }
+            return false;
+        }
+
     }
 }

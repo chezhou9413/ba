@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using BANWlLib.mainUI.Images;
 using BANWlLib.mainUI.MonoComp;
+using BANWlLib.StudentEquipment;
 using BANWlLib.Tool;
+using newpro;
 using RimUnity;
 using RimUnity.UI;
 using static BANWlLib.Warehouse.WarehouseWidgets;
@@ -23,7 +25,7 @@ internal sealed class WarehousePage : MonoBehaviour
     private WarehouseItemDef selected;
     private Image largeFrame, largeIcon;
     private Text title, category, description, owned, useLabel, filterLabel, notice, empty;
-    private Text products, amounts;
+    private Text upgradeTargets, blueprintAmounts;
     private Button use;
     private GameObject filterMenu, designList;
     private readonly List<(WarehouseCategory? category, Image face, Text label)> tagChoices = new();
@@ -110,12 +112,12 @@ internal sealed class WarehousePage : MonoBehaviour
         title = Label(info, "", 20, 308, 650, 70, 45);
         FitLine(title, 27);
         description = Label(info, "", 44, 392, 602, 152, 30, TextAnchor.UpperLeft, style: FontStyle.Normal);
-        var recipes = Box(info, "设计图用途", 44, 385, 602, 174);
-        designList = recipes.gameObject;
-        Label(recipes, "可制作的装备", 0, 0, 450, 38, 26, TextAnchor.MiddleLeft, DetailBlue);
-        Label(recipes, "每件用量", 450, 0, 152, 38, 26, TextAnchor.MiddleRight, DetailBlue);
-        products = Label(recipes, "", 0, 43, 478, 131, 29, TextAnchor.UpperLeft, style: FontStyle.Normal);
-        amounts = Label(recipes, "", 478, 43, 124, 131, 29, TextAnchor.UpperRight, style: FontStyle.Normal);
+        var upgrades = Box(info, "设计图用途", 44, 385, 602, 174);
+        designList = upgrades.gameObject;
+        Label(upgrades, "升阶目标", 0, 0, 450, 38, 26, TextAnchor.MiddleLeft, DetailBlue);
+        Label(upgrades, "所需图纸", 450, 0, 152, 38, 26, TextAnchor.MiddleRight, DetailBlue);
+        upgradeTargets = Label(upgrades, "", 0, 43, 478, 131, 29, TextAnchor.UpperLeft, style: FontStyle.Normal);
+        blueprintAmounts = Label(upgrades, "", 478, 43, 124, 131, 29, TextAnchor.UpperRight, style: FontStyle.Normal);
         designList.SetActive(false);
         var footer = Box(left, "道具操作", 0, -184, DetailsWidth, 184, Vector2.zero);
         notice = Label(footer, "", 40, 0, 610, 56, 25, TextAnchor.MiddleLeft, style: FontStyle.Normal);
@@ -135,7 +137,7 @@ internal sealed class WarehousePage : MonoBehaviour
         SlicedSkin(Paint(right, Color.white), "背景框", new Vector4(26, 28, 26, 132), 1.35f);
         Label(right, "持有道具", 33, 6, 340, 75, 40, TextAnchor.MiddleLeft, Color.white);
         var tags = IconButton(right, "筛选按钮", -410, 7, 265, 70, OpenFilter, Vector2.one);
-        filterLabel = Label(tags.transform, "全部道具", 42, 0, 181, 68, 30);
+        filterLabel = TabLabel((RectTransform)tags.transform, "全部道具", 30, FontStyle.Bold, left: .215f, right: .145f);
         FitLine(filterLabel, 24);
         IconButton(right, "三↑", -128, 7, 109, 70, () => { reversed = !reversed; Refresh(true); }, Vector2.one);
         var entry = Row(right, "关键词", 28, 108, 142, 70);
@@ -145,7 +147,7 @@ internal sealed class WarehousePage : MonoBehaviour
             () => { Refresh(true); search.Field.ActivateInputField(); }, Vector2.one);
         var list = Box(right, "物品列表", 0, 0, 0, 0);
         Fill(list, 28, 198, 22, 28);
-        grid = new WarehouseGrid(list, tooltip, item => Refresh(false, item));
+        grid = new WarehouseGrid(list, tooltip, SelectItem);
         empty = Label(Row(right, "空列表提示", 30, 294, 55, 80), "", 32);
     }
 
@@ -156,7 +158,7 @@ internal sealed class WarehousePage : MonoBehaviour
         Fill(cover);
         filterMenu = cover.gameObject;
         Click(Paint(cover, Color.clear), GoBack);
-        var menu = Box(cover, "分类", -410, 78, 322, 460, Vector2.one);
+        var menu = Box(cover, "分类", -410, 78, 322, 10 + 90 * (1 + Enum.GetValues<WarehouseCategory>().Length), Vector2.one);
         Paint(menu, Paper, true);
         AddTag(menu, null, 0);
         int i = 1;
@@ -175,8 +177,7 @@ internal sealed class WarehousePage : MonoBehaviour
             GoBack();
             Refresh(true);
         });
-        var label = Label(rect, tag.HasValue ? WarehouseItemDef.CategoryLabel(tag.Value) : "全部道具",
-            12, 0, 282, 88, 32, style: FontStyle.Italic);
+        var label = TabLabel(rect, tag.HasValue ? WarehouseItemDef.CategoryLabel(tag.Value) : "全部道具", 32);
         tagChoices.Add((tag, face, label));
     }
 
@@ -217,7 +218,20 @@ internal sealed class WarehousePage : MonoBehaviour
         grid.Update();
         if (!dirty) return;
         Refresh(false);
-        dialog.RefreshBalance();
+        dialog.RefreshVisible();
+    }
+
+    //点选只切换选中框和详情。若同帧库存已变，先从实际库存重新确定选中项。
+    private void SelectItem(WarehouseItemDef item)
+    {
+        if (dirty)
+        {
+            Refresh(false, item);
+            dialog.RefreshVisible();
+            return;
+        }
+        grid.Select(item);
+        RefreshDetails(item);
     }
 
     //合并标签与中文名称查询，仅枚举正库存并更新当前选择。
@@ -232,28 +246,34 @@ internal sealed class WarehousePage : MonoBehaviour
         if (reversed) items.Reverse();
         var next = preferred ?? selected;
         if (next == null || !items.Contains(next)) next = items.FirstOrDefault();
+        grid.Set(items, next, stock, reset);
+        filterLabel.text = filter.HasValue ? WarehouseItemDef.CategoryLabel(filter.Value) : "全部道具";
+        empty.text = next != null ? "" : (stock.Items.Any() ? "没有找到匹配的道具" : "仓库暂无道具");
+        RefreshDetails(next);
+    }
+
+    //更新所选道具的资料、持有数量和操作条件。
+    private void RefreshDetails(WarehouseItemDef next)
+    {
         if (next != selected)
         {
             selected = next;
             ShowItem();
         }
-        grid.Set(items, selected, stock, reset);
-        filterLabel.text = filter.HasValue ? WarehouseItemDef.CategoryLabel(filter.Value) : "全部道具";
-        empty.text = selected != null ? "" : (stock.Items.Any() ? "没有找到匹配的道具" : "仓库暂无道具");
         largeFrame.gameObject.SetActive(selected != null);
         title.text = selected?.LabelCap.ToString() ?? "未选择道具";
         category.text = selected == null ? "" : WarehouseItemDef.CategoryLabel(selected.category);
         owned.text = selected == null ? "0" : stock.Count(selected).ToString();
         use.interactable = UpdateUseHint();
-        useLabel.text = use.interactable ? "使用" : "不可使用";
+        useLabel.text = selected?.category == WarehouseCategory.Equipment ? "取出一件" : use.interactable ? "前往使用" : "不可使用";
     }
 
-    //切换道具时才读图标与配方，刷新库存数量时沿用已经排好的详情。
+    //切换道具时读取图标和升阶用途，数量刷新时沿用当前详情。
     private void ShowItem()
     {
         if (selected != null)
         {
-            Skin(largeFrame, selected.FrameImage);
+            SetItemFrame(largeFrame, selected);
             BAUIImageCache.SetImage(largeIcon, selected.iconPath);
         }
         description.text = selected?.description ?? "";
@@ -261,9 +281,9 @@ internal sealed class WarehousePage : MonoBehaviour
         designList.SetActive(design);
         description.gameObject.SetActive(!design);
         if (!design) return;
-        var recipes = WarehouseCost.ProductsUsing(selected).ToList();
-        products.text = string.Join("\n", recipes.Select(r => r.product.LabelCap.ToString()));
-        amounts.text = string.Join("\n", recipes.Select(r => r.count + " 张"));
+        var upgrades = EquipmentUpgradeCost.TargetsUsing(selected).ToList();
+        upgradeTargets.text = string.Join("\n", upgrades.Select(u => u.target.LabelCap.ToString()));
+        blueprintAmounts.text = string.Join("\n", upgrades.Select(u => u.count + " 张"));
     }
 
     //按当前道具重新给出使用条件，区分缺少适用学生和学生已满。
@@ -273,25 +293,31 @@ internal sealed class WarehousePage : MonoBehaviour
         if (selected == null) return false;
         if (selected.Usable)
         {
-            bool matched = false;
-            foreach (var student in StudentRosterUtility.GetTracker().HaveStudent)
-            {
-                if (!WarehouseUse.Applies(selected, student, out var def)) continue;
-                if (WarehouseUse.Capacity(selected, student, def) > 0) return true;
-                matched = true;
-            }
-            notice.text = matched ? "适用学生均已达到上限。" : "尚未招募可使用该道具的学生。";
+            var targets = WarehouseStudentTarget.Find(selected, out string hint);
+            notice.text = hint;
+            return targets.Count > 0;
         }
-        else if (selected.category == WarehouseCategory.Design)
-            notice.text = "制作完成时从仓库扣除图纸。";
-        else if (selected.category == WarehouseCategory.Currency)
+        if (selected.category == WarehouseCategory.Currency)
             notice.text = "可用于商店兑换和建造基沃托斯制作台。";
+        else if (selected.category == WarehouseCategory.Equipment)
+        {
+            notice.text = "在学生详情中穿戴，也可取出供基地使用。";
+            return Verse.Find.CurrentMap?.IsPlayerHome == true;
+        }
         return false;
     }
 
-    //复用数量弹窗，切换道具时重新列出适用学生。
+    //养成道具跳转到学生的使用页，成品装备沿用取出操作。
     private void OpenUse()
     {
+        if (selected?.category == WarehouseCategory.Equipment)
+        {
+            var gear = selected;
+            var map = Verse.Find.CurrentMap;
+            if (map?.IsPlayerHome == true && ItemUtility.TryRemoveItem(gear.defName, 1,
+                () => PawnDropHelper.DropProp(map, gear.Apparel, 1) != null)) Refresh(false);
+            return;
+        }
         if (selected == null || !selected.Usable) return;
         grid.ClearHover();
         dialog.Open(selected);

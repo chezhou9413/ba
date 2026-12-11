@@ -1,5 +1,7 @@
 using BANWlLib.BaDef;
 using BANWlLib.KindStats;
+using BANWlLib.StudentEquipment;
+using BANWlLib.Warehouse;
 using BANWlLib.mainUI.Mission.GameComp;
 using BANWlLib.mainUI.Mission.MonoComp;
 using BANWlLib.mainUI.pojo;
@@ -113,11 +115,13 @@ namespace BANWlLib.Tool
                 resolvedPawn = FindRuntimeStudentPawn(studentData.DefName);
             }
 
+            bool bound = studentData.StudentPawn != resolvedPawn;
             studentData.StudentPawn = resolvedPawn;
             studentData.isGoing = resolvedPawn != null;
 
             if (resolvedPawn != null)
             {
+                if (bound) StudentLoadout.Bind(studentData);
                 int level = pawnUtils.getStudentLv(resolvedPawn);
                 if (level > 0)
                 {
@@ -139,6 +143,7 @@ namespace BANWlLib.Tool
 
             if (studentData.isGoing)
             {
+                StudentLoadout.Bind(studentData);
                 int level = pawnUtils.getStudentLv(pawn);
                 if (level > 0)
                 {
@@ -196,6 +201,14 @@ namespace BANWlLib.Tool
             }
 
             pawnUtils.setStudentSave(pawn, tracker);
+
+            //学生真正离册时把占用的装备返还仓库。
+            var lost = GetStudentData(tracker, studentId);
+            if (lost != null)
+            {
+                foreach (var item in lost.equipment) WarehouseStock.Current.Add(item, 1);
+                lost.equipment.Clear();
+            }
 
             tracker.HaveStudent.RemoveAll(student =>
                 student != null &&

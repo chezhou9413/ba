@@ -1,10 +1,11 @@
 using System.Collections.Generic;
+using BANWlLib.StudentEquipment;
 using Verse;
 
 namespace BANWlLib.Warehouse;
 
 //道具标签用于筛选，也区分仓库中可执行的用途。
-public enum WarehouseCategory { Report, Eleph, Currency, Design }
+public enum WarehouseCategory { Report, Eleph, Currency, Design, Equipment }
 
 //物品格沿用素材的三种底色。
 public enum WarehouseFrame { Blue, Gold, Purple }
@@ -18,8 +19,11 @@ public sealed class WarehouseItemDef : Def
     public float experience;
     public List<string> students;
     public string student;
+    [Unsaved] public EquipmentSeriesDef series;
+    [Unsaved] public int tier;
+    public ThingDef Apparel => series.tiers[tier - 1];
 
-    public bool Usable => category == WarehouseCategory.Report || category == WarehouseCategory.Eleph;
+    public bool Usable => category is WarehouseCategory.Report or WarehouseCategory.Eleph or WarehouseCategory.Design;
     public string FrameImage => frame switch { WarehouseFrame.Gold => "金物品框", WarehouseFrame.Purple => "紫物品框", _ => "蓝物品框" };
 
     //界面显示的标签名称。
@@ -29,6 +33,7 @@ public sealed class WarehouseItemDef : Def
         WarehouseCategory.Eleph => "神明文字",
         WarehouseCategory.Currency => "货币",
         WarehouseCategory.Design => "装备设计图",
+        WarehouseCategory.Equipment => "学生装备",
         _ => throw new System.ArgumentOutOfRangeException(nameof(tag))
     };
 

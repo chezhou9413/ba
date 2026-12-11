@@ -1369,6 +1369,15 @@
   </BANWlLib.Warehouse.WarehouseItemDef>
   <!-- ==== NewStudents proplevel begin (do not edit) ==== -->
   <BANWlLib.Warehouse.WarehouseItemDef>
+    <defName>BANW_Natsu_A_Proplevel</defName>
+    <label>夏(乐队)的神明文字</label>
+    <description>一种神秘的文字，蕴含着未知的力量。可以用来给学生升星</description>
+    <iconPath>Common/Textures/Prop/Proplevel/Natsu_A</iconPath>
+    <category>Eleph</category>
+    <frame>Purple</frame>
+    <student>BANW_Natsu_A</student>
+  </BANWlLib.Warehouse.WarehouseItemDef>
+  <BANWlLib.Warehouse.WarehouseItemDef>
     <defName>BANW_Otogi_Proplevel</defName>
     <label>音葵的神明文字</label>
     <description>一种神秘的文字，蕴含着未知的力量。可以用来给学生升星</description>

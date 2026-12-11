@@ -146,7 +146,7 @@
                     <value>50</value>
                 </li>
                 <li>
-                    <key>BANW_Natsu_Proplevel</key>
+                    <key>BANW_Natsu_A_Proplevel</key>
                     <value>30</value>
                 </li>
             </GakaStudentThingData>
@@ -156,13 +156,13 @@
                     <value>50</value>
                 </li>
                 <li>
-                    <key>BANW_Natsu_Proplevel</key>
+                    <key>BANW_Natsu_A_Proplevel</key>
                     <value>100</value>
                 </li>
             </UpGakaStudentThingData>
     <OneGakaStudentThingData>
                 <li>
-                    <key>BANW_Natsu_Proplevel</key>
+                    <key>BANW_Natsu_A_Proplevel</key>
                     <value>100</value>
                 </li>
             </OneGakaStudentThingData>

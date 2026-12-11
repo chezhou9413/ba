@@ -1,5 +1,3 @@
-using Engine = RimUnity;
-using AssetBundle = BANWlLib.RimUnityMigration.BAUiAssets;
 using BANWlLib.Warehouse;
 using RimWorld;
 using System.Collections.Generic;
@@ -13,6 +11,9 @@ namespace newpro
     {
         //按 defName 缓存 ThingDef。
         private static readonly Dictionary<string, ThingDef> _defCache = new Dictionary<string, ThingDef>();
+
+        //BAUI 的黄票与当前地图可用于结算的白银一比一对应。
+        internal static int CreditBalance => GetTotalItemCount("Silver");
 
         //读取缓存的 ThingDef。
         private static ThingDef GetCachedDef(string defName)
@@ -50,11 +51,12 @@ namespace newpro
 
             int total = 0;
             List<Thing> items = map.listerThings.ThingsOfDef(itemDef);
+            Faction player = Faction.OfPlayerSilentFail;
 
             for (int i = 0; i < items.Count; i++)
             {
                 Thing t = items[i];
-                if (t.Faction == Faction.OfPlayer || t.Faction == null)
+                if (t.Faction == null || t.Faction == player)
                 {
                     total += t.stackCount;
                 }
@@ -98,10 +100,11 @@ namespace newpro
             int total = 0;
 
             List<Thing> allItems = map.listerThings.ThingsOfDef(itemDef);
+            Faction player = Faction.OfPlayerSilentFail;
             for (int i = 0; i < allItems.Count; i++)
             {
                 Thing t = allItems[i];
-                if (t.Faction == Faction.OfPlayer || t.Faction == null)
+                if (t.Faction == null || t.Faction == player)
                 {
                     availableItems.Add(t);
                     total += t.stackCount;
@@ -148,6 +151,7 @@ namespace newpro
         //缓存的 PoitSaveComponent 引用
         private PoitSaveComponent _cachedPoitComp;
 
+        //记录此组件所属的地图。
         public MapComponent_EveryFrame(Map map) : base(map)
         {
         }
@@ -161,13 +165,13 @@ namespace newpro
         //按间隔刷新资源数量。
         public override void MapComponentUpdate()
         {
-            // UI 关闭时跳过资源更新
-            if (!UiMapData.uiclose)
+            //顶栏属于整个游戏，由第一张已加载地图计时，余额仍从当前地图读取。
+            if (!UiMapData.uiclose || map != Find.Maps[0])
             {
                 return;
             }
 
-            // 每秒更新一次资源显示（60 Tick）
+            //每 60 个游戏刻更新一次。
             int currentTick = Find.TickManager.TicksGame;
             if (currentTick - lastUpdateTick < 60)
             {
@@ -193,11 +197,6 @@ namespace newpro
                 UiMapData.poitText2.text = poitCount;
             }
 
-            // 银币数量
-            if (UiMapData.huangpiaotext1 != null)
-            {
-                UiMapData.huangpiaotext1.text = ItemUtility.GetTotalItemCount("Silver").ToString();
-            }
         }
 
         //首页顶栏和招募页都显示当前地图可扣除的青辉石。

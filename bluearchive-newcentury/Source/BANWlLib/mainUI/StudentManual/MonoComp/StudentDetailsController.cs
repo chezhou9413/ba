@@ -3,6 +3,8 @@ using AssetBundle = BANWlLib.RimUnityMigration.BAUiAssets;
 using BANWlLib.BaDef;
 using BANWlLib.mainUI.pojo;
 using BANWlLib.Tool;
+using BANWlLib.StudentEquipment;
+using BANWlLib.StudentGrowth;
 using BANWlLib.uicreater.tool;
 using MyCoolMusicMod.MyCoolMusicMod;
 using newpro;
@@ -36,6 +38,7 @@ namespace BANWlLib.mainUI.StudentManual.MonoComp
         private GameObject SkillsBar;
         private GameObject mainInfo;
         private GameObject StudentBioContent;
+        internal StudentInfoType DetailTabs { get; private set; }
         //原生偏移和缩放二维向量
         private Vector2 originalSize = Vector2.zero;
         private Vector2 originalOffset = Vector2.zero;
@@ -44,6 +47,7 @@ namespace BANWlLib.mainUI.StudentManual.MonoComp
         {
             StudentBioContent = transform.Find("Background").transform.Find("mainInfo").transform.Find("StudentBio").transform.Find("Background").transform.Find("Scroll View").transform.Find("Viewport").transform.Find("Content").gameObject;
             mainInfo = transform.Find("Background").transform.Find("mainInfo").gameObject;
+            DetailTabs = mainInfo.GetComponentInChildren<StudentInfoType>(true);
             SkillsBar = transform.Find("Background").transform.Find("mainInfo").transform.Find("StudentInfo").transform.Find("Skills").transform.Find("SkillsBar").gameObject;
             BackgroundImage = transform.Find("Background").GetComponent<Image>();
             Characterimage = transform.Find("Background").transform.Find("Characterimage").GetComponent<Image>();
@@ -81,17 +85,11 @@ namespace BANWlLib.mainUI.StudentManual.MonoComp
                 imgcvT2d.SetImage(CharacterType, imgcvT2d.getRimWorldImgPath(BaStudentUI.CharacterTypePath));
                 CharacterName.text = BaStudentUI.StudentName;
                 studentData = StudentRosterUtility.GetStudentData(tracker, BaStudentUI.StudentId);
-                if (studentData != null)
-                {
-                    CharacterLv.text = "Lv." + studentData.StudentLv;
-                }
-                else
-                {
-                    CharacterLv.text = "Lv.1";
-                }
+                DetailTabs.BindStudent(studentData);
+                RefreshLevel();
                 SetCharacterimageSizeAndOffset();
                 SetDeployButton();
-                SpawnStarCentered();
+                RefreshStars();
                 SetInfoObj();
                 SetSkills();
                 SetActiveAbilitySet();
@@ -103,6 +101,12 @@ namespace BANWlLib.mainUI.StudentManual.MonoComp
                 Log.Error("[StudentDetailsController] 设置数据时发生错误: " + e.Message);
             }
         }
+
+        //经验入账后同步左侧立绘等级，保留当前页签和选中的学生。
+        internal void RefreshLevel() => CharacterLv.text = "Lv." + (studentData?.StudentLv ?? 1);
+
+        //升星结果沿用当前角色已经加载的立绘。
+        internal Sprite Portrait => Characterimage.sprite;
 
         //判断当前学生是否已有存活 Pawn，控制出击和召回按钮状态。
         private bool HasActiveStudentPawn()
@@ -245,7 +249,7 @@ namespace BANWlLib.mainUI.StudentManual.MonoComp
                 }
                 if (!isWring)
                 {
-                    BamessageUI.ShowBaMessageUI("提醒", "*只能回收满血，没有生病的学生\r\n*学生在远行队内不能回收\r\n*学生死亡会保留星级和等级，在下一次抽到该学生出击时会应用\r\n*学生身上非自带的装备回收了会消失，比如：帽子，徽章，护符等，请确保回收前脱下装备", "了解");
+                    BamessageUI.ShowBaMessageUI("提醒", "学生满血、没有生病并且位于地图上时可以召回。\n召回会保留学生装备栏和身上对应的系列装备。其他自行穿戴的实物请先取下。\n学生死亡后保留星级和等级，装备栏中的物品返还仓库。", "了解");
                     isWring = true;
                     return;
                 }
@@ -265,6 +269,7 @@ namespace BANWlLib.mainUI.StudentManual.MonoComp
                 else
                 {
                     LoopBGMManager.playEffAudio("出击音效");
+                    StudentLoadout.ImportWorn(studentData);
                     pawnUtils.setStudentSave(studentData.StudentPawn, tracker);
                     studentData.StudentPawn.Destroy();
                     StudentRosterUtility.ClearStudentPawn(studentData);
@@ -334,17 +339,18 @@ namespace BANWlLib.mainUI.StudentManual.MonoComp
         }
 
         //按学生星级居中创建星标。
-        void SpawnStarCentered()
+        internal void RefreshStars()
         {
-            // 首先，清空现有的星星。这部分代码是正确的。
             int childCount = CharacterStar.transform.childCount;
             for (int i = childCount - 1; i >= 0; i--)
             {
+                CharacterStar.transform.GetChild(i).gameObject.SetActive(false);
                 Destroy(CharacterStar.transform.GetChild(i).gameObject);
             }
 
             //居中排列。
-            int totalStars = BaStudentUI.CharacterStarCount;
+            int totalStars = studentData != null && StudentIdentityUtility.TryGetStudentDef(studentData.DefName, out var def)
+                ? StudentStarProgress.Display(studentData, def) : BaStudentUI.CharacterStarCount;
             float starSpacing = 50f; // 调整这个值来改变星星之间的间距
 
             // 计算初始偏移量

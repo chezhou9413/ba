@@ -18,6 +18,7 @@ using System.Threading.Tasks;
 using RimUnity;
 using RimUnity.UI;
 using Verse;
+using BANWlLib.StudentEquipment;
 
 namespace BANWlLib.mainUI.StudentManual
 {
@@ -66,8 +67,10 @@ namespace BANWlLib.mainUI.StudentManual
             ManualMapData.StarOBJ = UiMapData.bundle.LoadAsset<GameObject>("Assets/Scenes/Resources/UI/star.prefab");
             ManualMapData.ManualScrollView = UiMapData.mainUI.transform.Find("cangku").transform.Find("cangkulizt").transform.Find("Scroll View").transform.Find("Viewport").transform.Find("Content").gameObject;
         }
+        //每次进入手册时先收起上次从仓库直达的详情。
         public static void ExecuteManualUI()
         {
+            if (ManualMapData.StudentDetailOBJ.activeSelf) StudentDetailsLord.CloseStudentDetail();
             ManualMapData.isOpenManual = true;
             StudentRosterUtility.SyncAllStudentRuntimeState(tracker);
             ManualMapData.StudentManual.SetActive(true);
@@ -122,14 +125,16 @@ namespace BANWlLib.mainUI.StudentManual
             StudentRosterUtility.SyncAllStudentRuntimeState(tracker);
         }
 
+        //在学生详情页挂载并绑定页签预制体。
         public static void addSelectDetails()
         {
-            GameObject SelectButtom = UiMapData.mainUI.transform.Find("cangku").transform.Find("Details").transform.Find("Background").transform.Find("mainInfo").transform.Find("SelectButtom").gameObject;
-            GameObject StudentInfo = UiMapData.mainUI.transform.Find("cangku").transform.Find("Details").transform.Find("Background").transform.Find("mainInfo").transform.Find("StudentInfo").gameObject;
-            GameObject StudentBio = UiMapData.mainUI.transform.Find("cangku").transform.Find("Details").transform.Find("Background").transform.Find("mainInfo").transform.Find("StudentBio").gameObject;
-            StudentInfoType studentInfoType = SelectButtom.AddComponent<StudentInfoType>();
-            studentInfoType.StudentBio = StudentBio;
-            studentInfoType.StudentInfo = StudentInfo;
+            var main = UiMapData.mainUI.transform.Find("cangku/Details/Background/mainInfo");
+            var original = main.Find("SelectButtom");
+            var tabs = EquipmentView.Create("StudentDetailTabs", main, original.Find("StudentBioText").GetComponent<RimUnity.UI.Text>().font);
+            original.gameObject.SetActive(false);
+            var controller = tabs.gameObject.AddComponent<StudentInfoType>();
+            controller.Initialize(main.Find("StudentInfo").gameObject, main.Find("StudentBio").gameObject);
+            tabs.gameObject.SetActive(true);
         }
     }
 }

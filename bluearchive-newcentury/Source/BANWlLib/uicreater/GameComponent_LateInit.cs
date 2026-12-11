@@ -1,29 +1,18 @@
-using Engine = RimUnity;
-using AssetBundle = BANWlLib.RimUnityMigration.BAUiAssets;
-using BANWlLib;
-using BANWlLib.mainUI.Mission;
-using BANWlLib.mainUI.MonoComp;
 using BANWlLib.mainUI.Initialization;
 using BANWlLib.mainUI.StudentManual;
 using HarmonyLib;
-using MyCoolMusicMod.MyCoolMusicMod;
 using RimWorld;
-using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using RimUnity;
-using RimUnity.UI;
-using RimUnity.Video;
 using Verse;
 namespace newpro
 {
     //游戏级 UI 初始化组件在地图可用后延迟创建 BA 主界面，并在读档或新游戏时清理旧 UI 缓存。
     public class GameComponent_LateInit : GameComponent
     {
-        private bool hasInitializedThisSession = false;
-        private bool needReinitUI = false;
-        private bool initializationQueued = false;
-        private bool initializationFailed = false;
+        private bool initializationStarted;
+        private bool needReinitUI;
         //由游戏创建当前存档的 UI 初始化状态。
         public GameComponent_LateInit(Game game) { }
         public static GameObject uiInstance = null;
@@ -41,88 +30,38 @@ namespace newpro
         {
             base.FinalizeInit();
         }
-        //每 tick 检查地图是否可用，并在合适时机排队执行一次 UI 初始化。
-        public override void GameComponentTick()
+        //在进入地图并结束原版加载后打开进度页，暂停开局也能初始化。
+        public override void GameComponentUpdate()
         {
+            if (initializationStarted && !needReinitUI) return;
+            if (Current.ProgramState != ProgramState.Playing || LongEventHandler.AnyEventNowOrWaiting || Find.CurrentMap == null) return;
+
             if (needReinitUI)
             {
-                needReinitUI = false;          
-                hasInitializedThisSession = false; 
-                initializationQueued = false;
-                initializationFailed = false;
-                Log.Message("[抽卡UI] 检测到读档，正在重置 UI...");
+                needReinitUI = false;
                 UiMapData.Reset();
                 ManualMapData.Reset();
             }
 
-            if (!hasInitializedThisSession && !initializationQueued && !initializationFailed && Find.CurrentMap != null)
-            {
-                initializationQueued = true;
-                LongEventHandler.QueueLongEvent(() =>
-                {
-                    bool initialized = InitializeGachaUI();
-                    hasInitializedThisSession = initialized;
-                    initializationFailed = !initialized;
-                    initializationQueued = false;
-                }, "加载BAUI核心中，请稍等(｡・ω・｡)", false, null);
-            }
+            initializationStarted = true;
+            Find.WindowStack.Add(new BAUILoadingWindow());
+        }
 
+        //打开 BA 全屏界面时维持正常游戏速度。
+        public override void GameComponentTick()
+        {
             if (UiMapData.uiclose && Find.TickManager != null && Find.TickManager.CurTimeSpeed != TimeSpeed.Normal)
             {
                 Find.TickManager.CurTimeSpeed = TimeSpeed.Normal;
             }
         }
-        //初始化抽卡 UI 系统，加载资源路径、事件系统、主界面、图鉴和任务界面。
+        //同步初始化入口与开局加载页共用同一组步骤。
         public static bool InitializeGachaUI()
         {
-            try
-            {
-                using (var timing = new BAUIInitializationTiming("整套界面"))
-                {
-                    if (UiMapData.modRootPath == null)
-                    {
-                        UiMapData.modRootPath = LoadedModManager.GetMod<BANWlLib.newpro>().Content.RootDir;
-                    }
-
-                    string UIimgPath = Path.Combine(UiMapData.modRootPath, "Common", "Textures");
-                    UiMapData.UIraceimg = Path.Combine(UiMapData.modRootPath, UiMapData.ContentVersion, "Defs", "GameDefs", "raceimg");
-
-                    if (UiMapData.ImagraceMap == null || UiMapData.ImagraceMap.Count == 0)
-                    {
-                        UiMapData.ImagraceMap = imgcvT2d.GetPngMap(UiMapData.UIraceimg);
-                    }
-
-                    UiMapData.uiclose = false;
-
-                    if (Engine.EventSystems.EventSystem.current == null)
-                    {
-                        GameObject eventSystem = new GameObject("EventSystem");
-                        eventSystem.AddComponent<Engine.EventSystems.EventSystem>();
-                    }
-                    timing.Mark("路径与事件系统");
-                    if (!UICoreStart.InitializeMianUI())
-                    {
-                        throw new System.InvalidOperationException("主 UI 资源加载失败。");
-                    }
-                    timing.Mark("主界面");
-                    LoopBGMManager.EnsureAudioLoaded();
-                    timing.Mark("启动背景音频请求");
-                    ManualLord.lord();
-                    timing.Mark("学生手册");
-                    MissionUIlord.lord();
-                    UiMapData.mainUI.SetActive(false);
-                    timing.Mark("任务界面");
-                    return true;
-                }
-            }
-            catch (System.Exception ex)
-            {
-                Log.Error($"[抽卡UI] 初始化 BA UI 核心失败，已停止本轮重试。\n{ex}");
-                UiMapData.Reset();
-                ManualMapData.Reset();
-                Messages.Message("BA 界面加载失败，已关闭未完成的界面。请检查前置模组版本，详细原因见 Player.log。", MessageTypeDefOf.RejectInput, false);
-                return false;
-            }
+            using var initialization = new BAUIInitialization();
+            while (!initialization.IsComplete)
+                if (!initialization.RunNext()) return false;
+            return true;
         }
         //获取UI图片路径
         private static string GetUIImagePath()
