@@ -1,0 +1,174 @@
+
+<Defs>
+<!-- Airy_A（爱莉）EX「幸福♪旋律」。
+     面板来源：用户提供截图 —— EX技能 / 费用 2 / 持续 30 秒 / 爆炸克制率加算 182%。
+     结构参考同 mod 的自身增益型 EX（如 BAWN_Natsu_A_EX）：GiveHediff 挂一个带 Disappears 的 Hediff。
+     特效：BANW_Airy_A_Ef_S1（钢琴身前 + 地面光环 + 光柱 + 柱顶星星，四层 30 帧 @30fps）。 -->
+<AbilityDef>
+<defName>BAWN_Airy_A_EXX</defName>
+ <label>幸福♪旋律</label>
+ <description>对自身造成爆炸克制率加算182%（持续30秒）。</description>
+ <iconPath>Ability/Icon/Airy_A/Airy_EXX</iconPath>
+ <cooldownTicksRange>600</cooldownTicksRange>
+ <hotKey>Misc12</hotKey>
+ <warmupStartSound>Airy_A_Skill_EXX</warmupStartSound>
+ <showPsycastEffects>False</showPsycastEffects>
+ <stunTargetWhileCasting>True</stunTargetWhileCasting>
+ <displayGizmoWhileUndrafted>True</displayGizmoWhileUndrafted>
+ <disableGizmoWhileUndrafted>False</disableGizmoWhileUndrafted>
+ <uiOrder>5</uiOrder>
+ <targetRequired>false</targetRequired>
+ <showWhenDrafted>True</showWhenDrafted>
+ <hostile>false</hostile>
+ <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+ <statBases>
+  <Ability_Duration>30</Ability_Duration>
+ </statBases>
+ <verbProperties>
+  <warmupEffecter>BANW_Airy_A_Ef_EX</warmupEffecter>
+  <soundCast>Aoba_Skill_EX</soundCast>
+  <verbClass>Verb_CastAbility</verbClass>
+  <drawAimPie>false</drawAimPie>
+  <range>-1</range>
+  <warmupTime>4.8</warmupTime>
+  <targetParams>
+   <canTargetSelf>true</canTargetSelf>
+   <canTargetPawns>false</canTargetPawns>
+   <canTargetBuildings>false</canTargetBuildings>
+   <canTargetAnimals>false</canTargetAnimals>
+   <canTargetHumans>false</canTargetHumans>
+   <canTargetMechs>false</canTargetMechs>
+  </targetParams>
+ </verbProperties>
+ <comps>
+     <li Class="CompProperties_AbilityEffecterOnTarget">
+        <effecterDef>BANW_Effecter_B</effecterDef>
+        <maintainForTicks>60</maintainForTicks>
+      </li>
+  <li Class="CompProperties_AbilityGiveHediff">
+   <compClass>CompAbilityEffect_GiveHediff</compClass>
+   <hediffDef>BAWN_Airy_A_EXX_Buff</hediffDef>
+   <onlyApplyToSelf>true</onlyApplyToSelf>
+   <replaceExisting>true</replaceExisting>
+  </li>
+  <li Class="BANWlLib.CostSystem.CompProperties_AbilityCost">
+   <cost>2</cost>
+  </li>
+ </comps>
+</AbilityDef>
+
+<!-- 幸福♪旋律：30 秒内爆炸克制率 +182%。
+     BANW_AffinityBonus_Explosion 是战斗公式里的克制加算项，
+     BANW_BZ_Buff_A「爆炸克制率光环」用的是同一字段（0.30 = 30%），故 182% 写 1.82。 -->
+<HediffDef>
+ <defName>BAWN_Airy_A_EXX_Buff</defName>
+ <label>幸福♪旋律</label>
+ <description>爆炸克制率加算182%</description>
+ <defaultLabelColor>(120, 220, 255)</defaultLabelColor>
+ <isBad>false</isBad>
+ <hediffClass>HediffWithComps</hediffClass>
+ <everCurableByItem>false</everCurableByItem>
+ <stages>
+  <li>
+   <statOffsets>
+    <BANW_AffinityBonus_Explosion>1.82</BANW_AffinityBonus_Explosion>
+   </statOffsets>
+  </li>
+ </stages>
+ <comps>
+  <li Class="HediffCompProperties_Disappears">
+   <showRemainingTime>true</showRemainingTime>
+   <disappearsAfterTicks>1800</disappearsAfterTicks>
+  </li>
+  <li Class="HediffCompProperties_DisappearsOnDeath" />
+ </comps>
+ <tags>
+  <li>Temporary</li>
+ </tags>
+</HediffDef>
+<ThingDef ParentName="BaseBullet">
+  <defName>BANC_Bullet_Airy_A_Skill</defName>
+  <label>薄巧音阶子弹</label>
+  <thingClass>BANWlLib.Skills.Projectile_SpecialSkill</thingClass>
+  <projectile>
+    <damageDef>BANC_Damage_baofa</damageDef>
+    <damageAmountBase>26</damageAmountBase>
+    <stoppingPower>20</stoppingPower>
+    <armorPenetrationBase>2</armorPenetrationBase>
+    <speed>120</speed>
+  </projectile>
+  <graphicData>
+    <shaderType>MoteGlow</shaderType>
+    <drawSize>(1,3)</drawSize>
+    <texPath>Projectile/Bullet_Airy_A</texPath>
+    <graphicClass>Graphic_Single</graphicClass>
+  </graphicData>
+</ThingDef>
+
+<BANWlLib.Skills.NormalSkillDef>
+  <defName>BAWN_Airy_A_S2</defName>
+  <label>薄巧音阶</label>
+  <description>自身每进行12次普通攻击，对1名敌人造成自身1349%攻击力的伤害</description>
+  <!-- 计数方式：EffectiveHit = 按造成非零伤害的命中计数（与 Yoshimi 一致） -->
+  <countMode>EffectiveHit</countMode>
+  <requiredCount>36</requiredCount>
+  <!-- 触发后几乎无冷却，全部节奏由普攻次数控制 -->
+  <cooldownTicks>1</cooldownTicks>
+  <!-- 前摇：0.5 秒。前摇期间站定瞄准；前摇音效与光柱走下面的 warmupEffecter，
+       走完后才真正施放并消费 12 次普攻进度；被打断不扣进度，下个 tick 会重新起手。 -->
+  <warmupTicks>30</warmupTicks>
+  <warmupJobDef>BANW_Job_NormalSkillWarmup</warmupJobDef>
+  <!-- 前摇专用特效栏：N1 光柱升起（纯视觉），见 Effecter\Airy_A_S2.xml -->
+  <warmupEffecter>BANW_Airy_A_Ef_S2</warmupEffecter>
+  <!-- 前摇专用音效：施法音挪到前摇起点播，释放时不再重复 -->
+  <warmupSound>Airy_A_S2_Cast</warmupSound>
+  <range>34.9</range>
+  <onlyTargetAllies>false</onlyTargetAllies>
+  <showBattleFormula>true</showBattleFormula>
+  <targetParams>
+    <canTargetLocations>false</canTargetLocations>
+    <canTargetSelf>false</canTargetSelf>
+    <canTargetPawns>true</canTargetPawns>
+    <canTargetBuildings>true</canTargetBuildings>
+    <canTargetAnimals>true</canTargetAnimals>
+    <canTargetHumans>true</canTargetHumans>
+    <canTargetMechs>true</canTargetMechs>
+  </targetParams>
+  <castSound>Airy_A_S2_Shot</castSound>
+  <casterEffecter></casterEffecter>
+  <targetEffecter></targetEffecter>
+  <actions>
+    <li>
+      <useBattleStats>true</useBattleStats>
+      <!-- 整轮总倍率 1349%：由 shots 12 自动分摊，不是单发倍率 -->
+      <attackPowerRatio>13.49</attackPowerRatio>
+      <damageDef>BANC_Damage_baofa</damageDef>
+      <canCrit>true</canCrit>
+      <alwaysCrit>false</alwaysCrit>
+      <applyAffinity>true</applyAffinity>
+      <isExSkill>false</isExSkill>
+      <isNormalAttack>false</isNormalAttack>
+      <penetration>2</penetration>
+      <radius>0</radius>
+      <shots>12</shots>
+      <shotIntervalTicks>7</shotIntervalTicks>
+      <projectileDef>BANC_Bullet_Airy_A_Skill</projectileDef>
+      <!-- 命中时播放击中音 -->
+      <effecterDef>BANW_Airy_A_Ef_S2_Hit</effecterDef>
+      <shotSound></shotSound>
+      <rotateImpactEffect>false</rotateImpactEffect>
+      <impactRotationOffset>0</impactRotationOffset>
+      <affectHostile>true</affectHostile>
+      <affectFriendly>false</affectFriendly>
+      <canHitOwnPawn>false</canHitOwnPawn>
+    </li>
+  </actions>
+</BANWlLib.Skills.NormalSkillDef>
+
+<JobDef>
+  <defName>BANW_Job_NormalSkillWarmup</defName>
+  <driverClass>BANWlLib.Skills.JobDriver_NormalSkillWarmup</driverClass>
+  <reportString>正在准备技能。</reportString>
+  <alwaysShowWeapon>true</alwaysShowWeapon>
+</JobDef>
+</Defs>

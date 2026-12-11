@@ -121,7 +121,7 @@
   <label>清除，要优雅</label>
   <description>发射一枚单体子弹，造成自身攻击力890%的伤害，命中后追加7段从低到高递增的必定暴击伤害，并使目标乘伤系数增加30%（持续30秒）。</description>
   <iconPath>Ability/Icon/Akane/Akane_EXX</iconPath>
-  <cooldownTicksRange>1000</cooldownTicksRange>
+  <cooldownTicksRange>600</cooldownTicksRange>
   <hotKey>Misc12</hotKey>
   <warmupStartSound>Akane_ExSkill</warmupStartSound>
   <!-- 是否显示心灵异能特效（如光束、粒子） -->

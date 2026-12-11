@@ -4,7 +4,7 @@
  <label>爆发式的高潮</label>
  <description>对自身攻击力增加112%，攻速增加112%(持续50秒)</description>
  <iconPath>Ability/Icon/Airy/Airy_A</iconPath>
- <cooldownTicksRange>1000</cooldownTicksRange>
+ <cooldownTicksRange>600</cooldownTicksRange>
  <hotKey>Misc12</hotKey>
  <warmupStartSound>Yoshimi_A_Skill_EXX</warmupStartSound>
 

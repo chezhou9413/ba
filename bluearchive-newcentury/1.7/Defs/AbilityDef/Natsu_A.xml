@@ -1,0 +1,232 @@
+
+<Defs>
+<!-- 夏(乐队) 普通技能「筹备＆管理」。
+     参考 BAWN_Aoba_EX 的结构：自身施放 → GiveHediff 挂一个带 Disappears 的增益 Hediff。
+     面板：冷却 40 秒（2400 tick），持续 30 秒（1800 tick），治愈力 +35.3%。
+     特效：BANW_Natsu_A_Ef_S1（汉堡 30 帧 @30fps，1.00 秒，对齐 warmupTime 1.0）。 -->
+<AbilityDef>
+<defName>BAWN_Natsu_A_EX</defName>
+ <label>筹备＆管理</label>
+ <description>对自身造成以下效果（持续30秒）：治愈力增加35.3%。</description>
+ <iconPath>Ability/Icon/Natsu/Natsu_Com</iconPath>
+ <cooldownTicksRange>2400</cooldownTicksRange>
+ <hotKey>Misc11</hotKey>
+ <warmupStartSound>Natsu_A_CommonSkill_Voice</warmupStartSound>
+ <showPsycastEffects>False</showPsycastEffects>
+ <stunTargetWhileCasting>True</stunTargetWhileCasting>
+ <displayGizmoWhileUndrafted>True</displayGizmoWhileUndrafted>
+ <disableGizmoWhileUndrafted>False</disableGizmoWhileUndrafted>
+ <uiOrder>5</uiOrder>
+ <targetRequired>false</targetRequired>
+ <showWhenDrafted>True</showWhenDrafted>
+ <hostile>false</hostile>
+ <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+ <statBases>
+  <Ability_Duration>30</Ability_Duration>
+ </statBases>
+ <verbProperties>
+  <warmupEffecter>BANW_Natsu_A_Ef_S1</warmupEffecter>
+  <soundCast>Aoba_Skill_EX</soundCast>
+  <verbClass>Verb_CastAbility</verbClass>
+  <drawAimPie>false</drawAimPie>
+  <range>-1</range>
+  <warmupTime>2.7</warmupTime>
+  <targetParams>
+   <canTargetSelf>true</canTargetSelf>
+   <canTargetPawns>false</canTargetPawns>
+   <canTargetBuildings>false</canTargetBuildings>
+   <canTargetAnimals>false</canTargetAnimals>
+   <canTargetHumans>false</canTargetHumans>
+   <canTargetMechs>false</canTargetMechs>
+  </targetParams>
+ </verbProperties>
+ <comps>
+     <li Class="CompProperties_AbilityEffecterOnTarget">
+        <effecterDef>BANW_Effecter_B</effecterDef>
+        <maintainForTicks>60</maintainForTicks>
+      </li>
+  <li Class="CompProperties_AbilityGiveHediff">
+   <compClass>CompAbilityEffect_GiveHediff</compClass>
+   <hediffDef>BAWN_Natsu_A_EX_Buff</hediffDef>
+   <onlyApplyToSelf>true</onlyApplyToSelf>
+   <replaceExisting>false</replaceExisting>
+  </li>
+ </comps>
+</AbilityDef>
+
+<!-- 筹备＆管理：30 秒内治愈力 +35.3%。
+     BANW_HealBonusMultiplier 是 GetFinalHealPower 里的乘算加成（1 + bonus），
+     与 BANW_ZY_Buff_A「治愈力光环」同一套 statOffsets 写法。 -->
+<HediffDef>
+ <defName>BAWN_Natsu_A_EX_Buff</defName>
+ <label>筹备＆管理</label>
+ <description>治愈力增加35.3%</description>
+ <defaultLabelColor>(255, 214, 120)</defaultLabelColor>
+ <isBad>false</isBad>
+ <hediffClass>HediffWithComps</hediffClass>
+ <everCurableByItem>false</everCurableByItem>
+ <stages>
+  <li>
+   <statOffsets>
+    <BANW_HealBonusMultiplier>0.353</BANW_HealBonusMultiplier>
+   </statOffsets>
+  </li>
+ </stages>
+ <comps>
+  <li Class="HediffCompProperties_Disappears">
+   <showRemainingTime>true</showRemainingTime>
+   <disappearsAfterTicks>1800</disappearsAfterTicks>
+  </li>
+  <li Class="HediffCompProperties_DisappearsOnDeath" />
+ </comps>
+ <tags>
+  <li>Temporary</li>
+ </tags>
+</HediffDef>
+
+<!-- 夏(乐队) EX「盛大共鸣」。视觉参考 F:\视频素材\2026-11-03 02-01-51.mp4，素材取自 Drumkit（5 层 × 30 帧）。 -->
+<AbilityDef>
+<defName>BAWN_Natsu_A_EXX</defName>
+ <label>盛大共鸣</label>
+ <description>以自身为中心的圆形范围内，每2秒回复我方单位自身治愈力25.2%的生命值，持续30秒。</description>
+ <iconPath>Ability/Icon/Natsu/Natsu_EXX</iconPath>
+ <cooldownTicksRange>600</cooldownTicksRange>
+ <hotKey>Misc12</hotKey>
+ <warmupStartSound>Natsu_A_Skill_EXX</warmupStartSound>
+ <showPsycastEffects>False</showPsycastEffects>
+ <stunTargetWhileCasting>True</stunTargetWhileCasting>
+ <displayGizmoWhileUndrafted>True</displayGizmoWhileUndrafted>
+ <disableGizmoWhileUndrafted>False</disableGizmoWhileUndrafted>
+ <uiOrder>5</uiOrder>
+ <targetRequired>false</targetRequired>
+ <canUseAoeToGetTargets>false</canUseAoeToGetTargets>
+ <showWhenDrafted>True</showWhenDrafted>
+ <hostile>false</hostile>
+ <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+ <statBases>
+  <Ability_Duration>30</Ability_Duration>
+  <Ability_EffectRadius>9.9</Ability_EffectRadius>
+ </statBases>
+ <verbProperties>
+  <warmupEffecter>BANW_Natsu_A_Ef_EX_Warmup</warmupEffecter>
+  <soundCast></soundCast>
+  <verbClass>Verb_CastAbility</verbClass>
+  <drawAimPie>false</drawAimPie>
+  <requireLineOfSight>false</requireLineOfSight>
+  <range>-1</range>
+  <warmupTime>5.0</warmupTime>
+  <targetParams>
+   <canTargetSelf>true</canTargetSelf>
+   <canTargetPawns>false</canTargetPawns>
+   <canTargetBuildings>false</canTargetBuildings>
+   <canTargetAnimals>false</canTargetAnimals>
+   <canTargetHumans>false</canTargetHumans>
+   <canTargetMechs>false</canTargetMechs>
+  </targetParams>
+ </verbProperties>
+ <comps>
+  <li Class="CompProperties_AbilityGiveHediff">
+   <compClass>CompAbilityEffect_GiveHediff</compClass>
+   <hediffDef>BAWN_Natsu_A_EX_Heal</hediffDef>
+   <onlyApplyToSelf>true</onlyApplyToSelf>
+   <replaceExisting>true</replaceExisting>
+  </li>
+  <li Class="BANWlLib.CostSystem.CompProperties_AbilityCost">
+   <cost>4</cost>
+  </li>
+ </comps>
+ <modExtensions>
+  <li Class="BANWlLib.BattleSystem.AbilityBattleTooltipExtension">
+   <showBattleFormula>true</showBattleFormula>
+   <previewActions>
+    <li>
+     <healPowerRatio>0.252</healPowerRatio>
+     <isHealing>true</isHealing>
+     <canCrit>false</canCrit>
+     <isExSkill>false</isExSkill>
+    </li>
+   </previewActions>
+  </li>
+ </modExtensions>
+</AbilityDef>
+
+<!-- 自身：持续 30 秒，每 2 秒回一次治愈力 25.2%，同时把同伴版 Hediff 发给 9.9 格内的我方单位 -->
+<HediffDef>
+ <defName>BAWN_Natsu_A_EX_Heal</defName>
+ <label>盛大共鸣</label>
+ <description>每2秒回复自身治愈力25.2%的生命值</description>
+ <defaultLabelColor>(255, 214, 120)</defaultLabelColor>
+ <isBad>false</isBad>
+ <hediffClass>HediffWithComps</hediffClass>
+ <everCurableByItem>false</everCurableByItem>
+ <comps>
+  <li Class="BANWlLib.comp.HediffCompProps_Regeneration">
+   <healPowerRatio>0.252</healPowerRatio>
+   <healIntervalTicks>120</healIntervalTicks>
+   <isHeatScar>true</isHeatScar>
+   <isExSkill>false</isExSkill>
+  </li>
+  <li Class="HediffCompProperties_Effecter">
+   <stateEffecter>BANW_Natsu_A_Ef_EX_Loop</stateEffecter>
+  </li>
+  <li Class="HediffCompProperties_Disappears">
+   <showRemainingTime>true</showRemainingTime>
+   <disappearsAfterTicks>1800</disappearsAfterTicks>
+  </li>
+  <!-- 死亡即消失，与 Reisa_A 的 buff_A 一致；不写则施法者死后光环仍挂在尸体上 -->
+  <li Class="HediffCompProperties_DisappearsOnDeath" />
+  <li Class="HediffCompProperties_GiveHediffsInRange">
+   <range>9.9</range>
+   <mote></mote>
+   <hideMoteWhenNotDrafted>false</hideMoteWhenNotDrafted>
+   <targetingParameters>
+    <canTargetBuildings>false</canTargetBuildings>
+    <canTargetAnimals>false</canTargetAnimals>
+    <canTargetMechs>false</canTargetMechs>
+    <onlyTargetColonists>true</onlyTargetColonists>
+   </targetingParameters>
+   <hediff>BAWN_Natsu_A_EX_Heal_Ally</hediff>
+  </li>
+ </comps>
+ <tags>
+  <li>Medical</li>
+  <li>Temporary</li>
+ </tags>
+</HediffDef>
+
+<!-- 同伴：只治疗，不再向外扩散，避免连锁叠加 -->
+<HediffDef>
+ <defName>BAWN_Natsu_A_EX_Heal_Ally</defName>
+ <label>盛大共鸣</label>
+ <description>每2秒回复自身治愈力25.2%的生命值</description>
+ <defaultLabelColor>(255, 214, 120)</defaultLabelColor>
+ <isBad>false</isBad>
+ <hediffClass>HediffWithComps</hediffClass>
+ <everCurableByItem>false</everCurableByItem>
+ <comps>
+  <li Class="BANWlLib.comp.HediffCompProps_Regeneration">
+   <healPowerRatio>0.252</healPowerRatio>
+   <healIntervalTicks>120</healIntervalTicks>
+   <isHeatScar>true</isHeatScar>
+   <isExSkill>false</isExSkill>
+  </li>
+  <li Class="HediffCompProperties_Effecter">
+   <stateEffecter>BANW_Chinatsu_Ef_A</stateEffecter>
+  </li>
+  <li Class="HediffCompProperties_Disappears">
+   <!-- 这不是持续时间配错。原版 HediffComp_GiveHediffsInRange 每 tick 都会把目标身上
+        这个 Hediff 的 ticksToDisappear 强制改写成 5（等于「只要还在范围内就一直续着」），
+        所以 showRemainingTime 打开的话悬浮里永远显示「持续 0秒」。
+        原版 Ideology 的 CombatCommandBuff 同样把这个开关关掉，这里照做。
+        1800 只是离开范围后的兜底时长，不负责总时长。 -->
+   <showRemainingTime>false</showRemainingTime>
+   <disappearsAfterTicks>1800</disappearsAfterTicks>
+  </li>
+  <li Class="HediffCompProperties_DisappearsOnDeath" />
+ </comps>
+ <tags>
+  <li>Medical</li>
+  <li>Temporary</li>
+ </tags>
+</HediffDef>
+</Defs>

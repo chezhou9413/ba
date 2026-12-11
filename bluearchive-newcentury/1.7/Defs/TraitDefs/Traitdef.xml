@@ -95,7 +95,7 @@
         <degreeDatas>
             <li>
                 <label>&lt;color=#DAA520&gt;贯通&lt;/color&gt;</label>
-                <description>{PAWN_nameDef}的攻击类型是爆发伤害，对重装甲造成200%的伤害，对轻装甲造成50%的伤害。</description>
+                <description>{PAWN_nameDef}的攻击类型是贯通伤害，对重装甲造成200%的伤害，对轻装甲造成50%的伤害。</description>
                 <marketValueFactorOffset>1</marketValueFactorOffset>
                 <statOffsets>
                 </statOffsets>

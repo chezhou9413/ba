@@ -2369,4 +2369,86 @@
 			<li>BANW_BackstoryKazusa_A</li>
 		</spawnCategories>
 	</AlienRace.AlienBackstoryDef>
+
+	<AlienRace.AlienBackstoryDef ParentName="BaseBANWBackStory">
+		<defName>BANW_StudentNatsu_A</defName>
+		<title>甜点部</title> 
+		<titleShort>学生</titleShort>
+		<baseDesc>[PAWN_nameDef]崔尼蒂甜点部的一员，在火速结成的乐队【Sugar Rush】中担任鼓手，并负责乐队的日程管理。
+她平日里总是一副对“摇滚”颇有心得的模样，却从不说清楚“摇滚”究竟是什么东西。按她的说法，说清楚这个的话，就不摇滚了。
+"啊啊……一同前进吧，迈向那「摇滚」之路！"</baseDesc>
+		<bodyTypeGlobal>Thin</bodyTypeGlobal>
+		<slot>Childhood</slot>
+		<spawnCategories>
+			<li>BANW_BackstoryNatsu_A</li>
+		</spawnCategories>
+	</AlienRace.AlienBackstoryDef>
+  <!-- ==== NewStudents backstory begin (do not edit) ==== -->
+  <AlienRace.AlienBackstoryDef ParentName="BaseBANWBackStory">
+    <defName>BANW_StudentOtogi</defName>
+    <title>FOX小队</title>
+    <titleShort>学生</titleShort>
+    <baseDesc>[PAWN_nameDef]是SRT特殊学园所属，FOX小队的狙击手。
+独狼众多的狙击手中也能和初次见面的人打成一片的稀有存在。
+战场上负责削减敌方士气，平时负责活跃小队气氛。
+"瞄准好了……砰！"</baseDesc>
+    <bodyTypeGlobal>Thin</bodyTypeGlobal>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>BANW_BackstoryOtogi</li>
+    </spawnCategories>
+  </AlienRace.AlienBackstoryDef>
+  <AlienRace.AlienBackstoryDef ParentName="BaseBANWBackStory">
+    <defName>BANW_StudentMidori_A</defName>
+    <title>游戏开发部</title>
+    <titleShort>学生</titleShort>
+    <baseDesc>[PAWN_nameDef]是千禧科学学院游戏开发部的插画家，暂时穿上了女仆装。
+虽然坚持女仆装并非本意，但不会推辞任何与之相关的工作。
+"若必须如此——我愿意成为最完美的女仆。"</baseDesc>
+    <bodyTypeGlobal>Thin</bodyTypeGlobal>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>BANW_BackstoryMidoriA</li>
+    </spawnCategories>
+  </AlienRace.AlienBackstoryDef>
+  <AlienRace.AlienBackstoryDef ParentName="BaseBANWBackStory">
+    <defName>BANW_StudentMomoi_A</defName>
+    <title>游戏开发部</title>
+    <titleShort>学生</titleShort>
+    <baseDesc>[PAWN_nameDef]是千禧科学学院游戏开发部的编剧，暂时穿上了女仆装。
+穿上女仆装意外被误认成C&amp;C成员，却乐在其中。
+"终极女仆，闪亮登场！"</baseDesc>
+    <bodyTypeGlobal>Thin</bodyTypeGlobal>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>BANW_BackstoryMomoiA</li>
+    </spawnCategories>
+  </AlienRace.AlienBackstoryDef>
+  <AlienRace.AlienBackstoryDef ParentName="BaseBANWBackStory">
+    <defName>BANW_StudentYuzu_A</defName>
+    <title>游戏开发部</title>
+    <titleShort>学生</titleShort>
+    <baseDesc>[PAWN_nameDef]是千禧科学学院游戏开发部的部长，被误认为C&amp;C成员而穿上了女仆装。
+虽然穿上了新衣服，但内向的性格没有改变，能做到的事情却变多了。
+"我会和大家一起克服的。"</baseDesc>
+    <bodyTypeGlobal>Thin</bodyTypeGlobal>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>BANW_BackstoryYuzuA</li>
+    </spawnCategories>
+  </AlienRace.AlienBackstoryDef>
+  <AlienRace.AlienBackstoryDef ParentName="BaseBANWBackStory">
+    <defName>BANW_StudentArisu_A</defName>
+    <title>游戏开发部</title>
+    <titleShort>学生</titleShort>
+    <baseDesc>[PAWN_nameDef]是千禧科学学院游戏开发部的勇者，为了某个目的穿上了女仆装。
+    电磁炮被她当作扫除与狙击两用的道具，一如既往地全力以赴。
+    「爱丽丝，来打扫啦！」</baseDesc>
+    <bodyTypeGlobal>Thin</bodyTypeGlobal>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>BANW_BackstoryArisuA</li>
+    </spawnCategories>
+  </AlienRace.AlienBackstoryDef>
+  <!-- ==== NewStudents backstory end ==== -->
 </Defs>

@@ -86,7 +86,7 @@
  <label>来玩禁忌的游戏吧？</label>
  <description>对圆形范围内的友方单位每秒恢复自身治愈力51%的生命值(持续8秒)</description>
  <iconPath>Ability/Icon/Chinatsu/Chinatsu_EXX</iconPath>
- <cooldownTicksRange>1000</cooldownTicksRange>
+ <cooldownTicksRange>600</cooldownTicksRange>
  <hotKey>Misc12</hotKey>
  <warmupStartSound>Hanako_Skill_EXX</warmupStartSound>
  <showPsycastEffects>False</showPsycastEffects><!-- 是否显示心灵异能特效（如光束、粒子） -->
@@ -215,7 +215,7 @@
         <isBad>false</isBad>
         <hediffClass>HediffWithComps</hediffClass>
         <everCurableByItem>false</everCurableByItem>
-        <!-- 属性限制调整，这里是 LifeStage 属性不受影响 -->
+        <!-- 该 buff 由 Job_SphereSelfHediff 直接施加到目标点范围内的每个友军，不需要光环扩散 -->
         <comps>
         <li Class="HediffCompProperties_Disappears">
         <showRemainingTime>true</showRemainingTime>
@@ -234,19 +234,6 @@
       </li>
       <li Class="HediffCompProperties_Effecter">
         <stateEffecter>BANW_Chinatsu_Ef_A</stateEffecter>
-      </li>
-      <li Class="HediffCompProperties_GiveHediffsInRange">
-        <!-- 目标选择参数 -->
-        <targetingParameters>
-          <!-- 不影响建筑 -->
-          <canTargetBuildings>false</canTargetBuildings>
-          <!-- 不影响动物 -->
-          <canTargetAnimals>false</canTargetAnimals>
-          <!-- 不影响机械体 -->
-          <canTargetMechs>false</canTargetMechs>
-          <!-- 只影响殖民者 -->
-          <onlyTargetColonists>true</onlyTargetColonists>
-        </targetingParameters>
       </li>
     </comps>
     

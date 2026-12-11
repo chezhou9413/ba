@@ -97,6 +97,7 @@
 			<BAWC_TraitDef_guantong>0</BAWC_TraitDef_guantong>
 			<BAWC_TraitDef_qing>0</BAWC_TraitDef_qing>
 			<BAWC_TraitDef_Wakamo_A_A>0</BAWC_TraitDef_Wakamo_A_A>
+			<BAWC_TraitDef_Wakamo_Seven>0</BAWC_TraitDef_Wakamo_Seven>
 		</forcedTraits>
 		<modExtensions>
 			<li Class="BANWlLib.WeaponRestrictions.WeaponWhitelistKindExtension">

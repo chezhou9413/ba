@@ -5,7 +5,7 @@
  <label>浪漫闪耀海滨</label>
  <description>对1名我方单位造成EX技能倍率增加74%(持续25秒)</description>
  <iconPath>Ability/Icon/Mika/Mika_A</iconPath>
- <cooldownTicksRange>1000</cooldownTicksRange>
+ <cooldownTicksRange>600</cooldownTicksRange>
  <hotKey>Misc12</hotKey>
  <warmupEffecter>BANW_Seia_A_Ef_B</warmupEffecter>
  <warmupStartSound>Seia_A_Skill_EXX</warmupStartSound>

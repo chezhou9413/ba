@@ -13,7 +13,8 @@
 		<humanPregnancyChance>0.0</humanPregnancyChance>
 		<fixedGender>Female</fixedGender>
 		<abilities>
-
+			<!-- EX「幸福♪旋律」：费用 2，持续 30 秒爆炸克制率 +182%，特效见 Effecter/Airy_A.xml。 -->
+			<li>BAWN_Airy_A_EXX</li>
 		</abilities>
 		<startingHediffs>
 		<li>
@@ -70,6 +71,12 @@
 			<BAWC_TraitDef_Airy_A_B>0</BAWC_TraitDef_Airy_A_B>
 		</forcedTraits>
 		<modExtensions>
+			<!-- 绑定普通技能「薄巧音阶」：角色生成时安装通用普通技能状态，普攻有效命中满 12 次后自动打出 12 连射 -->
+			<li Class="BANWlLib.Skills.SpecialSkillKindExtension">
+				<normalSkills>
+					<li>BAWN_Airy_A_S2</li>
+				</normalSkills>
+			</li>
 			<li Class="BANWlLib.WeaponRestrictions.WeaponWhitelistKindExtension">
 				<allowedWeapons>
 					<li>BANC_Airy_A</li>

@@ -12,7 +12,7 @@
     <!-- 主EX技能：复制入口。 -->
     <primaryAbility>BANW_Special_Rio_Ex</primaryAbility>
     <!-- 复制目标的选取射程，单位格。 -->
-    <range>25</range>
+    <range>69.9</range>
     <!-- 普通技能自动施放间隔，1800 tick = 30 秒。 -->
     <normalIntervalTicks>1800</normalIntervalTicks>
     <!-- 影响半径；莉音流程未读取该值，保留默认 3 格。 -->
@@ -73,6 +73,8 @@
       <range>69.9</range>
       <!-- 前摇 0 秒，选中目标即刻发动。 -->
       <warmupTime>5</warmupTime>
+      <!-- 不需要看见目标，隔着墙/障碍也能选中友军复制技能。 -->
+      <requireLineOfSight>false</requireLineOfSight>
       <!-- 目标筛选：只给其他存活的友军生物，不能选自己、建筑或空地。 -->
       <targetParams>
         <!-- 不能选自己。 -->

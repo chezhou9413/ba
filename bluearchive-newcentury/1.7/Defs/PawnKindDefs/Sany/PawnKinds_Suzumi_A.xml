@@ -88,6 +88,7 @@
 			<BAWC_TraitDef_zhendong>0</BAWC_TraitDef_zhendong>
 			<BAWC_TraitDef_teshu>0</BAWC_TraitDef_teshu>
 			<BAWC_TraitDef_Suzumi_A_A>0</BAWC_TraitDef_Suzumi_A_A>
+			<BAWC_TraitDef_Suzumi_A_B>0</BAWC_TraitDef_Suzumi_A_B>
 		</forcedTraits>
 		<modExtensions>
 			<li Class="BANWlLib.WeaponRestrictions.WeaponWhitelistKindExtension">
@@ -229,4 +230,34 @@
             </li>
         </degreeDatas>
     </TraitDef>
+	<!-- 子技能：帮助他人的力量，使用EX技能时给自身挂 COST 回复力 +20% 的限时 buff -->
+	<TraitDef>
+        <defName>BAWC_TraitDef_Suzumi_A_B</defName>
+        <commonality>0</commonality>
+        <degreeDatas>
+            <li>
+                <label>&lt;color=#990099&gt;帮助他人的力量&lt;/color&gt;</label>
+                <description>子技能：使用EX技能时，自身COST回复力提高&lt;color=#DC143C&gt;20%&lt;/color&gt;（持续35秒）</description>
+                <marketValueFactorOffset>1</marketValueFactorOffset>
+            </li>
+        </degreeDatas>
+    </TraitDef>
+	<!-- 子技能实际生效的 buff，由技能 BAWN_Suzumi_A_EXX 施放时挂到施法者身上 -->
+	<HediffDef>
+    <defName>BANW_HediffDef_Suzumi_A_B</defName>
+    <label>帮助他人的力量</label>
+	<defaultLabelColor>(255,255,0)</defaultLabelColor>
+    <description>COST回复力提高20%（持续35秒）</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="BANWlLib.CostSystem.HediffCompProperties_CostRecoveryRate">
+        <rateOffset>0.2</rateOffset>
+      </li>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2100</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
 </Defs>

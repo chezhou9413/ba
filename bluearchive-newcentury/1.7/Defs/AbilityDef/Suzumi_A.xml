@@ -5,7 +5,7 @@
  <label>这是基础魔法！</label>
  <description>对圆形范围内的友方单位攻击力增加51%基础精通倍率增加26%(持续41秒)</description>
  <iconPath>Ability/Icon/Suzumi_A/Suzumi_EX</iconPath>
- <cooldownTicksRange>1000</cooldownTicksRange>
+ <cooldownTicksRange>600</cooldownTicksRange>
  <hotKey>Misc12</hotKey>
  <warmupStartSound>Suzumi_A_Skill_EXX</warmupStartSound>
  <showPsycastEffects>False</showPsycastEffects><!-- 是否显示心灵异能特效（如光束、粒子） -->
@@ -37,7 +37,14 @@
   </targetParams>
   </verbProperties>
   <comps>
-
+    <!-- 子技能：使用EX技能时，给施法者自己挂上 COST 回复力 +20%（35 秒） -->
+    <li Class="CompProperties_AbilityGiveHediff">
+      <compClass>CompAbilityEffect_GiveHediff</compClass>
+      <hediffDef>BANW_HediffDef_Suzumi_A_B</hediffDef>
+      <onlyApplyToSelf>true</onlyApplyToSelf>
+      <!-- 重复施放时刷新持续时间，不叠层 -->
+      <replaceExisting>true</replaceExisting>
+    </li>
   </comps>
 </AbilityDef>
 
@@ -76,15 +83,15 @@
         <isBad>false</isBad>
         <hediffClass>HediffWithComps</hediffClass>
         <everCurableByItem>false</everCurableByItem>
-        <!-- 属性限制调整，这里是 LifeStage 属性不受影响 -->
-         <stages>
-          <li>     
-           <statOffsets>
-            <BANW_BaseMasteryMultiplier>+0.26</BANW_BaseMasteryMultiplier>
-           <BANW_FinalDamageMultiplier>+0.51</BANW_FinalDamageMultiplier>
+        <!-- 属性直接写在本体上：由 Job_SphereSelfHediff 一次性施加给目标点 8.9 内的友军，不做光环外扩 -->
+        <stages>
+          <li>
+            <statOffsets>
+              <BANW_BaseMasteryMultiplier>+0.26</BANW_BaseMasteryMultiplier>
+              <BANW_FinalDamageMultiplier>+0.51</BANW_FinalDamageMultiplier>
             </statOffsets>
-           </li>
-          </stages>
+          </li>
+        </stages>
         <comps>
         <li Class="HediffCompProperties_Disappears">
         <showRemainingTime>true</showRemainingTime>
@@ -93,19 +100,7 @@
       <li Class="HediffCompProperties_Effecter">
         <stateEffecter>BANW_Suzumi_A_Ef_B</stateEffecter>
       </li>
-      <li Class="HediffCompProperties_GiveHediffsInRange">
-        <!-- 目标选择参数 -->
-        <targetingParameters>
-          <!-- 不影响建筑 -->
-          <canTargetBuildings>false</canTargetBuildings>
-          <!-- 不影响动物 -->
-          <canTargetAnimals>false</canTargetAnimals>
-          <!-- 不影响机械体 -->
-          <canTargetMechs>false</canTargetMechs>
-          <!-- 只影响殖民者 -->
-          <onlyTargetColonists>true</onlyTargetColonists>
-        </targetingParameters>
-      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath" />
     </comps>
     </HediffDef>
 </Defs>

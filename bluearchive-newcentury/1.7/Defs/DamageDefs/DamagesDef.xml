@@ -61,6 +61,7 @@
     <stabChanceOfForcedInternal>0.4</stabChanceOfForcedInternal>
     <isRanged>true</isRanged>
     <makesAnimalsFlee>true</makesAnimalsFlee>
+    <soundExplosion>Explosion_Bomb</soundExplosion>
   </DamageDef>
 
   <DamageDef Name="BANC_Damage_zhendong">

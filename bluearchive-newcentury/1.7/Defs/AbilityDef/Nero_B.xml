@@ -171,7 +171,7 @@
 ※ 自身拥有对决状态时，EX技能改为使用「这招可要疼了哦？」.`</description>
   <abilityClass>BANWlLib.Skills.Ability_SpecialSkill</abilityClass><!-- 特殊技能专用能力类 -->
   <iconPath>Ability/Icon/Nero_B/Nero_EXX</iconPath><!-- 图标路径 -->
-  <cooldownTicksRange>1000</cooldownTicksRange><!-- 冷却，60 tick = 1 秒 -->
+  <cooldownTicksRange>600</cooldownTicksRange><!-- 冷却，60 tick = 1 秒 -->
   <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted><!-- 未征召时是否显示按钮 -->
   <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted><!-- 未征召时是否禁用按钮 -->
   <showWhenDrafted>true</showWhenDrafted><!-- 征召时是否显示 -->
@@ -220,7 +220,7 @@
   <abilityClass>BANWlLib.Skills.Ability_SpecialSkill</abilityClass><!-- 特殊技能专用能力类 -->
   <jobDef>BANW_Job_NeroExChannel</jobDef><!-- 持续引导用的 Job -->
   <iconPath>Ability/Icon/Hasumi/Hasumi_EXX</iconPath>
-  <cooldownTicksRange>1000</cooldownTicksRange><!-- 冷却，60 tick = 1 秒 -->
+  <cooldownTicksRange>600</cooldownTicksRange><!-- 冷却，60 tick = 1 秒 -->
   <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
   <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
   <showWhenDrafted>true</showWhenDrafted>

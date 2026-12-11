@@ -4,7 +4,7 @@
     <label>别碍手碍脚！</label>
     <description>减少自身50%的装填时间并且自身攻击力增加67%（持续30秒）</description>
     <iconPath>Ability/Icon/Hina/Hina_EX</iconPath>
-    <cooldownTicksRange>1000</cooldownTicksRange>
+    <cooldownTicksRange>600</cooldownTicksRange>
     <hotKey>Misc12</hotKey>
     <warmupStartSound>Serika_Skill_EXX</warmupStartSound>
     <warmupEffecter>BANW_Serika_Ef_A</warmupEffecter>
@@ -102,24 +102,12 @@
     <verbProperties>
       <warmupEffecter>BANW_Effecter_A</warmupEffecter>
       <soundCast>BANW_Wp_AR_At</soundCast>
-      <verbClass>AbilityShoot.Verb_AbilityShootForPlayer</verbClass> <!-- 动词类，这里是触发型技能 -->
-      <defaultProjectile>BANC_Bullet_Serika_EX</defaultProjectile>
+      <!-- 纯施法动词，子弹全部由 CompProperties_AbilityMultiShotProjectile 的连射队列发射。 -->
+      <verbClass>BANWlLib.BaVerb.Verb_CastAbilityWithTargetPreview</verbClass>
       <range>35.9</range><!-- 作用范围：-1 表示只能近战接触 -->
       <warmupTime>0.5</warmupTime><!-- 前摇时间（单位：秒） -->
       <muzzleFlashScale>9</muzzleFlashScale><!-- 枪口闪光的缩放比例为 9 -->
-      <ticksBetweenBurstShots>4</ticksBetweenBurstShots><!-- 连发射击之间的间隔为 6 ticks -->
-      <burstShotCount>11</burstShotCount> <!--连发射击的数量为
-      12 发。-->
-      <accuracyTouch>1</accuracyTouch><!--近距离射击的命中率为
-      90%。-->
-      <accuracyShort>1</accuracyShort> <!--短距离射击的命中率为
-      80%。-->
-      <accuracyMedium>1</accuracyMedium> <!--中距离射击的命中率为
-      70%。-->
-      <accuracyLong>1</accuracyLong><!--长距离射击的命中率为
-      60%。-->
-      <ai_IsWeapon>false</ai_IsWeapon> <!--AI
-      不将此能力视为武器。-->
+      <ai_IsWeapon>false</ai_IsWeapon> <!--AI 不将此能力视为武器。-->
       <targetParams><!-- 目标参数设置 -->
         <canTargetSelf>false</canTargetSelf> <!-- 可以选自己 -->
         <canTargetPawns>true</canTargetPawns><!-- 不能选其他生物 -->
@@ -130,8 +118,36 @@
       </targetParams>
     </verbProperties>
     <comps>
+      <li Class="BANWlLib.BattleSystem.CompProperties_AbilityMultiShotProjectile">
+        <!-- 默认子弹 Def，单发配置不覆盖时使用它。 -->
+        <projectileDef>BANC_Bullet_Serika_EX</projectileDef>
+        <!-- 开启后从第二发起按延迟补播 verbProperties.soundCast。 -->
+        <repeatShotSound>true</repeatShotSound>
+        <!-- 每个 li 代表一发，delayTicks 是相对施法完成时的发射延迟。 -->
+        <!-- 原 burstShotCount 11 × ticksBetweenBurstShots 4 = 0~40 tick。 -->
+        <shots>
+          <li><delayTicks>0</delayTicks></li>
+          <li><delayTicks>4</delayTicks></li>
+          <li><delayTicks>8</delayTicks></li>
+          <li><delayTicks>12</delayTicks></li>
+          <li><delayTicks>16</delayTicks></li>
+          <li><delayTicks>20</delayTicks></li>
+          <li><delayTicks>24</delayTicks></li>
+          <li><delayTicks>28</delayTicks></li>
+          <li><delayTicks>32</delayTicks></li>
+          <li><delayTicks>36</delayTicks></li>
+          <li><delayTicks>40</delayTicks></li>
+        </shots>
+      </li>
     </comps>
     <modExtensions>
+      <li Class="BANWlLib.BaVerb.AbilityTargetPreviewExtension">
+        <!-- 目标预览形状与最大射程。 -->
+        <shape>Circle</shape>
+        <range>35.9</range>
+        <drawCasterRange>true</drawCasterRange>
+        <drawTargetHighlight>true</drawTargetHighlight>
+      </li>
       <li Class="BANWlLib.BattleSystem.AbilityBattleTooltipExtension">
         <!-- true 表示地图技能按钮悬浮时显示BA战斗公式。 -->
         <showBattleFormula>true</showBattleFormula>

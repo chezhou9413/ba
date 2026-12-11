@@ -68,19 +68,22 @@
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Airy_A/Airy_EXX</AbilityImagePath>
 				<AbilityTypeText>EX技能</AbilityTypeText>
-				<AbilityTitle>虽然有点可惜……嘿！</AbilityTitle>
+				<AbilityTitle>幸福♪旋律</AbilityTitle>
 				<AbilitySubtitle><![CDATA[EX技能 / <color=black>COST:</color><color=blue>2</color>]]></AbilitySubtitle>
-				<AbilityIntroduction><![CDATA[增加自身<color=#00FFFF>464%</color>的爆炸克制率并且获得一层「SugarRush」.（持续<color=#00FFFF>30</color>秒）]]>
+				<AbilityIntroduction><![CDATA[对自身造成以下效果（持续<color=#00FFFF>30</color>秒）：
+-<color=#FF6A6A>+</color> 爆炸克制率加算<color=#FF6A6A>182%</color>。]]>
 				</AbilityIntroduction>
 				<offSetX>12</offSetX>
 				<offSetY>0</offSetY>
 			</Ability1>
 			<Ability2>
-				<AbilityImagePath>Ability/Icon/Serika/Serika_EX</AbilityImagePath>
+				<AbilityImagePath>Ability/Icon/Airy_A/Airy_EXX</AbilityImagePath>
 				<AbilityTypeText>基本技能</AbilityTypeText>
 				<AbilityTitle>薄巧音阶</AbilityTitle>
 				<AbilitySubtitle><![CDATA[基本技能]]></AbilitySubtitle>
-				<AbilityIntroduction><![CDATA[自身每进行12次普通攻击对一名敌方造成自身攻击力<color=#00FFFF>1349%</color>的伤害]]>
+				<AbilityIntroduction><![CDATA[自身每进行<color=#00FFFF>12</color>次普通攻击：
+对1名敌方单位造成以下效果：
+- 造成自身攻击力<color=#FF6A6A>1349%</color>的伤害。]]>
 				</AbilityIntroduction>
 				<offSetX>12</offSetX>
 				<offSetY>0</offSetY>
@@ -90,7 +93,7 @@
 				<AbilityTypeText>被动技能</AbilityTypeText>
 				<AbilityTitle>甜点的力量</AbilityTitle>
 				<AbilitySubtitle><![CDATA[被动技能]]></AbilitySubtitle>
-				<AbilityIntroduction><![CDATA[自身射程增加<color=#00FFFF>10</color>格，攻速增加<color=#00FFFF>21%</color>]]]>
+				<AbilityIntroduction><![CDATA[自身射程增加10格，攻速增加21%]]]>
 				</AbilityIntroduction>
 				<offSetX>12</offSetX>
 				<offSetY>0</offSetY>
@@ -100,7 +103,7 @@
 				<AbilityTypeText>子技能</AbilityTypeText>
 				<AbilityTitle>爱莉的助威</AbilityTitle>
 				<AbilitySubtitle><![CDATA[子技能]]></AbilitySubtitle>
-				<AbilityIntroduction><![CDATA[自身攻击时有10%的概率对敌方造成暴伤抵抗率减少<color=#00FFFF>24%</color>]]>
+				<AbilityIntroduction><![CDATA[自身攻击时有10%的概率对敌方造成暴伤抵抗率减少24%]]>
 				</AbilityIntroduction>
 				<offSetX>12</offSetX>
 				<offSetY>0</offSetY>

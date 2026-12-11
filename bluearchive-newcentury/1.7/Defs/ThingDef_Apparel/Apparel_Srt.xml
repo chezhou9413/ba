@@ -1,4 +1,4 @@
-
+﻿
 <Defs>
        
        <ThingDef ParentName="BANW_Apparel_Base">
@@ -258,4 +258,65 @@
     </ThingDef>
 
 
+  <!-- ==== NewStudents apparel-otogi begin (do not edit) ==== -->
+<ThingDef ParentName="BANW_Apparel_Base">
+    <defName>BANW_Body_Otogi</defName>
+    <label>音葵的衣服</label>
+    <description>音葵的衣服</description>
+    <graphicData>
+      <texPath>Pawns/General/Apparel_Generic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Pawns/Srt/Otogi/Apparel/Otogi_Apparel</wornGraphicPath>
+      <bodyPartGroups>
+        <li>Torso</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Middle</li>
+      </layers>
+      <tags>
+        <li>BANW_Body_Otogi</li>
+        <li>BANW_Body</li>
+      </tags>
+    </apparel>
+  </ThingDef>
+<ThingDef ParentName="BANW_Apparel_Base">
+    <defName>BANW_Body_Otogi_Bag</defName>
+    <label>音葵的狙击包</label>
+    <description>音葵随身携带的狙击用挎包，能装下大量弹药与随身装备，背着它赶路也不觉得累。</description>
+    <graphicData>
+      <texPath>Pawns/Srt/Otogi/Apparel/Otogi_Bag</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <equippedStatOffsets>
+      <CarryingCapacity>50</CarryingCapacity>
+      <BANW_CarryMassOffset>50</BANW_CarryMassOffset>
+    </equippedStatOffsets>
+    <apparel>
+      <wornGraphicData>
+        <renderUtilityAsPack>true</renderUtilityAsPack>
+      </wornGraphicData>
+      <wornGraphicPath>Pawns/Srt/Otogi/Apparel/Otogi_Bag_Apparel</wornGraphicPath>
+      <bodyPartGroups Inherit="False">
+        <li>Torso</li>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers Inherit="False">
+        <li>Belt</li>
+      </layers>
+      <tags>
+        <li>BANW_Body_Otogi_Bag</li>
+        <li>BANW_Body</li>
+      </tags>
+    </apparel>
+    <comps>
+      <li Class="ChezhouLib.Comp.CompProperties_KindLocked">
+        <requiredPawnKindDefName>
+          <li>BANW_Otogi</li>
+        </requiredPawnKindDefName>
+      </li>
+    </comps>
+  </ThingDef>
+  <!-- ==== NewStudents apparel-otogi end ==== -->
 </Defs>

@@ -10,6 +10,13 @@ namespace BANWlLib.Skills
         public NormalSkillCountMode countMode = NormalSkillCountMode.ShotFired;
         public int requiredCount = 3;
         public int cooldownTicks = 1;
+        //前摇 tick 数，0 表示保持原有的「计数达标立即施放」行为。
+        public int warmupTicks;
+        //前摇期间执行的 JobDef，必须使用 JobDriver_NormalSkillWarmup；warmupTicks > 0 时必填。
+        public JobDef warmupJobDef;
+        //前摇开始时播放的音效与特效，留空则不播；真正的施放音效仍由 castSound / casterEffecter 负责。
+        public SoundDef warmupSound;
+        public EffecterDef warmupEffecter;
         public float range = 25f;
         public bool onlyTargetAllies;
         public bool showBattleFormula = true;
@@ -38,6 +45,9 @@ namespace BANWlLib.Skills
             foreach (string error in base.ConfigErrors()) yield return error;
             if (requiredCount <= 0 || cooldownTicks < 1 || range <= 0)
                 yield return defName + " 的次数、冷却和范围必须大于零";
+            if (warmupTicks < 0) yield return defName + " 的前摇warmupTicks不能为负数";
+            if (warmupTicks > 0 && warmupJobDef?.driverClass != typeof(JobDriver_NormalSkillWarmup))
+                yield return defName + " 开关了前摇就必须配置使用JobDriver_NormalSkillWarmup的warmupJobDef";
             if (targetParams == null || targetParams.canTargetLocations)
                 yield return defName + " 必须配置实体目标筛选，自动普通技能不能自动选择空地";
             foreach (AbilityCompProperties properties in comps)
