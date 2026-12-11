@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using System.Linq;
 using BANWlLib.BattleSystem;
 using RimWorld;
 using Verse;
@@ -12,10 +10,17 @@ namespace BANWlLib.Skills
         //检查实体是否合法，动作的作用对象开关也必须允许该目标。
         public static bool Valid(Pawn caster, Thing target, NormalSkillDef skill)
         {
-            if (!CanAffect(caster, target, skill) || target.Map != caster.Map ||
-                target.Position.DistanceTo(caster.Position) > skill.range ||
-                !GenSight.LineOfSight(caster.Position, target.Position, caster.Map)) return false;
-            return skill.actions.Any(action => BattleStatUtility.ShouldAffectTarget(caster, target, action));
+            return CanAffect(caster, target, skill) && target.Map == caster.Map &&
+                   target.Position.DistanceTo(caster.Position) <= skill.range && HasVisibleAction(caster, target, skill);
+        }
+
+        //至少有一个动作能作用到目标时才检查视线。
+        private static bool HasVisibleAction(Pawn caster, Thing target, NormalSkillDef skill)
+        {
+            foreach (var action in skill.actions)
+                if (BattleStatUtility.ShouldAffectTarget(caster, target, action))
+                    return GenSight.LineOfSight(caster.Position, target.Position, caster.Map);
+            return false;
         }
 
         //让单体和范围动作继续遵守类型与阵营开关，脱手弹丸不重新检查施法距离。
@@ -38,13 +43,34 @@ namespace BANWlLib.Skills
         {
             Thing current = caster.CurJob?.targetA.Thing;
             if (!skill.onlyTargetAllies && Valid(caster, current, skill)) return current;
-            IEnumerable<Thing> targets = caster.Map.mapPawns.AllPawnsSpawned.Cast<Thing>();
-            if (skill.targetParams.canTargetBuildings && !skill.onlyTargetAllies)
-                targets = targets.Concat(caster.Map.listerThings.AllThings.OfType<Building>());
-            return targets.Where(target => Valid(caster, target, skill))
-                .OrderBy(target => skill.onlyTargetAllies ? ((Pawn)target).health.summaryHealth.SummaryHealthPercent : 0f)
-                .ThenBy(target => target.Position.DistanceToSquared(caster.Position))
-                .ThenBy(target => target.thingIDNumber).FirstOrDefault();
+
+            Map map = caster.Map;
+            IntVec3 origin = caster.Position;
+            Thing best = null;
+            (float health, int distance, int id) bestPriority = default;
+
+            //只对可能取代当前最佳目标的候选做视线检查。
+            void Consider(Thing candidate)
+            {
+                int distance = origin.DistanceToSquared(candidate.Position);
+                if (GenMath.Sqrt(distance) > skill.range || !CanAffect(caster, candidate, skill)) return;
+                float health = skill.onlyTargetAllies ? ((Pawn)candidate).health.summaryHealth.SummaryHealthPercent : 0f;
+                var priority = (health, distance, candidate.thingIDNumber);
+                if (best != null && priority.CompareTo(bestPriority) >= 0) return;
+                if (!HasVisibleAction(caster, candidate, skill)) return;
+                best = candidate;
+                bestPriority = priority;
+            }
+
+            var pawns = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < pawns.Count; i++) Consider(pawns[i]);
+            if (!skill.onlyTargetAllies && skill.targetParams.canTargetBuildings &&
+                skill.actions.Exists(static action => action?.canHitBuilding == true))
+            {
+                foreach (Thing thing in map.listerThings.AllThings)
+                    if (thing is Building) Consider(thing);
+            }
+            return best;
         }
     }
 }

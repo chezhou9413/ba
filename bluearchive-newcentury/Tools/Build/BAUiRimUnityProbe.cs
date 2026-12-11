@@ -156,6 +156,7 @@ public static class BAUiRimUnityProbe
 
     //正式导出和组件诊断使用同一套 UI 相机粒子设置。
     private static bool UsesUiCamera(string key) => key.Contains("/GakaObj/") || key.Contains("/MissionGameObj/")
+        || key.EndsWith("/StudentStarUpResult.prefab")
         || key.EndsWith("/lizi.prefab") || key.EndsWith("/mainUI.prefab");
 
     //沿用正式导出器的对象编号与组件转换，继续收集首个失败之后的独立阻塞点。

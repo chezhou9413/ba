@@ -22,23 +22,22 @@ namespace BANWlLib.mainUI.Images
         public static void SetImage(Image image, string path) => SetImage(image, path, Vector4.zero);
 
         //伸缩面板可指定原图的九宫格边距，和普通图片共用底层纹理。
-        internal static void SetImage(Image image, string path, Vector4 border)
+        internal static void SetImage(Image image, string path, Vector4 border, BAUIImageLoadMode mode = BAUIImageLoadMode.Visible)
         {
             if (image == null) return;
             BAUIImageCacheDriver.Ensure();
             BAUIImageBinding binding = image.GetComponent<BAUIImageBinding>() ?? image.gameObject.AddComponent<BAUIImageBinding>();
             bindings.Add(binding);
-            binding.Configure(image, path, border: border);
+            binding.Configure(image, path, mode, border);
         }
 
         //虚拟列表已限定卡片数量，预留行提前加载图片，不再逐张轮询视口。
-        internal static void SetPooledImage(Image image, string path)
-        {
-            BAUIImageCacheDriver.Ensure();
-            BAUIImageBinding binding = image.GetComponent<BAUIImageBinding>() ?? image.gameObject.AddComponent<BAUIImageBinding>();
-            bindings.Add(binding);
-            binding.Configure(image, path, true);
-        }
+        internal static void SetPooledImage(Image image, string path) =>
+            SetImage(image, path, Vector4.zero, BAUIImageLoadMode.Pooled);
+
+        //装备图标和作为遮罩的物品框要在第一次绘制前取得精灵。
+        internal static void SetImmediateImage(Image image, string path) =>
+            SetImage(image, path, Vector4.zero, BAUIImageLoadMode.Immediate);
 
         //缓存命中立即返回；冷图片每帧累计解码约两毫秒，单张解码不会被中断。
         internal static bool TryAcquirePooled(string path, out BAUIImageEntry entry)

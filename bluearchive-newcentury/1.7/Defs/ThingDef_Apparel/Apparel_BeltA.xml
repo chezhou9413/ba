@@ -35,7 +35,7 @@
         </equippedStatOffsets>
     </ThingDef>
 
-     <ThingDef ParentName="BANC_Apparel_Base_Tow">
+     <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Hat_Tow</defName>
         <label>Lv.2-针织帽</label>
         <description>户外品牌"玛纳斯卢"针对女生推出的针织帽。虽然保温性能较差，但其可爱的设计牢牢地抓住了少女们的心。
@@ -45,17 +45,13 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>1200</WorkToMake>
         <MarketValue>1000</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_FinalDamageMultiplier>+0.13</BANW_FinalDamageMultiplier>
 		</equippedStatOffsets>
-    <costList>
-      <BANC_Hat_One>1</BANC_Hat_One>
-    </costList>
     <modExtensions>
-      <li Class="BANWlLib.Warehouse.WarehouseCost">
+      <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
         <items>
           <li><key>BANW_Hat_2_Piece</key><value>15</value></li>
         </items>
@@ -77,7 +73,7 @@
         </comps>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Hat_Three</defName>
         <label>Lv.3-老大哥礼帽</label>
         <description>帽子上有MomoFriends角色形象之一的老大哥玩偶。听说戴上这顶帽子就可以感受到老大哥的视线。\n可以提供大量的攻击力</description>
@@ -86,17 +82,13 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>1400</WorkToMake>
         <MarketValue>1500</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_FinalDamageMultiplier>+0.18</BANW_FinalDamageMultiplier>
 		</equippedStatOffsets>
-        <costList>
-        <BANC_Hat_Tow>1</BANC_Hat_Tow>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Hat_3_Piece</key><value>20</value></li>
             </items>
@@ -118,7 +110,7 @@
         </comps>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Hat_Four</defName>
         <label>Lv.4-蝴蝶结贝雷帽</label>
         <description>白色蝴蝶结贝雷帽是崔尼蒂的女生最喜欢戴的帽子。 据戴过这顶帽子的人说，想让这顶贝雷帽呈现出完美的弧度比想象中要难很多。\n可以提供大量的攻击力和暴击伤害倍率</description>
@@ -127,18 +119,14 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>1600</WorkToMake>
         <MarketValue>2000</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_FinalDamageMultiplier>+0.25</BANW_FinalDamageMultiplier>
             <BANW_CriticalDamage>0.08</BANW_CriticalDamage>
 		</equippedStatOffsets>
-        <costList>
-        <BANC_Hat_Three>1</BANC_Hat_Three>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Hat_4_Piece</key><value>30</value></li>
               <li><key>BANW_Hat_2_Piece</key><value>10</value></li>
@@ -161,7 +149,7 @@
         </comps>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Hat_Five</defName>
         <label>Lv.5-防弹头盔</label>
         <description>结实的防弹头盔，可以挡住任何飞向头部的物品。外侧包裹着一层柔软的材质棉，可以贴上可爱布贴等稍加装饰。\n可以提供大量的攻击力和暴击伤害倍率</description>
@@ -170,18 +158,14 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>  
-        <WorkToMake>1800</WorkToMake>
         <MarketValue>2500</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_FinalDamageMultiplier>+0.30</BANW_FinalDamageMultiplier>
             <BANW_CriticalDamage>0.12</BANW_CriticalDamage>
 		</equippedStatOffsets>
-        <costList>
-        <BANC_Hat_Four>1</BANC_Hat_Four>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Hat_5_Piece</key><value>35</value></li>
               <li><key>BANW_Hat_3_Piece</key><value>20</value></li>
@@ -205,7 +189,7 @@
         </comps>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Hat_Six</defName>
         <label>Lv.6-褶边小礼帽</label>
         <description>拥有华丽的褶边装饰的小礼帽。帽檐下面隐藏着用来固定帽子的小发夹。\n可以提供大量的攻击力和暴击伤害倍率</description>
@@ -214,18 +198,14 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>2000</WorkToMake>
         <MarketValue>3000</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_FinalDamageMultiplier>+0.35</BANW_FinalDamageMultiplier>
             <BANW_CriticalDamage>0.16</BANW_CriticalDamage>
 		</equippedStatOffsets>
-        <costList>
-        <BANC_Hat_Five>1</BANC_Hat_Five>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Hat_6_Piece</key><value>40</value></li>
               <li><key>BANW_Hat_4_Piece</key><value>15</value></li>
@@ -249,7 +229,7 @@
         </comps>
     </ThingDef>
 
-     <ThingDef ParentName="BANC_Apparel_Base_Tow">
+     <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Hat_Seven</defName>
         <label>Lv.7-遮阳帽</label>
         <description>遮盖住脸部上半部的遮阳帽和口罩组合在一起，可以尽量减少脸部暴露的范围，所以也可以拿来当成防晒的对策。\n可以提供大量的攻击力和暴击伤害倍率</description>
@@ -258,18 +238,14 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>2200</WorkToMake>
         <MarketValue>3500</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_FinalDamageMultiplier>+0.40</BANW_FinalDamageMultiplier>
             <BANW_CriticalDamage>0.18</BANW_CriticalDamage>
 		</equippedStatOffsets>
-        <costList>
-        <BANC_Hat_Six>1</BANC_Hat_Six>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Hat_7_Piece</key><value>40</value></li>
               <li><key>BANW_Hat_5_Piece</key><value>15</value></li>
@@ -293,7 +269,7 @@
         </comps>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Hat_Eight</defName>
         <label>Lv.8-附有叶子的缎带礼帽</label>
         <description>将树叶插入缎带当作装饰的编织礼帽。非常适合度假穿搭。\n可以提供大量的攻击力和暴击伤害倍率</description>
@@ -302,18 +278,14 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>2400</WorkToMake>
         <MarketValue>4000</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_FinalDamageMultiplier>+0.45</BANW_FinalDamageMultiplier>
             <BANW_CriticalDamage>0.20</BANW_CriticalDamage>
 		</equippedStatOffsets>
-        <costList>
-        <BANC_Hat_Seven>1</BANC_Hat_Seven>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Hat_8_Piece</key><value>40</value></li>
               <li><key>BANW_Hat_6_Piece</key><value>15</value></li>
@@ -337,7 +309,7 @@
         </comps>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Hat_Nine</defName>
         <label>Lv.9-水手帽</label>
         <description>带有些许条纹的白色水手帽。奥德赛海洋高级中学将这一设计简约的帽子作为校帽使用。\n可以提供大量的攻击力和暴击伤害倍率</description>
@@ -346,18 +318,14 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>2600</WorkToMake>
         <MarketValue>4500</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_FinalDamageMultiplier>+0.48</BANW_FinalDamageMultiplier>
             <BANW_CriticalDamage>0.20</BANW_CriticalDamage>
 		</equippedStatOffsets>
-        <costList>
-        <BANC_Hat_Eight>1</BANC_Hat_Eight>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Hat_9_Piece</key><value>50</value></li>
               <li><key>BANW_Hat_7_Piece</key><value>15</value></li>
@@ -381,7 +349,7 @@
         </comps>
     </ThingDef>
 
-        <ThingDef ParentName="BANC_Apparel_Base_Tow">
+        <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Hat_Ten</defName>
         <label>Lv.10-游戏饮水帽</label>
         <description>能装填饮料的帽子。使用吸管就能在手柄不离手的情况下解渴。\n可以提供大量的攻击力和暴击伤害倍率</description>
@@ -390,18 +358,14 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>3000</WorkToMake>
         <MarketValue>6000</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_FinalDamageMultiplier>+0.50</BANW_FinalDamageMultiplier>
             <BANW_CriticalDamage>0.20</BANW_CriticalDamage>
 		</equippedStatOffsets>
-        <costList>
-        <BANC_Hat_Nine>1</BANC_Hat_Nine>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Hat_10_Piece</key><value>60</value></li>
               <li><key>BANW_Hat_8_Piece</key><value>20</value></li>
@@ -457,7 +421,7 @@
     </tradeTags>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Glove_Tow</defName>
         <label>Lv.2-针织连指手套</label>
         <description>户外品牌"玛纳斯卢"针对女生推出的针织连指手套。虽然保温性能较差，但其可爱的设计牢牢地抓住了少女们的心。
@@ -467,17 +431,13 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>1200</WorkToMake>
         <MarketValue>1000</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_FinalDamageMultiplier>+0.10</BANW_FinalDamageMultiplier>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Glove_One>1</BANC_Glove_One>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Glove_2_Piece</key><value>15</value></li>
             </items>
@@ -497,7 +457,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Glove_Three</defName>
         <label>Lv.3-佩洛洛烤箱手套</label>
         <description>根据MomoFriends的吉祥物——佩洛洛的形象设计的白色烤箱手套。听说戴上这个手套后，就会突然陷入想跳奇怪舞蹈的欲望之中。
@@ -507,17 +467,13 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>1400</WorkToMake>
         <MarketValue>1500</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_FinalDamageMultiplier>+0.14</BANW_FinalDamageMultiplier>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Glove_Tow>1</BANC_Glove_Tow>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Glove_3_Piece</key><value>20</value></li>
             </items>
@@ -537,7 +493,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Glove_Four</defName>
         <label>Lv.4-皮手套</label>
         <description>用高级皮革面料做成的皮手套。耐久性较差，因此一般只在仪式上佩戴。\n可以提供中量的攻击力和暴击率</description>
@@ -546,7 +502,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>1600</WorkToMake>
         <MarketValue>2000</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -554,12 +509,8 @@
             <BANW_CriticalChance>+0.04</BANW_CriticalChance>
           <BANW_FinalDamageMultiplier>+0.20</BANW_FinalDamageMultiplier>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Glove_Three>1</BANC_Glove_Three>
-
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Glove_4_Piece</key><value>30</value></li>
               <li><key>BANW_Glove_2_Piece</key><value>10</value></li>
@@ -580,7 +531,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Glove_Five</defName>
         <label>Lv.5-战术手套</label>
         <description>使用阻燃材质制作的，非常结实的战术手套。即使触摸发热的枪身也不用担心会被烫伤。\n可以提供中量的攻击力和暴击率</description>
@@ -589,18 +540,14 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>1800</WorkToMake>
         <MarketValue>2500</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_FinalDamageMultiplier>+0.25</BANW_FinalDamageMultiplier>
             <BANW_CriticalChance>+0.12</BANW_CriticalChance>  
         </equippedStatOffsets>
-        <costList>
-        <BANC_Glove_Four>1</BANC_Glove_Four>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Glove_5_Piece</key><value>35</value></li>
               <li><key>BANW_Glove_3_Piece</key><value>20</value></li>
@@ -622,7 +569,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Glove_Six</defName>
         <label>Lv.6-蕾丝手套</label>
         <description>以绸缎为原料制作的蕾丝边高级手套。因不耐高温，靠近火源时要多加注意。\n可以提供中量的攻击力和暴击率和少量命中值</description>
@@ -631,7 +578,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>2000</WorkToMake>
         <MarketValue>3000</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -639,11 +585,8 @@
             <BANW_CriticalChance>+0.18</BANW_CriticalChance>
             <ShootingAccuracyPawn>3.0</ShootingAccuracyPawn>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Glove_Five>1</BANC_Glove_Five>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Glove_6_Piece</key><value>40</value></li>
               <li><key>BANW_Glove_4_Piece</key><value>15</value></li>
@@ -665,7 +608,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Glove_Seven</defName>
         <label>Lv.7-袖套</label>
         <description>专为同时追求手臂保护和时尚的学员设计的袖套。在换季时使用特别有效果。\n可以提供中量的攻击力和暴击率和命中值</description>
@@ -674,7 +617,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>2200</WorkToMake>
         <MarketValue>3500</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -682,11 +624,8 @@
             <BANW_CriticalChance>+0.21</BANW_CriticalChance>
             <ShootingAccuracyPawn>20.0</ShootingAccuracyPawn>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Glove_Six>1</BANC_Glove_Six>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Glove_7_Piece</key><value>40</value></li>
               <li><key>BANW_Glove_5_Piece</key><value>15</value></li>
@@ -708,7 +647,7 @@
         </apparel>
     </ThingDef>
 
-        <ThingDef ParentName="BANC_Apparel_Base_Tow">
+        <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Glove_Eight</defName>
         <label>Lv.8-珍珠毛线手套</label>
         <description>饰有珍珠的毛线手套。因为露出了手指的部分，所以做细致的工作也没问题。\n可以提供中量的攻击力和暴击率和命中值</description>
@@ -717,7 +656,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>2400</WorkToMake>
         <MarketValue>4000</MarketValue>
         </statBases>
          <equippedStatOffsets>
@@ -725,11 +663,8 @@
             <BANW_CriticalChance>+0.22</BANW_CriticalChance>
             <ShootingAccuracyPawn>+22.0</ShootingAccuracyPawn>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Glove_Seven>1</BANC_Glove_Seven>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Glove_8_Piece</key><value>40</value></li>
               <li><key>BANW_Glove_6_Piece</key><value>15</value></li>
@@ -751,7 +686,7 @@
         </apparel>
     </ThingDef>
 
-        <ThingDef ParentName="BANC_Apparel_Base_Tow">
+        <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Glove_Nine</defName>
         <label>Lv.9-航海手套</label>
         <description>手心一侧加有内衬的无指手套。这一透气性良好的合成树脂制手套很适合航海之类的船舶作业。\n可以提供中量的攻击力和暴击率和命中值</description>
@@ -760,7 +695,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>2600</WorkToMake>
         <MarketValue>4500</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -768,11 +702,8 @@
             <BANW_CriticalChance>+0.27</BANW_CriticalChance>
             <ShootingAccuracyPawn>22.0</ShootingAccuracyPawn>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Glove_Eight>1</BANC_Glove_Eight>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Glove_9_Piece</key><value>50</value></li>
               <li><key>BANW_Glove_7_Piece</key><value>15</value></li>
@@ -794,7 +725,7 @@
         </apparel>
     </ThingDef>
 
-        <ThingDef ParentName="BANC_Apparel_Base_Tow">
+        <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Glove_Ten</defName>
         <label>Lv.10-超级手套</label>
         <description>带有动作传感器的游戏手套。用起来说不上容易，但对世上的游戏开发者们还是带来了深远的影响。\n可以提供中量的攻击力和暴击率和命中值</description>
@@ -803,7 +734,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-         <WorkToMake>3000</WorkToMake>
         <MarketValue>6000</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -811,11 +741,8 @@
             <BANW_CriticalChance>+0.30</BANW_CriticalChance>
             <ShootingAccuracyPawn>+22.0</ShootingAccuracyPawn>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Glove_Nine>1</BANC_Glove_Nine>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Glove_10_Piece</key><value>60</value></li>
               <li><key>BANW_Glove_8_Piece</key><value>20</value></li>
@@ -872,7 +799,7 @@
     </tradeTags>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Shoes_Tow</defName>
         <label>Lv.2-雪地靴</label>
         <description>户外品牌"玛纳斯卢"推出的防寒雪地靴。因其可爱的设计和优秀的保温性，很受寒冷地区女生的喜爱。
@@ -882,18 +809,14 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>1200</WorkToMake>
         <MarketValue>1000</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_FinalDamageMultiplier>+0.07</BANW_FinalDamageMultiplier>
             <MoveSpeed>+0.6</MoveSpeed>
 		</equippedStatOffsets>
-        <costList>
-        <BANC_Shoes_One>1</BANC_Shoes_One>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Shoes_2_Piece</key><value>15</value></li>
             </items>
@@ -915,7 +838,7 @@
         </comps>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Shoes_Three</defName>
         <label>Lv.3-粉嫩羊驼拖鞋</label>
         <description>以MomoFriends的羊驼为原型做成的拖鞋。柔软舒适，并且具有优秀的隔热性。
@@ -925,18 +848,14 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>1400</WorkToMake>
         <MarketValue>1500</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_FinalDamageMultiplier>+0.09</BANW_FinalDamageMultiplier>
             <MoveSpeed>+0.8</MoveSpeed>
 		</equippedStatOffsets>
-        <costList>
-        <BANC_Shoes_Tow>1</BANC_Shoes_Tow>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Shoes_3_Piece</key><value>20</value></li>
             </items>
@@ -958,7 +877,7 @@
         </comps>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Shoes_Four</defName>
         <label>Lv.4-复古漆皮豆豆鞋</label>
         <description>崔尼蒂的女生们喜欢穿的高级平底鞋。因涂上了瓷漆，在光线的照射下鞋尖会闪闪发光。\n可以提供中量的攻击力和移动速度和少量生命值</description>
@@ -967,7 +886,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>1600</WorkToMake>
         <MarketValue>2000</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -976,12 +894,8 @@
             <MoveSpeed>+1.0</MoveSpeed>
             <PainShockThreshold>+0.06</PainShockThreshold>
 		</equippedStatOffsets>
-        <costList>
-        <BANC_Shoes_Three>1</BANC_Shoes_Three>
-        
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Shoes_4_Piece</key><value>30</value></li>
               <li><key>BANW_Shoes_2_Piece</key><value>10</value></li>
@@ -1004,7 +918,7 @@
         </comps>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Shoes_Five</defName>
         <label>Lv.5-战术靴</label>
         <description>为了保护脚部不受伤害而做得厚重结实的战术靴。因鞋跟高，穿上之后会显得个子高些，所以矮个子的人很喜欢这款鞋。\n可以提供中量的攻击力和移动速度和少量生命值</description>
@@ -1013,7 +927,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-       <WorkToMake>1800</WorkToMake>
         <MarketValue>2500</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -1022,11 +935,8 @@
             <MoveSpeed>+1.4</MoveSpeed>
             <PainShockThreshold>+0.09</PainShockThreshold>
 		</equippedStatOffsets>
-        <costList>
-        <BANC_Shoes_Four>1</BANC_Shoes_Four>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Shoes_5_Piece</key><value>35</value></li>
               <li><key>BANW_Shoes_3_Piece</key><value>20</value></li>
@@ -1050,7 +960,7 @@
         </comps>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Shoes_Six</defName>
         <label>Lv.6-高跟鞋</label>
         <description>有可爱的绳带装饰的高跟鞋。穿上后无论何时何地都能走出更加优雅的步伐。\n可以提供中量的攻击力和移动速度和少量生命值</description>
@@ -1059,7 +969,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>2000</WorkToMake>
         <MarketValue>3000</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -1068,11 +977,8 @@
             <MoveSpeed>+1.8</MoveSpeed>
             <PainShockThreshold>+0.12</PainShockThreshold>
 		</equippedStatOffsets>
-        <costList>
-        <BANC_Shoes_Five>1</BANC_Shoes_Five>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Shoes_6_Piece</key><value>40</value></li>
               <li><key>BANW_Shoes_4_Piece</key><value>15</value></li>
@@ -1096,7 +1002,7 @@
         </comps>
     </ThingDef>
 
-     <ThingDef ParentName="BANC_Apparel_Base_Tow">
+     <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Shoes_Seven</defName>
         <label>Lv.7-休闲运动鞋</label>
         <description>设计简洁的运动鞋。重量轻巧，是活动量多的学员的最爱。\n可以提供中量的攻击力和移动速度和少量生命值</description>
@@ -1105,7 +1011,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>2200</WorkToMake>
         <MarketValue>3500</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -1114,11 +1019,8 @@
             <MoveSpeed>+2.2</MoveSpeed>
             <PainShockThreshold>+0.13</PainShockThreshold>
 		</equippedStatOffsets>
-        <costList>
-        <BANC_Shoes_Six>1</BANC_Shoes_Six>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Shoes_7_Piece</key><value>40</value></li>
               <li><key>BANW_Shoes_5_Piece</key><value>15</value></li>
@@ -1142,7 +1044,7 @@
         </comps>
     </ThingDef>
 
-        <ThingDef ParentName="BANC_Apparel_Base_Tow">
+        <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Shoes_Eight</defName>
         <label>Lv.8-防水登山鞋</label>
         <description>设计简洁的运动鞋。重量轻巧，是活动量多的学员的最爱。\n可以提供中量的攻击力和移动速度和少量生命值</description>
@@ -1151,7 +1053,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-        <WorkToMake>2400</WorkToMake>
         <MarketValue>4000</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -1160,11 +1061,8 @@
             <MoveSpeed>+2.8</MoveSpeed>
             <PainShockThreshold>+0.15</PainShockThreshold>
 		</equippedStatOffsets>
-        <costList>
-        <BANC_Shoes_Seven>1</BANC_Shoes_Seven>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Shoes_8_Piece</key><value>40</value></li>
               <li><key>BANW_Shoes_6_Piece</key><value>15</value></li>
@@ -1188,7 +1086,7 @@
         </comps>
     </ThingDef>
 
-     <ThingDef ParentName="BANC_Apparel_Base_Tow">
+     <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Shoes_Nine</defName>
         <label>Lv.9-运动凉鞋</label>
         <description>使用疏水性强的防水原料制成的一体式凉鞋。为了不易在潮湿环境打滑而在鞋底加装了防滑垫。\n可以提供中量的攻击力和移动速度和少量生命值</description>
@@ -1197,7 +1095,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-       <WorkToMake>2600</WorkToMake>
         <MarketValue>4500</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -1206,11 +1103,8 @@
             <MoveSpeed>+3.6</MoveSpeed>
             <PainShockThreshold>+0.18</PainShockThreshold>
 		</equippedStatOffsets>
-        <costList>
-        <BANC_Shoes_Eight>1</BANC_Shoes_Eight>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Shoes_9_Piece</key><value>50</value></li>
               <li><key>BANW_Shoes_7_Piece</key><value>15</value></li>
@@ -1234,7 +1128,7 @@
         </comps>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Shoes_Ten</defName>
         <label>Lv.10-游戏拖鞋</label>
         <description>发出红绿蓝三色的拖鞋。在黑暗之中很容易看见，但提不了游戏的分数。\n可以提供中量的攻击力和移动速度和少量护甲</description>
@@ -1243,7 +1137,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-         <WorkToMake>3000</WorkToMake>
         <MarketValue>6000</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -1252,11 +1145,8 @@
             <MoveSpeed>+4.0</MoveSpeed>
             <PainShockThreshold>+0.25</PainShockThreshold>
 		</equippedStatOffsets>
-        <costList>
-        <BANC_Shoes_Nine>1</BANC_Shoes_Nine>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Shoes_10_Piece</key><value>60</value></li>
               <li><key>BANW_Shoes_8_Piece</key><value>20</value></li>

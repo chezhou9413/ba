@@ -33,7 +33,7 @@
     </tradeTags>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Amulet_Tow</defName>
         <label>Lv.2-暖手贴</label>
         <description>揉搓几下再摇晃下，就会变热的暖手贴。在酷寒的环境下，没有比这更有用的护身符了。
@@ -44,17 +44,13 @@
         </graphicData>
 
         <statBases>
-         <WorkToMake>1200</WorkToMake>
         <MarketValue>1000</MarketValue>
         </statBases>
         <equippedStatOffsets>
         <BANW_CriticalChanceResistance>0.13</BANW_CriticalChanceResistance>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Amulet_One>1</BANC_Amulet_One>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Amulet_2_Piece</key><value>15</value></li>
             </items>
@@ -74,7 +70,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Amulet_Three</defName>
         <label>Lv.3-佩洛洛的羽毛</label>
         <description>用又大又白的羽毛制成的护身符。至于羽毛的出处，是MomoFriends的重大商业机密。
@@ -85,17 +81,13 @@
         </graphicData>
 
         <statBases>
-         <WorkToMake>1400</WorkToMake>
         <MarketValue>1500</MarketValue>
         </statBases>
         <equippedStatOffsets>
         <BANW_CriticalChanceResistance>0.18</BANW_CriticalChanceResistance>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Amulet_Tow>1</BANC_Amulet_Tow>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Amulet_3_Piece</key><value>20</value></li>
             </items>
@@ -115,7 +107,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Amulet_Four</defName>
         <label>Lv.4-十字架</label>
         <description>崔尼蒂的女生们喜欢的十字架形状护身符。也适合挂在包上当装饰品。
@@ -126,18 +118,14 @@
         </graphicData>
 
         <statBases>
-         <WorkToMake>1600</WorkToMake>
         <MarketValue>2000</MarketValue>
         </statBases>
         <equippedStatOffsets>
         <BANW_CriticalChanceResistance>0.25</BANW_CriticalChanceResistance>
         <BANW_CriticalDamageResistance>0.10</BANW_CriticalDamageResistance>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Amulet_Three>1</BANC_Amulet_Three>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Amulet_4_Piece</key><value>30</value></li>
               <li><key>BANW_Amulet_2_Piece</key><value>10</value></li>
@@ -158,7 +146,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Amulet_Five</defName>
         <label>Lv.5-迷彩不倒翁</label>
         <description>拥有迷彩涂层的不倒翁。无论放在什么地方，都可以自然地融入背景中……
@@ -169,7 +157,6 @@
         </graphicData>
 
         <statBases>
-         <WorkToMake>1800</WorkToMake>
         <MarketValue>2500</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -177,11 +164,8 @@
         <BANW_CriticalDamageResistance>0.15</BANW_CriticalDamageResistance>
         <BANW_CriticalChance>+0.12</BANW_CriticalChance>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Amulet_Four>1</BANC_Amulet_Four>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Amulet_5_Piece</key><value>35</value></li>
               <li><key>BANW_Amulet_3_Piece</key><value>20</value></li>
@@ -203,7 +187,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Amulet_Six</defName>
         <label>Lv.6-诅咒娃娃</label>
         <description>想着怨恨的人并把怨念注入进去的诅咒娃娃。因为可以当作针线包，所以深受手艺部成员的喜爱。
@@ -214,7 +198,6 @@
         </graphicData>
 
         <statBases>
-         <WorkToMake>2000</WorkToMake>
         <MarketValue>3000</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -222,11 +205,8 @@
         <BANW_CriticalDamageResistance>0.18</BANW_CriticalDamageResistance>
         <BANW_CriticalChance>+0.15</BANW_CriticalChance>
         </equippedStatOffsets>
-         <costList>
-        <BANC_Amulet_Five>1</BANC_Amulet_Five>
-        </costList>
          <modExtensions>
-           <li Class="BANWlLib.Warehouse.WarehouseCost">
+           <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
              <items>
                <li><key>BANW_Amulet_6_Piece</key><value>40</value></li>
                <li><key>BANW_Amulet_4_Piece</key><value>15</value></li>
@@ -248,7 +228,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Amulet_Seven</defName>
         <label>Lv.7-便携式除臭剂</label>
         <description>与功能性化妆品制造商"Seaside"联名生产的便携式除臭剂。 因为设计时尚，很多学员会把它挂在钥匙圈上，当成装饰品。
@@ -258,7 +238,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-         <WorkToMake>2200</WorkToMake>
         <MarketValue>3500</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -266,11 +245,8 @@
         <BANW_CriticalDamageResistance>0.21</BANW_CriticalDamageResistance>
         <BANW_CriticalChance>+0.18</BANW_CriticalChance>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Amulet_Six>1</BANC_Amulet_Six>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Amulet_7_Piece</key><value>40</value></li>
               <li><key>BANW_Amulet_5_Piece</key><value>15</value></li>
@@ -292,7 +268,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Amulet_Eight</defName>
         <label>Lv.8-捕梦网</label>
         <description>具有消除恶梦的咒术意义。闻起来有一股树木独特的香气。
@@ -302,7 +278,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-         <WorkToMake>2400</WorkToMake>
         <MarketValue>4000</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -310,11 +285,8 @@
         <BANW_CriticalDamageResistance>0.24</BANW_CriticalDamageResistance>
         <BANW_CriticalChance>+0.20</BANW_CriticalChance>  
         </equippedStatOffsets>
-        <costList>
-        <BANC_Amulet_Seven>1</BANC_Amulet_Seven>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Amulet_8_Piece</key><value>40</value></li>
               <li><key>BANW_Amulet_6_Piece</key><value>15</value></li>
@@ -336,7 +308,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Amulet_Nine</defName>
         <label>Lv.9-鲨齿护符</label>
         <description>系上锐利的鲨鱼牙齿制成的护符。传说只要戴着这个护符，就能防止航海事故的发生。
@@ -346,7 +318,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-         <WorkToMake>2600</WorkToMake>
         <MarketValue>4500</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -354,11 +325,8 @@
         <BANW_CriticalDamageResistance>0.27</BANW_CriticalDamageResistance>
         <BANW_CriticalChance>+0.25</BANW_CriticalChance>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Amulet_Eight>1</BANC_Amulet_Eight>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Amulet_9_Piece</key><value>50</value></li>
               <li><key>BANW_Amulet_7_Piece</key><value>15</value></li>
@@ -380,7 +348,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Amulet_Ten</defName>
         <label>Lv.10-键帽玩具</label>
         <description>用键盘键帽制作的玩具。咔嚓一声的触感让人上瘾。
@@ -390,7 +358,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-          <WorkToMake>3000</WorkToMake>
         <MarketValue>6000</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -398,11 +365,8 @@
         <BANW_CriticalDamageResistance>0.30</BANW_CriticalDamageResistance>
         <BANW_CriticalChance>+0.30</BANW_CriticalChance>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Amulet_Nine>1</BANC_Amulet_Nine>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Amulet_10_Piece</key><value>60</value></li>
               <li><key>BANW_Amulet_8_Piece</key><value>20</value></li>
@@ -456,7 +420,7 @@
     </tradeTags>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Watch_Tow</defName>
         <label>Lv.2-皮带手表</label>
         <description>户外品牌"玛纳斯卢"出品的皮带手表。因表带是皮革，可以有效防止手腕变凉。
@@ -466,17 +430,13 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-         <WorkToMake>1200</WorkToMake>
         <MarketValue>1000</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_CriticalChance>+0.13</BANW_CriticalChance>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Watch_One>1</BANC_Watch_One>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Watch_2_Piece</key><value>15</value></li>
             </items>
@@ -496,7 +456,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Watch_Three</defName>
         <label>Lv.3-波浪猫手表</label>
         <description>印有MomoFriends中的波浪猫形象的手表。 根据时间变化，作为指针的波浪猫的双臂会奇怪地扭曲。
@@ -506,17 +466,13 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-         <WorkToMake>1400</WorkToMake>
         <MarketValue>1500</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_CriticalChance>+0.18</BANW_CriticalChance>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Watch_Tow>1</BANC_Watch_Tow>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Watch_3_Piece</key><value>20</value></li>
             </items>
@@ -536,7 +492,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Watch_Four</defName>
         <label>Lv.4-复古怀表</label>
         <description>印有"维罗妮卡"标识的复古怀表。与手表相比，虽然确认时间时不太方便，但作为时尚单品很受人们的欢迎。
@@ -546,18 +502,14 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-         <WorkToMake>1600</WorkToMake>
         <MarketValue>2000</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_CriticalChance>+0.25</BANW_CriticalChance>
             <BANW_CriticalDamage>0.10</BANW_CriticalDamage>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Watch_Three>1</BANC_Watch_Three>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Watch_4_Piece</key><value>30</value></li>
               <li><key>BANW_Watch_2_Piece</key><value>10</value></li>
@@ -578,7 +530,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Watch_Five</defName>
         <label>Lv.5-复古怀表</label>
         <description>印有"维罗妮卡"标识的复古怀表。与手表相比，虽然确认时间时不太方便，但作为时尚单品很受人们的欢迎。
@@ -588,7 +540,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-         <WorkToMake>1800</WorkToMake>
         <MarketValue>2500</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -596,11 +547,8 @@
             <BANW_CriticalChance>+0.28</BANW_CriticalChance>
             <BANW_CriticalDamage>0.15</BANW_CriticalDamage>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Watch_Four>1</BANC_Watch_Four>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Watch_5_Piece</key><value>35</value></li>
               <li><key>BANW_Watch_3_Piece</key><value>20</value></li>
@@ -622,7 +570,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Watch_Six</defName>
         <label>Lv.6-哥特风手表</label>
         <description>带有复杂花纹的哥特风手表。与古典风格的衣服很搭，但缺点是很难看懂时间。
@@ -632,7 +580,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-         <WorkToMake>2000</WorkToMake>
         <MarketValue>3000</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -640,11 +587,8 @@
             <BANW_CriticalChance>+0.32</BANW_CriticalChance>
             <BANW_CriticalDamage>0.18</BANW_CriticalDamage>
         </equippedStatOffsets>
-         <costList>
-        <BANC_Watch_Five>1</BANC_Watch_Five>
-        </costList>
          <modExtensions>
-           <li Class="BANWlLib.Warehouse.WarehouseCost">
+           <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
              <items>
                <li><key>BANW_Watch_6_Piece</key><value>40</value></li>
                <li><key>BANW_Watch_4_Piece</key><value>15</value></li>
@@ -666,7 +610,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Watch_Seven</defName>
         <label>Lv.7-街头时尚手表</label>
         <description>同时有现代和可爱的设计而大受好评的街头时尚手表。"三步"在此使用了和手环组合成套装一起贩卖的策略。
@@ -676,7 +620,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-         <WorkToMake>2200</WorkToMake>
         <MarketValue>3500</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -684,11 +627,8 @@
             <BANW_CriticalChance>+0.36</BANW_CriticalChance>
             <BANW_CriticalDamage>0.21</BANW_CriticalDamage>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Watch_Six>1</BANC_Watch_Six>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Watch_7_Piece</key><value>40</value></li>
               <li><key>BANW_Watch_5_Piece</key><value>15</value></li>
@@ -710,7 +650,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Watch_Eight</defName>
         <label>Lv.8-罗蕾莱手表</label>
         <description>现代时尚品牌"罗蕾莱"发售的手表。 使用木头和皮革的精致设计，营造出独特的氛围。
@@ -720,7 +660,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-         <WorkToMake>2400</WorkToMake>
         <MarketValue>4000</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -728,11 +667,8 @@
             <BANW_CriticalChance>+0.40</BANW_CriticalChance>
             <BANW_CriticalDamage>0.24</BANW_CriticalDamage>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Watch_Seven>1</BANC_Watch_Seven>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Watch_8_Piece</key><value>40</value></li>
               <li><key>BANW_Watch_6_Piece</key><value>15</value></li>
@@ -754,7 +690,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Watch_Nine</defName>
         <label>Lv.9-潜水员手表</label>
         <description>海上运动品牌「哈耳庇厄」上市的一款潜水员用手表。理所应当地具备防水功能，就算在深水区域也能检测水下环境而不必担心水压对其造成影响。
@@ -764,7 +700,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-          <WorkToMake>2600</WorkToMake>
         <MarketValue>4500</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -772,11 +707,8 @@
             <BANW_CriticalChance>+0.44</BANW_CriticalChance>
             <BANW_CriticalDamage>0.25</BANW_CriticalDamage>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Watch_Eight>1</BANC_Watch_Eight>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Watch_9_Piece</key><value>50</value></li>
               <li><key>BANW_Watch_7_Piece</key><value>15</value></li>
@@ -798,7 +730,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Watch_Ten</defName>
         <label>Lv.10-触屏手表</label>
         <description>支持触屏的手表。可以移植市面上的游戏并运行，但想要流畅游玩怎么说还是太难了。
@@ -808,7 +740,6 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
-          <WorkToMake>3000</WorkToMake>
         <MarketValue>6000</MarketValue>
         </statBases>
         <equippedStatOffsets>
@@ -816,11 +747,8 @@
             <BANW_CriticalChance>+0.48</BANW_CriticalChance>
             <BANW_CriticalDamage>0.26</BANW_CriticalDamage>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Watch_Nine>1</BANC_Watch_Nine>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Watch_10_Piece</key><value>60</value></li>
               <li><key>BANW_Watch_8_Piece</key><value>20</value></li>
@@ -875,7 +803,7 @@
     </tradeTags>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Necklace_Tow</defName>
         <label>Lv.2-雪花吊坠</label>
         <description>有雪花形状装饰的银色吊坠。一直盯着雪花看久了，就感觉身体凉飕飕的。
@@ -886,17 +814,13 @@
         </graphicData>
        
         <statBases>
-         <WorkToMake>1200</WorkToMake>
         <MarketValue>1000</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_HealBonusMultiplier>0.13</BANW_HealBonusMultiplier>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Necklace_One>1</BANC_Necklace_One>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Necklace_2_Piece</key><value>15</value></li>
             </items>
@@ -917,7 +841,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Necklace_Three</defName>
         <label>Lv.3-尼古拉挂坠盒</label>
         <description>挂坠盒的形状是MomoFriends的吉祥物尼古拉先生。按一下鼻子，就会出现可以放照片的空间。
@@ -928,17 +852,13 @@
         </graphicData>
        
         <statBases>
-         <WorkToMake>1400</WorkToMake>
         <MarketValue>1500</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_HealBonusMultiplier>0.18</BANW_HealBonusMultiplier>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Necklace_Tow>1</BANC_Necklace_Tow>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Necklace_3_Piece</key><value>20</value></li>
             </items>
@@ -959,7 +879,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Necklace_Four</defName>
         <label>Lv.4-十字架颈链</label>
         <description>挂坠盒的形状是MomoFriends的吉祥物尼古拉先生。按一下鼻子，就会出现可以放照片的空间。
@@ -970,17 +890,13 @@
         </graphicData>
         
         <statBases>
-         <WorkToMake>1600</WorkToMake>
         <MarketValue>2000</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_HealBonusMultiplier>0.25</BANW_HealBonusMultiplier>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Necklace_Three>1</BANC_Necklace_Three>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Necklace_4_Piece</key><value>30</value></li>
               <li><key>BANW_Necklace_2_Piece</key><value>10</value></li>
@@ -1002,7 +918,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Necklace_Five</defName>
         <label>Lv.5-身份牌</label>
         <description>刻有学员编号和名字的身份牌。是可以展现出个性的新款饰品，非常受女生欢迎。
@@ -1013,18 +929,14 @@
         </graphicData>
         
         <statBases>
-         <WorkToMake>1800</WorkToMake>
         <MarketValue>2500</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_HealBonusMultiplier>0.28</BANW_HealBonusMultiplier>
             <BANW_FinalDamageMultiplier>+0.04</BANW_FinalDamageMultiplier>
         </equippedStatOffsets>
-         <costList>
-        <BANC_Necklace_Four>1</BANC_Necklace_Four>
-        </costList>
          <modExtensions>
-           <li Class="BANWlLib.Warehouse.WarehouseCost">
+           <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
              <items>
                <li><key>BANW_Necklace_5_Piece</key><value>35</value></li>
                <li><key>BANW_Necklace_3_Piece</key><value>20</value></li>
@@ -1047,7 +959,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Necklace_Six</defName>
         <label>Lv.6-朋克项圈</label>
         <description>带着尖刺的朋克风项圈。 尾端很尖锐，戴上去会很难点头。
@@ -1062,18 +974,14 @@
             </li>
         </comps>
         <statBases>
-         <WorkToMake>2000</WorkToMake>
         <MarketValue>3000</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_HealBonusMultiplier>0.32</BANW_HealBonusMultiplier>
             <BANW_FinalDamageMultiplier>+0.06</BANW_FinalDamageMultiplier>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Necklace_Five>1</BANC_Necklace_Five>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Necklace_6_Piece</key><value>40</value></li>
               <li><key>BANW_Necklace_4_Piece</key><value>15</value></li>
@@ -1096,7 +1004,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Necklace_Seven</defName>
         <label>Lv.7-锁扣项链</label>
         <description>用锁扣打造的项链。叮叮当当的声音听起来很悦耳，不过也有人认为触感太过冰冷。
@@ -1107,18 +1015,14 @@
         </graphicData>
        
         <statBases>
-         <WorkToMake>2200</WorkToMake>
         <MarketValue>3500</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_HealBonusMultiplier>0.35</BANW_HealBonusMultiplier>
             <BANW_FinalDamageMultiplier>+0.08</BANW_FinalDamageMultiplier>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Necklace_Six>1</BANC_Necklace_Six>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Necklace_7_Piece</key><value>40</value></li>
               <li><key>BANW_Necklace_5_Piece</key><value>15</value></li>
@@ -1141,7 +1045,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Necklace_Eight</defName>
         <label>Lv.8-绿叶项链</label>
         <description>现代时尚品牌"罗蕾莱"推出的项链。据说被光芒照射的话，叶子会散发隐约的光泽。
@@ -1152,18 +1056,14 @@
         </graphicData>
        
         <statBases>
-         <WorkToMake>2400</WorkToMake>
         <MarketValue>4000</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_HealBonusMultiplier>0.38</BANW_HealBonusMultiplier>
             <BANW_FinalDamageMultiplier>+0.1</BANW_FinalDamageMultiplier>
         </equippedStatOffsets>
-         <costList>
-        <BANC_Necklace_Seven>1</BANC_Necklace_Seven>
-        </costList>
          <modExtensions>
-           <li Class="BANWlLib.Warehouse.WarehouseCost">
+           <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
              <items>
                <li><key>BANW_Necklace_8_Piece</key><value>40</value></li>
                <li><key>BANW_Necklace_6_Piece</key><value>15</value></li>
@@ -1186,7 +1086,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Necklace_Nine</defName>
         <label>Lv.9-章鱼固定器</label>
         <description>潜水员用于固定呼吸器材而使用的项链型固定器。「哈耳庇厄」的固定器的协调配色与设计受到好评，也经常被当作时尚道具使用。
@@ -1197,18 +1097,14 @@
         </graphicData>
        
         <statBases>
-          <WorkToMake>2600</WorkToMake>
         <MarketValue>4500</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_HealBonusMultiplier>0.40</BANW_HealBonusMultiplier>
             <BANW_FinalDamageMultiplier>+0.14</BANW_FinalDamageMultiplier>
         </equippedStatOffsets>
-        <costList>
-        <BANC_Necklace_Eight>1</BANC_Necklace_Eight>
-        </costList>
         <modExtensions>
-          <li Class="BANWlLib.Warehouse.WarehouseCost">
+          <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
             <items>
               <li><key>BANW_Necklace_9_Piece</key><value>50</value></li>
               <li><key>BANW_Necklace_7_Piece</key><value>15</value></li>
@@ -1231,7 +1127,7 @@
         </apparel>
     </ThingDef>
 
-    <ThingDef ParentName="BANC_Apparel_Base_Tow">
+    <ThingDef ParentName="BANC_Apparel_Base">
         <defName>BANC_Necklace_Ten</defName>
         <label>Lv.10-存储器项链</label>
         <description>伪装成装饰的存储器项链。外表华丽，可内在却有可能存储着秘密数据。
@@ -1242,18 +1138,14 @@
         </graphicData>
         
         <statBases>
-         <WorkToMake>3000</WorkToMake>
         <MarketValue>6000</MarketValue>
         </statBases>
         <equippedStatOffsets>
             <BANW_HealBonusMultiplier>0.42</BANW_HealBonusMultiplier>
             <BANW_FinalDamageMultiplier>+0.18</BANW_FinalDamageMultiplier>
         </equippedStatOffsets>
-         <costList>
-        <BANC_Necklace_Nine>1</BANC_Necklace_Nine>
-        </costList>
          <modExtensions>
-           <li Class="BANWlLib.Warehouse.WarehouseCost">
+           <li Class="BANWlLib.StudentEquipment.EquipmentUpgradeCost">
              <items>
                <li><key>BANW_Necklace_10_Piece</key><value>60</value></li>
                <li><key>BANW_Necklace_8_Piece</key><value>20</value></li>

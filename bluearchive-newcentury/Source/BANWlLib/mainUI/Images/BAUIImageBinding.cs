@@ -5,6 +5,9 @@ using RimUnity.UI;
 
 namespace BANWlLib.mainUI.Images
 {
+    //普通图片按可见性加载，虚拟列表分帧加载，装备和物品框在启用时绑定。
+    internal enum BAUIImageLoadMode { Visible, Pooled, Immediate }
+
     //让单个 Image 的可见性控制图片引用，滚动出视口或关闭页面即归还资源。
     public sealed class BAUIImageBinding : MonoBehaviour
     {
@@ -20,32 +23,32 @@ namespace BANWlLib.mainUI.Images
         private float nextCheck;
         private int earliestFrame;
         private bool failed;
-        private bool preloadWhileEnabled;
+        private BAUIImageLoadMode mode;
 
-        //替换控件的资源路径，延后一帧等待列表布局完成后判断可见性。
-        internal void Configure(Image image, string resourcePath, bool preload = false, Vector4 border = default)
+        //替换控件的资源路径，只有按可见性加载的图片需要等待布局。
+        internal void Configure(Image image, string resourcePath, BAUIImageLoadMode loadMode, Vector4 border)
         {
-            if (target == image && path == resourcePath && preloadWhileEnabled == preload && spriteBorder == border && !failed) return;
-            Release();
+            if (target == image && path == resourcePath && mode == loadMode && spriteBorder == border && !failed) return;
+            ReleaseImage();
             target = image;
             target.sprite = null;
             path = resourcePath;
             spriteBorder = border;
-            preloadWhileEnabled = preload;
+            mode = loadMode;
             failed = false;
             RefreshParents();
-            earliestFrame = Time.frameCount + (preloadWhileEnabled ? 0 : 1);
+            earliestFrame = Time.frameCount + (mode == BAUIImageLoadMode.Visible ? 1 : 0);
             nextCheck = 0;
-            if (preloadWhileEnabled && target.isActiveAndEnabled) LoadPooledImage();
+            if (mode != BAUIImageLoadMode.Visible && target.isActiveAndEnabled) LoadEnabledImage();
         }
 
         //恢复显示时安排可见性检查，不立即加载尚未完成布局的列表图片。
         private void OnEnable()
         {
-            earliestFrame = Time.frameCount + (preloadWhileEnabled ? 0 : 1);
+            earliestFrame = Time.frameCount + (mode == BAUIImageLoadMode.Visible ? 1 : 0);
             nextCheck = 0;
             RefreshParents();
-            if (preloadWhileEnabled && target != null) LoadPooledImage();
+            if (mode != BAUIImageLoadMode.Visible && target != null) LoadEnabledImage();
         }
 
         //随父节点改变更新裁剪和透明度依赖。
@@ -58,7 +61,7 @@ namespace BANWlLib.mainUI.Images
         //保存可能影响可见性的父控件，避免每次检查重新扫描层级。
         private void RefreshParents()
         {
-            if (preloadWhileEnabled) return;
+            if (mode != BAUIImageLoadMode.Visible) return;
             scrolls = GetComponentsInParent<ScrollRect>(true);
             groups = GetComponentsInParent<CanvasGroup>(true);
             canvases = GetComponentsInParent<Canvas>(true);
@@ -68,14 +71,14 @@ namespace BANWlLib.mainUI.Images
         private void LateUpdate()
         {
             if (Time.frameCount <= earliestFrame || Time.realtimeSinceStartup < nextCheck) return;
-            if (preloadWhileEnabled)
+            if (mode != BAUIImageLoadMode.Visible)
             {
-                LoadPooledImage();
+                LoadEnabledImage();
                 return;
             }
             nextCheck = Time.realtimeSinceStartup + 0.15f;
             bool visible = IsVisible();
-            if (!visible) Release();
+            if (!visible) ReleaseImage();
             else if (entry == null && !failed && !string.IsNullOrWhiteSpace(path))
             {
                 entry = BAUIImageCache.Acquire(path);
@@ -93,12 +96,13 @@ namespace BANWlLib.mainUI.Images
             }
         }
 
-        //复用已缓存头像可同帧显示；只有冷加载预算用尽才延后到下一帧。
-        private void LoadPooledImage()
+        //装备立即绑定现有纹理，头像等虚拟列表仍按每帧预算加载。
+        private void LoadEnabledImage()
         {
             if (entry == null && !failed && !string.IsNullOrWhiteSpace(path))
             {
-                if (!BAUIImageCache.TryAcquirePooled(path, out entry))
+                if (mode == BAUIImageLoadMode.Immediate) entry = BAUIImageCache.Acquire(path);
+                else if (!BAUIImageCache.TryAcquirePooled(path, out entry))
                 {
                     nextCheck = 0;
                     return;
@@ -142,26 +146,26 @@ namespace BANWlLib.mainUI.Images
         //控件或页面关闭时归还显示引用。
         private void OnDisable()
         {
-            Release();
+            ReleaseImage();
         }
 
         //控件销毁时归还引用并解除静态跟踪。
         private void OnDestroy()
         {
-            Release();
+            ReleaseImage();
             BAUIImageCache.Forget(this);
         }
 
         //清除资源路径，供全局 UI 重建使用。
         internal void Clear()
         {
-            Release();
+            ReleaseImage();
             path = null;
             failed = false;
         }
 
         //先解除图片控件的对象引用，再允许缓存卸载底层纹理。
-        private void Release()
+        private void ReleaseImage()
         {
             if (entry == null) return;
             if (target != null && target.sprite == (slicedSprite ?? entry.Sprite)) target.sprite = null;

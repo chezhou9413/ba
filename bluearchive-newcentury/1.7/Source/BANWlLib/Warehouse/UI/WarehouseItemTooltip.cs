@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using BANWlLib.mainUI.Images;
+using BANWlLib.StudentEquipment;
 using RimUnity;
 using RimUnity.UI;
 using static BANWlLib.Warehouse.WarehouseWidgets;
@@ -39,10 +40,10 @@ internal sealed class WarehouseItemTooltip
         Hide();
     }
 
-    //名称和说明按实际字体换行撑高；设计图同时列出每件装备的用量。
+    //名称和说明按实际字体换行撑高，设计图同时列出升阶目标和用量。
     internal void Show(RectTransform card, WarehouseItemDef item, int count)
     {
-        BAUIImageCache.SetPooledImage(frame, Art + item.FrameImage);
+        SetItemFrame(frame, item);
         BAUIImageCache.SetPooledImage(icon, item.iconPath);
         title.text = item.LabelCap;
         float titleHeight = Mathf.CeilToInt(title.preferredHeight) + 4;
@@ -52,9 +53,9 @@ internal sealed class WarehouseItemTooltip
         description.text = item.description;
         if (item.category == WarehouseCategory.Design)
         {
-            var rows = WarehouseCost.ProductsUsing(item).Select(r => $"{r.product.LabelCap}　{r.count} 张");
-            string recipes = string.Join("\n", rows);
-            if (recipes.Length > 0) description.text += "\n每件用量\n" + recipes;
+            var rows = EquipmentUpgradeCost.TargetsUsing(item).Select(u => $"{u.target.LabelCap}　{u.count} 张");
+            string upgrades = string.Join("\n", rows);
+            if (upgrades.Length > 0) description.text += "\n升阶所需\n" + upgrades;
         }
         float split = Math.Max(103, 54 + titleHeight);
         divider.anchoredPosition = new Vector2(Padding, -split);

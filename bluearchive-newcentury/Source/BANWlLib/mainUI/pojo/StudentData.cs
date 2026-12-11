@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Verse;
+using BANWlLib.Warehouse;
 
 namespace BANWlLib.mainUI.pojo
 {
@@ -18,6 +19,8 @@ namespace BANWlLib.mainUI.pojo
         public Pawn StudentPawn;
 
         public int StudentLv = 1;
+        //穿戴记录随学生保留，待命期间也可以调整装备。
+        public List<WarehouseItemDef> equipment = new();
         //构造空学生数据，满足 Scribe 深度序列化创建实例的要求。
         public StudentData()
         {
@@ -45,6 +48,8 @@ namespace BANWlLib.mainUI.pojo
             Scribe_Values.Look(ref StudentLv, "StudentLv",1);
             // 引用类型（Pawn）使用引用保存
             Scribe_References.Look(ref StudentPawn, "StudentPawn");
+            Scribe_Collections.Look(ref equipment, "equipment", LookMode.Def);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) equipment ??= new();
         }
 
         //输出学生名册调试文本，展示身份、出击状态和运行时 Pawn 信息。

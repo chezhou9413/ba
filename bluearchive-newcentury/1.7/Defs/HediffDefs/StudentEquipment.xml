@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>BANW_StudentEquipmentBonuses</defName>
+    <label>学生装备</label>
+    <description>学生手册中已穿戴装备提供的属性加成。</description>
+    <hediffClass>BANWlLib.StudentEquipment.EquipmentBonuses</hediffClass>
+    <isBad>false</isBad>
+  </HediffDef>
+</Defs>

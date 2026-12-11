@@ -26,8 +26,8 @@ internal sealed class BAGachaRenderOrder : MonoBehaviour
 
         //底板保留 3000，纸张 107 和白幕 110 排在背景粒子之后。
         BindImage("Clip2/Card", 3007);
-        BindImage("Clip2/Card/one", 3007);
-        BindImage("Clip2/Card/tree", 3007);
+        BindSignatureStripes("Clip2/Card/one");
+        BindSignatureStripes("Clip2/Card/tree");
         BindImage("Clip25", 3010);
         BindImage("Clip35/Clip45", 3010);
 
@@ -101,11 +101,25 @@ internal sealed class BAGachaRenderOrder : MonoBehaviour
         }
     }
 
-    //纸张和签名条纹保留同层的层级顺序，白幕仍覆盖整个交接过程。
-    private void BindImage(string path, int queue)
+    //按预制体顺序绘制同队列的图像，白幕覆盖纸张和签名条纹。
+    private Image BindImage(string path, int queue)
     {
         Image image = transform.Find(path).GetComponent<Image>();
         image.material = OrderedMaterial(image.material, queue);
+        return image;
+    }
+
+    //将底色透明度交给材质，让 UGUI 提交网格，Shader 再按线条自身的透明度绘制。
+    private void BindSignatureStripes(string path)
+    {
+        Image image = BindImage(path, 3007);
+        Color tint = image.color;
+        Material material = image.material;
+        Vector4 baseTint = material.GetVector("_Color");
+        baseTint.w *= tint.a;
+        material.SetVector("_Color", baseTint);
+        tint.a = 1f;
+        image.color = tint;
     }
 
     //按模板和队列复用实例，无光照线条与其他阶段分别缓存。

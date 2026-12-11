@@ -93,6 +93,10 @@ internal static class WarehouseWidgets
         Picture(Box(frame, "图标", 0, 0, 0, 0,
             new Vector2(.07f, -.045f), new Vector2(.93f, 1.045f)));
 
+    //物品框也用于裁剪子节点，底层纹理由游戏内容库持有，切页时仍可供相机采样。
+    internal static void SetItemFrame(Image image, WarehouseItemDef item) =>
+        BAUIImageCache.SetImmediateImage(image, "1.7/Textures/UI/BAWarehouse/" + item.FrameImage);
+
     //绑定仓库素材，切换状态时沿用同一图片控件。
     internal static void Skin(Image image, string name) => BAUIImageCache.SetImage(image, Art + name);
 
@@ -129,6 +133,15 @@ internal static class WarehouseWidgets
         label.supportRichText = false;
         label.text = value;
         return label;
+    }
+
+    //标题在页签可用的宽度内居中，留出图标位置并补偿中文字形基线。
+    internal static Text TabLabel(RectTransform face, string value, int size, FontStyle style = FontStyle.Italic,
+        float left = .05f, float right = .05f)
+    {
+        var rect = Box(face, "文字", 0, -size * .18f, 0, 0,
+            new Vector2(left, 0), new Vector2(1 - right, 1));
+        return Label(rect, value, size, style: style);
     }
 
     //长道具名和大额数量只在占位空间不足时缩小字号，保持在一行。

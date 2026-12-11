@@ -22,10 +22,19 @@ namespace BANWlLib
     //主界面资源加载、控件实例化与初始化分段计时。
     public static partial class UICoreStart
     {
-        //加载主UI资源包并创建什亭之匣、入口按钮和独立COST界面。
+        //同步创建主页、招募和商店，三个阶段也可由开局加载页逐个执行。
         public static bool InitializeMianUI()
         {
-            using (var timing = new BAUIInitializationTiming("核心界面"))
+            if (!InitializeHomeUI()) return false;
+            InitializeRecruitmentUI();
+            InitializeShopUI();
+            return true;
+        }
+
+        //创建什亭之匣、入口按钮和独立 COST 界面，并绑定主页导航。
+        internal static bool InitializeHomeUI()
+        {
+            using (var timing = new BAUIInitializationTiming("主页"))
             {
                 if (UiMapData.mainUI != null)
                 {
@@ -122,13 +131,18 @@ namespace BANWlLib
                 UiMapData.shotpet = UiMapData.mainUI.transform.Find("shangdian/ScrollView/Viewport/Content").gameObject;
                 UiMapData.dsptext = UiMapData.mainUI.transform.Find("shangdian/dsp/Text").gameObject.GetComponent<Engine.UI.Text>();
                 UiMapData.shop = UiMapData.bundle.LoadAsset<GameObject>("Assets/Scenes/Resources/UI/shot.prefab");
-                Gakalord.lordGaka(UiMapData.bundle);
-                timing.Mark("抽卡界面资源");
-                shotlord.Initializeshotlord();
-                UiMapData.mainUI.AddComponent<Warehouse.WarehouseBalanceDisplay>();
-                timing.Mark("商店商品");
                 return true;
             }
+        }
+
+        //准备招募所需的预制体和按钮。
+        internal static void InitializeRecruitmentUI() => Gakalord.lordGaka(UiMapData.bundle);
+
+        //创建商店商品并接入仓库余额显示。
+        internal static void InitializeShopUI()
+        {
+            shotlord.Initializeshotlord();
+            UiMapData.mainUI.AddComponent<Warehouse.WarehouseBalanceDisplay>();
         }
 
         //把独立CostUI挂到入口按钮上方并绑定模组侧运行时Presenter。

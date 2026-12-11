@@ -9,7 +9,7 @@ namespace BANWlLib.Dev.Menus
     //提供 BA 调试的唯一首页入口，并按用途生成可继续进入的子页面。
     internal static class BADebugMenu
     {
-        private static readonly string[] PageOrder = { "抽卡与招募", "学生档案", "任务进度", "战斗测试", "特殊技能", "UI内存" };
+        private static readonly string[] PageOrder = { "抽卡与招募", "学生档案", "仓库", "任务进度", "战斗测试", "特殊技能", "UI内存" };
 
         //首次打开时收集本程序集的 BA 调试声明，后续由原版菜单缓存节点。
         [DebugAction("BA", "BA调试", allowedGameStates = AllowedGameStates.Playing)]

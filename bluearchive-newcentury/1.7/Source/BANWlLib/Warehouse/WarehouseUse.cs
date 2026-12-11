@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using BANWlLib.BaDef;
 using BANWlLib.comp;
 using BANWlLib.mainUI.pojo;
+using BANWlLib.KindStats;
+using BANWlLib.StudentGrowth;
 using BANWlLib.Tool;
 using Verse;
 
@@ -45,8 +47,8 @@ internal static class WarehouseUse
         return Math.Max(0, props.maxValue - used);
     }
 
-    //确认时重新核实名册、目标和库存；多选但用不下的部分留在仓库。
-    internal static bool TryUse(WarehouseItemDef item, StudentData selected, int requested, out string message)
+    //由神秘解放页确认文字消耗，重新核对学生归属与实际库存。
+    internal static bool TryUseEleph(WarehouseItemDef item, StudentData selected, int requested, out string message)
     {
         var tracker = StudentRosterUtility.GetTracker();
         var stock = WarehouseStock.Current;
@@ -55,7 +57,7 @@ internal static class WarehouseUse
             message = "库存已变动，请重新选择数量。";
             return false;
         }
-        if (selected == null || !tracker.HaveStudent.Contains(selected) || !Applies(item, selected, out var def))
+        if (item.category != WarehouseCategory.Eleph || selected == null || !tracker.HaveStudent.Contains(selected) || !Applies(item, selected, out var def))
         {
             message = "当前没有可使用该道具的学生。";
             return false;
@@ -68,40 +70,56 @@ internal static class WarehouseUse
             return false;
         }
 
-        Pawn pawn = selected.StudentPawn;
-        StudentSave save = StudentRosterUtility.GetStudentSave(tracker, selected.DefName);
-        var props = def.kindDef.race.GetCompProperties<HumanIntPropertyCompProperties>();
-        if (!stock.TryTake(item, count))
+        bool taken = stock.TryExchange(new Dictionary<WarehouseItemDef, int> { [item] = count }, null,
+            () => ApplyEleph(selected, def, count));
+        if (!taken)
         {
             message = "道具库存不足。";
             return false;
         }
-        if (save == null && pawn != null) save = StudentRosterUtility.GetOrCreateStudentSave(pawn);
-        if (save == null)
-        {
-            save = new StudentSave(StudentIdentityUtility.GetStudentId(def), 0f, selected.StudentLv, props?.defaultValue ?? 0,
-                Math.Max(1, def.baStudentData.StarCont), new Dictionary<string, int>());
-            tracker.studentSaves.Add(save);
-        }
-        if (item.category == WarehouseCategory.Report)
-        {
-            float severity = (float)Math.Min((decimal)Level.maxSeverity, (decimal)Experience(pawn, save) + count * (decimal)item.experience);
-            int oldLevel = selected.StudentLv;
-            save.StudentLv = severity;
-            selected.StudentLv = save.StudentLvInt = Level.StageAtSeverity(severity) + 1;
-            if (pawn != null)
-            {
-                pawnUtils.SetStudentLv(pawn, severity);
-                if (pawn.Spawned && selected.StudentLv > oldLevel) pawn.GetComp<LevelVisualComp>()?.playLeveleff();
-            }
-        }
-        else
-        {
-            var extra = pawn?.GetComp<HumanIntPropertyComp>();
-            save.StudentExtra = (extra?.CustomIntValue ?? save.StudentExtra) + count;
-            extra?.SetValue(save.StudentExtra);
-        }
         message = "已为" + def.LabelCap + "使用" + item.LabelCap + " ×" + count;
         return true;
+    }
+
+    //记录文字投入，并在跨阶时同步名册星数和地图属性。
+    private static void ApplyEleph(StudentData student, BaStudentDef def, int count)
+    {
+        var save = Progress(student, def);
+        var pawn = student.StudentPawn;
+        var extra = pawn?.GetComp<HumanIntPropertyComp>();
+        save.StudentExtra = (extra?.CustomIntValue ?? save.StudentExtra) + count;
+        extra?.SetValue(save.StudentExtra);
+        save.CurrentStarLevel = StudentStarProgress.RankAt(
+            def.kindDef.race.GetCompProperties<DamageReductionCompProperties>()?.customValueThresholds, save.StudentExtra);
+        if (pawn != null) HealthScaleCache.Invalidate(pawn);
+    }
+
+    //仓库与详情页使用同一条经验入账路径，混合报告合并后只更新一次学生。
+    internal static void ApplyReports(StudentData selected, BaStudentDef def, decimal gain)
+    {
+        var pawn = selected.StudentPawn;
+        var save = Progress(selected, def);
+        float severity = (float)Math.Min((decimal)Level.maxSeverity, (decimal)Experience(pawn, save) + gain);
+        int oldLevel = selected.StudentLv;
+        save.StudentLv = severity;
+        selected.StudentLv = save.StudentLvInt = Level.StageAtSeverity(severity) + 1;
+        if (pawn == null) return;
+        pawnUtils.SetStudentLv(pawn, severity);
+        if (pawn.Spawned && selected.StudentLv > oldLevel) pawn.GetComp<LevelVisualComp>()?.playLeveleff();
+    }
+
+    //沿用待命或出击记录，首次培养时补齐名册存档。
+    private static StudentSave Progress(StudentData selected, BaStudentDef def)
+    {
+        var tracker = StudentRosterUtility.GetTracker();
+        var save = StudentRosterUtility.GetStudentSave(tracker, selected.DefName);
+        if (save != null) return save;
+        if (selected.StudentPawn != null) save = StudentRosterUtility.GetOrCreateStudentSave(selected.StudentPawn);
+        if (save != null) return save;
+        var props = def.kindDef.race.GetCompProperties<HumanIntPropertyCompProperties>();
+        save = new StudentSave(StudentIdentityUtility.GetStudentId(def), 0f, selected.StudentLv, props?.defaultValue ?? 0,
+            Math.Max(1, def.baStudentData.StarCont), new Dictionary<string, int>());
+        tracker.studentSaves.Add(save);
+        return save;
     }
 }

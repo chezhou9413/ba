@@ -29,22 +29,19 @@ namespace BANWlLib.CostSystem
             base.MapComponentTick();
 
             BACostRules rules = BACostPoolService.ResolveRules(map);
-            ClampToMaximum(rules.maximumCost * 10);
+            int maximumTenths = rules.maximumCost * 10;
+            ClampToMaximum(maximumTenths);
 
-            if (!BACostStatusUtility.HasDraftedStudent(map))
+            bool needsRecovery = currentCostTenths < maximumTenths;
+            if (!BACostStatusUtility.TryGetDraftedTeam(map, needsRecovery, out float teamMultiplier))
             {
                 TickWithoutDraftedStudent();
                 return;
             }
 
             noDraftedStudentTicks = 0;
-            if (currentCostTenths >= rules.maximumCost * 10)
-            {
-                recoveryRemainderTenths = 0f;
-                return;
-            }
+            if (!needsRecovery) return;
 
-            float teamMultiplier = BACostStatusUtility.GetTeamRecoveryMultiplier(map);
             float recoveryTenthsPerTick = 10f / BaseRecoveryTicks * rules.recoveryMultiplier * teamMultiplier;
             recoveryRemainderTenths += recoveryTenthsPerTick;
 
@@ -56,7 +53,7 @@ namespace BANWlLib.CostSystem
 
             recoveryRemainderTenths -= gainedTenths;
             currentCostTenths += gainedTenths;
-            ClampToMaximum(rules.maximumCost * 10);
+            ClampToMaximum(maximumTenths);
         }
 
         //将直接回复转换为十分位后加入共享池并返回实际增加量。

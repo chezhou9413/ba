@@ -34,6 +34,10 @@
 
 UI 图片可在 `1.7/UI/images/bundles.xml` 中按 `key` 查找；`asset` 是制作工程内的源路径，同时用于 RimUnity 的 `UIImage/` 入口。`bundle` 保留为图片分组标识，不代表游戏还要加载 Unity AB 文件。
 
+### 学生装备界面
+
+学生详情页签、装备栏和装备成长弹窗使用 BAUIMIAN 工程 `Assets/BlueArchive/UI/Equipment/Prefabs` 中的 `StudentDetailTabs`、`StudentEquipmentPanel` 和 `EquipmentGrowthWindow`。按钮、遮罩、滚动条、列表模板和锚点直接在 UGUI 预制体中调整。C# 绑定学生、物品和交互事件，候选装备与材料卡片从预制体的列表模板实例化，由 UGUI 布局组件排版。三份预制体均已登记在 `Tools/Build/UIExportAssets.txt`。
+
 ## 更新运行资源
 
 普通 Def 贴图在模组目录运行：

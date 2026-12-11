@@ -109,6 +109,18 @@ internal sealed class WarehouseGrid
         Layout(scroll.viewport.rect.size, reset);
     }
 
+    //点选时只切换相关格子的边框，离屏格子在复用时读取最新选择。
+    internal void Select(WarehouseItemDef item)
+    {
+        if (selected == item) return;
+        foreach (Cell cell in cells)
+        {
+            if (cell.item == selected || cell.item == item)
+                cell.marker.enabled = cell.item == item;
+        }
+        selected = item;
+    }
+
     //鼠标停留片刻再展开，游戏暂停时也能查看。
     private void BeginHover(Cell cell)
     {
@@ -184,7 +196,7 @@ internal sealed class WarehouseGrid
                 c.item = item;
                 if (c == hovered) BeginHover(c);
                 SetName(c.caption, item);
-                BAUIImageCache.SetPooledImage(c.frame, Art + item.FrameImage);
+                SetItemFrame(c.frame, item);
                 BAUIImageCache.SetPooledImage(c.icon, item.iconPath);
             }
             c.rect.gameObject.SetActive(true);

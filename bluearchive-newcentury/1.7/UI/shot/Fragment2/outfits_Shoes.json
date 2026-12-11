@@ -7,7 +7,7 @@
         "ProductImage": "Belt/Shoes/Shoes_2_Piece",
         "ProductDefName": "BANW_Shoes_2_Piece",
         "ProductName": "Lv.2-雪地靴设计图",
-        "ProductDescription": "可制造装备的设计图。",
+        "ProductDescription": "用于学生装备升阶的设计图。",
         "ProductQuality": "high"
     },
     {
@@ -18,7 +18,7 @@
         "ProductImage": "Belt/Shoes/Shoes_3_Piece",
         "ProductDefName": "BANW_Shoes_3_Piece",
         "ProductName": "Lv.3-粉嫩羊驼拖鞋设计图",
-        "ProductDescription": "可制造装备的设计图。",
+        "ProductDescription": "用于学生装备升阶的设计图。",
         "ProductQuality": "high"
     },
     {
@@ -29,7 +29,7 @@
         "ProductImage": "Belt/Shoes/Shoes_4_Piece",
         "ProductDefName": "BANW_Shoes_4_Piece",
         "ProductName": "Lv.4-复古漆皮豆豆鞋设计图",
-        "ProductDescription": "可制造装备的设计图。",
+        "ProductDescription": "用于学生装备升阶的设计图。",
         "ProductQuality": "high"
     },
      {
@@ -40,7 +40,7 @@
         "ProductImage": "Belt/Shoes/Shoes_5_Piece",
         "ProductDefName": "BANW_Shoes_5_Piece",
         "ProductName": "Lv.5-战术靴设计图",
-        "ProductDescription": "可制造装备的设计图。",
+        "ProductDescription": "用于学生装备升阶的设计图。",
         "ProductQuality": "high"
     },
      {
@@ -51,7 +51,7 @@
         "ProductImage": "Belt/Shoes/Shoes_6_Piece",
         "ProductDefName": "BANW_Shoes_6_Piece",
         "ProductName": "Lv.6-高跟鞋设计图",
-        "ProductDescription": "可制造装备的设计图。",
+        "ProductDescription": "用于学生装备升阶的设计图。",
         "ProductQuality": "high"
     },
      {
@@ -62,7 +62,7 @@
         "ProductImage": "Belt/Shoes/Shoes_7_Piece",
         "ProductDefName": "BANW_Shoes_7_Piece",
         "ProductName": "Lv.7-休闲运动鞋设计图",
-        "ProductDescription": "可制造装备的设计图。",
+        "ProductDescription": "用于学生装备升阶的设计图。",
         "ProductQuality": "high"
     },
      {
@@ -73,7 +73,7 @@
         "ProductImage": "Belt/Shoes/Shoes_8_Piece",
         "ProductDefName": "BANW_Shoes_8_Piece",
         "ProductName": "Lv.8-防水登山靴设计图",
-        "ProductDescription": "可制造装备的设计图。",
+        "ProductDescription": "用于学生装备升阶的设计图。",
         "ProductQuality": "high"
     },
      {
@@ -84,7 +84,7 @@
         "ProductImage": "Belt/Shoes/Shoes_9_Piece",
         "ProductDefName": "BANW_Shoes_9_Piece",
         "ProductName": "Lv.9-海蓝凉鞋设计图",
-        "ProductDescription": "可制造装备的设计图。",
+        "ProductDescription": "用于学生装备升阶的设计图。",
         "ProductQuality": "high"
     },
      {
@@ -95,7 +95,7 @@
         "ProductImage": "Belt/Shoes/Shoes_10_Piece",
         "ProductDefName": "BANW_Shoes_10_Piece",
         "ProductName": "Lv.10-游戏拖鞋设计图",
-        "ProductDescription": "可制造装备的设计图。",
+        "ProductDescription": "用于学生装备升阶的设计图。",
         "ProductQuality": "high"
     }
 

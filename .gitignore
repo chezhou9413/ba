@@ -8,6 +8,7 @@
 *.suo
 *.pdb
 *.log
+/bluearchive-newcentury/1.7/Data/RimUnity/.export.lock
 
 #无关工程目录
 /SandWorm/
