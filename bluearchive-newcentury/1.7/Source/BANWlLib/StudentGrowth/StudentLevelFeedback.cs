@@ -2,6 +2,7 @@ using System.Linq;
 using BANWlLib.BaDef;
 using BANWlLib.comp;
 using BANWlLib.StudentEquipment;
+using MyCoolMusicMod.MyCoolMusicMod;
 using newpro;
 using RimUnity;
 using Verse;
@@ -14,6 +15,7 @@ internal sealed class StudentLevelFeedback
 {
     private readonly RectTransform root, stage, panel;
     private readonly Animator animator;
+    private readonly AudioSource sound;
     internal bool Playing => root.gameObject.activeSelf;
 
     //从原生预制体取得特效与真实时间动画控制器。
@@ -23,9 +25,10 @@ internal sealed class StudentLevelFeedback
         root = EquipmentView.Create("StudentLevelEffects", UiMapData.mainUI.transform);
         stage = (RectTransform)root.Find("Stage");
         animator = root.GetComponent<Animator>();
+        sound = root.gameObject.AddComponent<AudioSource>();
     }
 
-    //一张报告对应一条轨迹；跨级文字仅在游戏实际等级变化时启用。
+    //每批报告共用一次投入音效，跨级文字仅在实际等级变化时启用。
     internal void Play(bool[] used, bool gainedLevel)
     {
         for (int i = 0; i < used.Length; i++) stage.Find("Source" + i).gameObject.SetActive(used[i]);
@@ -35,6 +38,7 @@ internal sealed class StudentLevelFeedback
         Align();
         animator.Play("ReportTransfer", 0, 0f);
         animator.Update(0f);
+        LoopBGMManager.PlayUiOneShot(sound, "upgrade_sfx_norm");
     }
 
     //分辨率或画布缩放变化时，让飞行落点与右栏经验条保持重合。

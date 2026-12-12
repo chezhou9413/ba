@@ -62,10 +62,15 @@ namespace BANWlLib.mainUI.Gaka
                 GakaMapData.ReleasePresentationAssets();
                 throw;
             }
-            GameObject game = GameObject.Instantiate(GakaMapData.GakaAnimationPofab);
+            //模板默认激活，先隐藏再派发生命周期，避免预备阶段启动视频后立即同步等待解码器退出。
+            GameObject game;
+            using (RimUnity.Runtime.NativeRuntime.DeferLifecycle())
+            {
+                game = GameObject.Instantiate(GakaMapData.GakaAnimationPofab);
+                game.SetActive(false);
+            }
             try
             {
-                game.SetActive(false);
                 game.GetComponent<Canvas>().worldCamera = UiMapData.mainUI.GetComponent<Canvas>().worldCamera;
                 game.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceCamera;
                 BANWlLib.mainUI.Initialization.BAFullscreenLayout.ConfigureGacha(game);

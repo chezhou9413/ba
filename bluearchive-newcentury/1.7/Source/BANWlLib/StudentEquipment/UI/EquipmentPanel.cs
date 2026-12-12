@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using BANWlLib.mainUI.Audio;
 using BANWlLib.mainUI.pojo;
 using BANWlLib.Warehouse;
 using RimUnity;
@@ -164,6 +165,7 @@ internal sealed class EquipmentPanel : MonoBehaviour
     //已穿戴行直接脱下，其余行从仓库或基地取用成品。
     private void ToggleEquipment(WarehouseItemDef item)
     {
+        BAUiClick.Play();
         if (StudentLoadout.Worn(student, item.series.slot) == item)
             StudentLoadout.Unequip(student, item.series.slot);
         else
@@ -183,7 +185,7 @@ internal sealed class EquipmentPanel : MonoBehaviour
     private void OpenGrowth(int targetTier = 0)
     {
         if (!StudentLoadout.Owned(student)) return;
-        window ??= EquipmentGrowthWindow.Create();
+        window ??= EquipmentGrowthWindow.Create(gameObject);
         window.Open(student, slot, targetTier);
     }
 }

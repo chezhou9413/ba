@@ -1,4 +1,6 @@
+using BANWlLib.mainUI.Audio;
 using BANWlLib.StudentEquipment;
+using MyCoolMusicMod.MyCoolMusicMod;
 using newpro;
 using RimUnity;
 using RimUnity.UI;
@@ -8,13 +10,15 @@ namespace BANWlLib.StudentGrowth;
 //在学生手册画布顶层播放原包粒子、立绘转场、横幅和逐星点亮动画。
 internal sealed class StudentStarUpResult
 {
+    //前奏峰值约为 -14.8 dB，尾音约为 -19 dB，补偿后与升级音效一样保留约 3 dB 余量。
+    private const float IntroGain = 4f, StarGain = 6.3f;
     private readonly RectTransform root, stage;
     private readonly Animator animator;
-    private readonly AudioSource[] cues = new AudioSource[3];
+    private readonly AudioSource sound;
     private readonly Image portrait;
     private readonly Text subtitle;
-    private float start, lastStarTime;
-    private int cue;
+    private float start;
+    private string starTail;
     internal bool Playing => root.gameObject.activeSelf;
 
     //全屏按钮接管这段演出，关闭后回到同一位学生的详情。
@@ -25,11 +29,9 @@ internal sealed class StudentStarUpResult
         portrait = stage.Find("Portrait/Art").GetComponent<Image>();
         subtitle = EquipmentView.Text(stage, "Subtitle/Text");
         animator = root.GetComponent<Animator>();
-        for (int i = 0; i < cues.Length; i++) cues[i] = root.Find("Sound" + i).GetComponent<AudioSource>();
-        root.GetComponent<Button>().onClick.AddListener(() =>
-        {
-            if (Time.unscaledTime - start >= 4.34f) Stop();
-        });
+        sound = root.gameObject.AddComponent<AudioSource>();
+        sound.playOnAwake = false;
+        BAUiClick.Bind(root.GetComponent<Button>(), Stop, () => Time.unscaledTime - start >= 4.34f);
     }
 
     //旧星使用普通粒子，最新一颗使用原版强化光环和拖尾。
@@ -56,8 +58,7 @@ internal sealed class StudentStarUpResult
             icons.Find("Basic").gameObject.SetActive(!newest);
             icons.Find("Critical").gameObject.SetActive(newest);
         }
-        lastStarTime = new[] { 2.2833f, 2.4667f, 2.6167f, 2.7833f, 2.95f }[rank - 1];
-        cue = 1;
+        starTail = $"{rank}star_tail";
         start = Time.unscaledTime;
         root.SetAsLastSibling();
         root.gameObject.SetActive(true);
@@ -65,16 +66,18 @@ internal sealed class StudentStarUpResult
         Resize();
         animator.Play("MysticUnlock", 0, 0f);
         animator.Update(0f);
-        cues[0].Play();
+        LoopBGMManager.PlayUiOneShot(sound, "升星前音效", IntroGain);
     }
 
-    //随真实时间触发转场与点星音效，暂停游戏时仍可观看。
+    //按动画实际进度接入对应星级的尾音，逐星点亮的节奏已包含在音频中。
     internal void Tick()
     {
         Resize();
-        float elapsed = Time.unscaledTime - start;
-        if (cue == 1 && elapsed >= 2.08f) { cues[1].Play(); cue++; }
-        if (cue == 2 && elapsed >= lastStarTime) { cues[2].Play(); cue++; }
+        if (starTail == null) return;
+        var state = animator.GetCurrentAnimatorStateInfo(0);
+        if (state.normalizedTime * state.length < 2.08f) return;
+        LoopBGMManager.PlayUiOneShot(sound, starTail, StarGain);
+        starTail = null;
     }
 
     //舞台宽度跟随窗口，前景按原演出高度缩放，背景通过拉伸锚点覆盖四边。
@@ -91,7 +94,7 @@ internal sealed class StudentStarUpResult
     //释放顶层点击遮罩和正在播放的声音。
     internal void Stop()
     {
-        foreach (var source in cues) source.Stop();
+        starTail = null;
         root.gameObject.SetActive(false);
     }
 

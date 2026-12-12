@@ -1,3 +1,4 @@
+using BANWlLib.Warehouse;
 using RimUnity;
 using RimUnity.UI;
 using RimUnity.Video;
@@ -23,13 +24,7 @@ internal static class BAFullscreenLayout
         root.transform.Find("dayTime/aronaSpineBack").gameObject.AddComponent<BAUIBackgroundCover>().Initialize();
         root.transform.Find("nightTime/aronaSpineBack").gameObject.AddComponent<BAUIBackgroundCover>().Initialize();
 
-        SetRect(Rect(root, "daohang"), new Vector2(0, 1), Vector2.one, new Vector2(0, 74), new Vector2(0, -37));
-        Anchor(Rect(root, "fanhui"), new Vector2(0, 1), new Vector2(85.1f, -66.9f));
-        foreach (Transform item in root.transform.Find("daohang"))
-        {
-            if (item is not RectTransform rect) continue;
-            Anchor(rect, new Vector2(1, .5f), rect.anchoredPosition - new Vector2(960, 0));
-        }
+        ConfigureHeader(root);
         Anchor(Rect(root, "Buttom"), new Vector2(1, .5f), new Vector2(-960, 0));
 
         //列表使用真实可见区域，虚拟网格会随宽高增加列数和可见行数。
@@ -53,6 +48,37 @@ internal static class BAFullscreenLayout
             new Vector2(853, 0), new Vector2(-426.5f, 0));
         Anchor(Rect(root, "GaKa/MainBack/box"), new Vector2(1, .5f), new Vector2(-641, -106));
         Anchor(Rect(root, "GaKa/MainBack/cardHead"), Vector2.one, new Vector2(-641.01f, -223));
+    }
+
+    //沿用预制体的图标、数字和按钮位置，宽屏时只拉伸底图中间的空白。
+    private static void ConfigureHeader(GameObject root)
+    {
+        var bar = Rect(root, "daohang");
+        SetRect(bar, new Vector2(0, 1), Vector2.one, new Vector2(0, 74), new Vector2(0, -37));
+        Anchor(Rect(root, "fanhui"), new Vector2(0, 1), new Vector2(85.1f, -66.9f));
+        float halfWidth = ReferenceSize.x / 2;
+        foreach (Transform item in bar)
+        {
+            if (item is not RectTransform rect) continue;
+            Anchor(rect, new Vector2(1, .5f), rect.anchoredPosition - new Vector2(halfWidth, 0));
+        }
+
+        //右半张底图包含原有斜杠，和控件一样保持距右边缘的距离。
+        var background = bar.GetComponent<Image>();
+        var source = background.sprite;
+        background.overrideSprite = Sprite.Create(source.texture, source.rect, new Vector2(.5f, .5f),
+            source.pixelsPerUnit, border: new Vector4(300, 0, halfWidth, 0));
+        background.type = Image.Type.Sliced;
+
+        FitHeaderBalance(bar.Find("qianxianshi").GetComponent<Text>());
+        FitHeaderBalance(bar.Find("qinghuishishuliang").GetComponent<Text>());
+    }
+
+    //保留左对齐的起点与原字号，右侧留出斜杠间距，只有整串放不下时才缩小。
+    private static void FitHeaderBalance(Text label)
+    {
+        label.margin = new Vector4(0, 0, 24, 0);
+        WarehouseWidgets.FitLine(label, 18);
     }
 
     //过场背板、视频和闪光覆盖屏幕，不接管纸张的翻转与缩放动画。

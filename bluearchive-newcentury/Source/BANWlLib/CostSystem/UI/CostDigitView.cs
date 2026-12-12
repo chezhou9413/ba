@@ -24,6 +24,8 @@ namespace BANWlLib.CostSystem
         private readonly Image decimalPoint;
         private readonly Image tenths;
         private readonly Sprite[] digitSprites = new Sprite[10];
+        private readonly List<Image> activeImages = new(5);
+        private readonly List<float> widths = new(5);
 
         private float bounceAge = -1f;
 
@@ -51,8 +53,8 @@ namespace BANWlLib.CostSystem
             bool showFraction = fraction != 0;
             Color color = negative ? DebtColor : Color.white;
 
-            var activeImages = new List<Image>();
-            var widths = new List<float>();
+            activeImages.Clear();
+            widths.Clear();
 
             ConfigureSolid(sign, negative, 24f, 7f, color, activeImages, widths);
             ConfigureDigit(tens, showTens, whole / 10, color, activeImages, widths);

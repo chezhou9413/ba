@@ -7,25 +7,25 @@ namespace BANWlLib.Warehouse;
 //提供当前存档的仓库调试操作。
 internal static class WarehouseDebugActions
 {
-    //切换 BAUI 养成的白银费用，材料仍从仓库实际扣除。
-    [BADebugAction("学生档案", "切换 BAUI 升级免黄票")]
-    private static void ToggleFreeUpgradeSilver()
+    //切换养成的信用点费用，材料仍从仓库实际扣除。
+    [BADebugAction("学生档案", "切换 BAUI 升级免信用点")]
+    private static void ToggleFreeUpgradeCredits()
     {
         var stock = WarehouseStock.Current;
-        stock.ToggleFreeUpgradeSilver();
-        Messages.Message(stock.FreeUpgradeSilver ? "已开启 BAUI 升级免黄票。" : "已恢复 BAUI 升级黄票费用。",
+        stock.ToggleFreeUpgradeCredits();
+        Messages.Message(stock.FreeUpgradeCredits ? "已开启 BAUI 升级免信用点。" : "已恢复 BAUI 升级信用点费用。",
             MessageTypeDefOf.NeutralEvent, false);
     }
 
-    //一次补齐所有种类，保留超过调试数量的库存。
+    //单独补足顶栏两种货币，保留超过调试目标的库存。
     [BADebugAction("仓库", "补满仓库物品")]
     private static void FillWarehouse()
     {
-        const int targetCount = 9_999;
-        int changedKinds = WarehouseStock.Current.TopUpAll(targetCount);
+        const int itemCount = 9_999, balance = 999_999_999;
+        int changedKinds = WarehouseStock.Current.TopUpAll(itemCount, balance);
         string message = changedKinds > 0
-            ? $"已将 {changedKinds} 种仓库物品补至每种 {targetCount} 件。"
-            : $"所有仓库物品都已达到每种 {targetCount} 件。";
+            ? $"已补充 {changedKinds} 种库存。信用点和青辉石各补至 {balance:N0}，其他物品各补至 {itemCount:N0}。"
+            : $"信用点和青辉石均已达到 {balance:N0}，其他物品均已达到 {itemCount:N0}。";
         Messages.Message(message, MessageTypeDefOf.NeutralEvent, false);
     }
 

@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using BANWlLib.mainUI.Gaka.MonoComp;
 using BANWlLib.uicreater.tool;
+using BANWlLib.Warehouse;
 using MyCoolMusicMod.MyCoolMusicMod;
 using newpro;
 using Verse;
@@ -20,15 +21,15 @@ namespace BANWlLib.mainUI.Gaka
             LoopBGMManager.playEffAudio("鼠标点击音效");
             int cost = tenGacha ? 1200 : 120;
             bool free = Prefs.DevMode && DebugSettings.godMode;
-            int current = ItemUtility.GetTotalItemCount("QinghuiStone");
+            int current = WarehouseStock.Current.StoneBalance;
             if (!free && current < cost)
             {
-                BamessageUI.ShowBaMessageUI("提示", $"青辉石不足！\n需要：{cost}\n当前：{current}", "确认");
+                BamessageUI.ShowBaMessageUI("提示", $"青辉石不足！\n需要：{cost:N0}\n当前：{current:N0}", "确认");
                 return;
             }
             string kind = tenGacha ? "十连抽" : "单抽";
             string message = free ? $"【上帝模式】是否进行一次{kind}？"
-                : $"是否花费{cost}青辉石进行一次{kind}？\n当前持有：{current}";
+                : $"是否花费{cost:N0}青辉石进行一次{kind}？\n当前持有：{current:N0}";
             BamessageUI.ShowBaMessageUIQuek("提示", message, "确认", "取消", () => TryStartDraw(tenGacha));
         }
 
@@ -45,7 +46,7 @@ namespace BANWlLib.mainUI.Gaka
             {
                 int cost = tenGacha ? 1200 : 120;
                 bool free = Prefs.DevMode && DebugSettings.godMode;
-                if (!free && ItemUtility.GetTotalItemCount("QinghuiStone") < cost)
+                if (!free && WarehouseStock.Current.StoneBalance < cost)
                 {
                     BamessageUI.ShowBaMessageUI("提示", $"青辉石不足！本次需要 {cost}。", "确认");
                     return false;
@@ -61,7 +62,7 @@ namespace BANWlLib.mainUI.Gaka
                 if (!free)
                 {
                     paymentAttempted = true;
-                    if (!ItemUtility.TryRemoveItem("QinghuiStone", cost))
+                    if (!WarehouseStock.Current.TryTake(WarehouseItemDef.Stones, cost))
                     {
                         BamessageUI.ShowBaMessageUI("提示", "青辉石不足，未执行抽卡。", "确认");
                         return false;
@@ -73,7 +74,6 @@ namespace BANWlLib.mainUI.Gaka
                 else ExtGakaData(students[0]);
                 GakaMapData.gamecomp_GakaAction.updataGacaPoit(tenGacha ? 10 : 1);
                 settled = true;
-                MapComponent_EveryFrame.RefreshStoneBalance();
 
                 GakaMapData.activeAnimation = prepared;
                 UiMapData.isLocKBack = true;
@@ -115,11 +115,11 @@ namespace BANWlLib.mainUI.Gaka
             GameObject.Destroy(animation.gameObject);
         }
 
-        //播放启动失败时保留已经结算的结果，并恢复返回和后续操作。
+        //展示中断时保留已经结算的结果，并恢复返回和后续操作。
         internal static void AbortPresentation(MonoComp_GakaAnimationPofab animation, Exception error)
         {
             CloseAnimation(animation);
-            Log.Error($"[抽卡UI] 结果已结算，过场启动失败：\n{error}");
+            Log.Error($"[抽卡UI] 结果已结算，过场展示失败：\n{error}");
             BamessageUI.ShowBaMessageUI("抽卡展示失败", "学生、奖励和招募点数已结算，请返回学生列表查看结果。详细原因见 Player.log。", "确认");
         }
     }

@@ -24,7 +24,9 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
         public Engine.UI.Text poit_cont;
         public Button openShot;
         public GameObject gakashot;
-        public List<GameObject> gakashotList = new List<GameObject>();
+        private readonly List<(string id, GameObject marker)> ownership = new();
+        private Engine.UI.Text shopPoints;
+        private int displayedPoints = -1, displayedStudents = -1;
         public ManualDataGameComp tracker;
         //初始化点数显示并绑定商店入口。
         void Start()
@@ -49,14 +51,16 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
             }
 
             UiMapData.isLocKBack = true;
-            gakashot = GameObject.Instantiate(GakaMapData.ShotMaskBack);
-            gakashot.transform.SetParent(GakaMapData.GakaUIPet.transform, false);
+            gakashot = GameObject.Instantiate(GakaMapData.ShotMaskBack, GakaMapData.GakaUIPet.transform, false);
+            shopPoints = gakashot.transform.Find("Back/poit_back/Text_cont").GetComponent<Engine.UI.Text>();
+            shopPoints.text = poit_cont.text;
             BANWlLib.mainUI.Initialization.BAFullscreenLayout.ConfigureModal(gakashot);
             gakashot.transform.SetAsLastSibling();
             RefreshShopList();
             gakashot.transform.Find("Close").GetComponent<Button>().onClick.AddListener(() => {
                 UiMapData.isLocKBack = false;
-                gakashotList = new List<GameObject>();
+                ownership.Clear();
+                shopPoints = null;
                 GameObject.Destroy(gakashot);
                 gakashot = null;
             });
@@ -75,7 +79,8 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
             {
                 Destroy(Content.transform.GetChild(i).gameObject);
             }
-            gakashotList.Clear();
+            ownership.Clear();
+            displayedStudents = -1;
 
             List<BaStudentDef> thingDefs = GetRedeemableStudents();
             foreach(BaStudentDef baStudentDef in thingDefs)
@@ -90,7 +95,7 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
                         continue;
                     }
 
-                    GameObject obj = Instantiate(GakaMapData.GakaShotList);
+                    GameObject obj = Instantiate(GakaMapData.GakaShotList, Content.transform, false);
                     obj.transform.Find("StuName").GetComponent<Engine.UI.Text>().text = studentUI.StudentBio.StudentBioName;
                     obj.transform.Find("shouchouback/Text").GetComponent<Engine.UI.Text>().text = "首次奖励可获得["+ studentUI.StudentBio.StudentBioName + "]的神名文字x100]！";
                     imgcvT2d.SetImage(obj.transform.Find("StuXuexiaoIcon").GetComponent<Image>(), imgcvT2d.getRimWorldImgPath(studentUI.StudentBio.AcademyLogoPath));
@@ -117,8 +122,7 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
                         });
                     });
                     obj.name = studentId;
-                    obj.transform.SetParent(Content.transform,false);
-                    gakashotList.Add(obj);
+                    ownership.Add((studentId, obj.transform.Find("weihuode").gameObject));
             }
         }
 
@@ -153,28 +157,21 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
             return redeemPool.StudentList;
         }
 
-        //刷新兑换点数显示和商店可用状态。
-        void Update()
+        //点数改变才排版文字，打开兑换页或获得学生后才检查持有标记。
+        private void Update()
         {
-            if(GakaMapData.gamecomp_GakaAction != null)
+            var gameComp = GakaMapData.gamecomp_GakaAction;
+            if (gameComp == null) return;
+            if (displayedPoints != gameComp.gacaPoit)
             {
-                poit_cont.text = GakaMapData.gamecomp_GakaAction.gacaPoit.ToString();
-                if(gakashot != null)
-                {
-                    foreach(GameObject go in gakashotList)
-                    {
-                        if (!tracker.HaveStudent.Any(p => p.DefName == go.name))
-                        {
-                            go.transform.Find("weihuode").gameObject.SetActive(true);
-                        }
-                        else
-                        {
-                            go.transform.Find("weihuode").gameObject.SetActive(false);
-                        }
-                    }
-                    gakashot.transform.Find("Back/poit_back/Text_cont").GetComponent<Engine.UI.Text>().text = GakaMapData.gamecomp_GakaAction.gacaPoit.ToString();
-                }
+                displayedPoints = gameComp.gacaPoit;
+                poit_cont.text = displayedPoints.ToString();
+                if (shopPoints != null) shopPoints.text = poit_cont.text;
             }
+            if (gakashot == null || displayedStudents == tracker.HaveStudent.Count) return;
+            displayedStudents = tracker.HaveStudent.Count;
+            foreach (var (id, marker) in ownership)
+                marker.SetActive(!StudentRosterUtility.IsStudentDef(tracker, id));
         }
 
         //销毁商店时清理控制器引用。

@@ -15,8 +15,10 @@ namespace BANWlLib.mainUI.Images
     {
         private static readonly Dictionary<string, BAUIImageEntry> entries = new Dictionary<string, BAUIImageEntry>(StringComparer.OrdinalIgnoreCase);
         private static readonly HashSet<BAUIImageBinding> bindings = new HashSet<BAUIImageBinding>();
-        private static int pooledLoadFrame = -1;
-        private static long pooledLoadTicks;
+        private static readonly LinkedList<BAUIImageEntry> idleEntries = new();
+        private static long idleBytes;
+        private static int loadFrame = -1;
+        private static long loadTicks;
 
         //为图片控件绑定资源路径，控件显示、滚动与关闭时自动管理引用。
         public static void SetImage(Image image, string path) => SetImage(image, path, Vector4.zero);
@@ -39,49 +41,34 @@ namespace BANWlLib.mainUI.Images
         internal static void SetImmediateImage(Image image, string path) =>
             SetImage(image, path, Vector4.zero, BAUIImageLoadMode.Immediate);
 
-        //缓存命中立即返回；冷图片每帧累计解码约两毫秒，单张解码不会被中断。
-        internal static bool TryAcquirePooled(string path, out BAUIImageEntry entry)
+        //普通图片与虚拟列表共享约两毫秒的每帧解码预算，缓存命中和必须立即显示的图不排队。
+        internal static bool TryAcquire(string path, string key, bool immediate, out BAUIImageEntry entry)
         {
-            entry = null;
-            string key = BAUIImagePath.Key(path);
-            if (key == null) return true;
             if (entries.TryGetValue(key, out entry))
             {
-                entry.References++;
+                Retain(entry);
                 return true;
             }
-            if (pooledLoadFrame != Time.frameCount)
+            if (loadFrame != Time.frameCount)
             {
-                pooledLoadFrame = Time.frameCount;
-                pooledLoadTicks = 0;
+                loadFrame = Time.frameCount;
+                loadTicks = 0;
             }
-            if (pooledLoadTicks >= System.Diagnostics.Stopwatch.Frequency / 500) return false;
+            if (!immediate && loadTicks >= System.Diagnostics.Stopwatch.Frequency / 500) return false;
             long start = System.Diagnostics.Stopwatch.GetTimestamp();
-            entry = Acquire(path);
-            pooledLoadTicks += System.Diagnostics.Stopwatch.GetTimestamp() - start;
-            return true;
-        }
-
-        //取得一份显示引用；首次引用时读取单张图片，失败只向调用控件报告一次。
-        internal static BAUIImageEntry Acquire(string path)
-        {
-            string key = BAUIImagePath.Key(path);
-            if (key == null) return null;
             try
             {
-                if (!entries.TryGetValue(key, out BAUIImageEntry entry))
-                {
-                    entry = Load(path, key);
-                    entries.Add(key, entry);
-                }
-                entry.References++;
-                return entry;
+                entry = Load(path, key);
+                entries.Add(key, entry);
+                Retain(entry);
             }
             catch (Exception ex)
             {
+                entry = null;
                 Log.Error("[BA UI图片] 加载失败：" + path + "\n" + ex);
-                return null;
             }
+            loadTicks += System.Diagnostics.Stopwatch.GetTimestamp() - start;
+            return true;
         }
 
         //优先读取专用 AB，缺包或未收录时读取散图，再查询原版共享贴图。
@@ -130,26 +117,47 @@ namespace BANWlLib.mainUI.Images
             }
         }
 
-        //归还显示引用，大图立即释放，小图进入有上限的闲置缓存。
+        //再次使用时直接取下对应的闲置节点，同一图片的多份引用只计一次内存。
+        private static void Retain(BAUIImageEntry entry)
+        {
+            if (entry.IdleNode?.List != null) RemoveIdle(entry);
+            entry.References++;
+        }
+
+        //归还最后一份显示引用时，大图立即释放，小图按归还顺序排到队尾。
         internal static void Release(BAUIImageEntry entry)
         {
             if (entry == null) return;
             entry.References--;
             if (entry.References != 0) return;
+            if (entry.Transient)
+            {
+                Evict(entry);
+                return;
+            }
             entry.LastUse = Time.realtimeSinceStartup;
-            if (entry.Transient) Evict(entry);
-            else Trim(false);
+            entry.IdleNode ??= new LinkedListNode<BAUIImageEntry>(entry);
+            idleEntries.AddLast(entry.IdleNode);
+            idleBytes += entry.Bytes;
+            Trim(false);
         }
 
-        //按闲置时长和最近使用顺序回收缓存，绝不销毁仍被显示引用持有的对象。
+        //取用和淘汰都同步扣除闲置内存，节点保留给下次归还复用。
+        private static void RemoveIdle(BAUIImageEntry entry)
+        {
+            idleEntries.Remove(entry.IdleNode);
+            idleBytes -= entry.Bytes;
+        }
+
+        //队首最早归还，未超限且队首还没过期时无需扫描其余图片。
         public static void Trim(bool allIdle)
         {
-            List<BAUIImageEntry> idle = entries.Values.Where(e => e.References == 0).OrderBy(e => e.LastUse).ToList();
-            long bytes = idle.Sum(e => e.Bytes);
-            foreach (BAUIImageEntry entry in idle)
+            float now = Time.realtimeSinceStartup;
+            while (idleEntries.First != null)
             {
-                if (!allIdle && bytes <= BAUIImageCatalog.IdleBytes && Time.realtimeSinceStartup - entry.LastUse < BAUIImageCatalog.IdleSeconds) continue;
-                bytes -= entry.Bytes;
+                BAUIImageEntry entry = idleEntries.First.Value;
+                if (!allIdle && idleBytes <= BAUIImageCatalog.IdleBytes && now - entry.LastUse < BAUIImageCatalog.IdleSeconds) break;
+                RemoveIdle(entry);
                 Evict(entry);
             }
         }

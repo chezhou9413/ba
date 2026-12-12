@@ -12,9 +12,6 @@ namespace newpro
         //按 defName 缓存 ThingDef。
         private static readonly Dictionary<string, ThingDef> _defCache = new Dictionary<string, ThingDef>();
 
-        //BAUI 的黄票与当前地图可用于结算的白银一比一对应。
-        internal static int CreditBalance => GetTotalItemCount("Silver");
-
         //读取缓存的 ThingDef。
         private static ThingDef GetCachedDef(string defName)
         {
@@ -162,10 +159,10 @@ namespace newpro
             Scribe_Values.Look(ref dropCell, "dropCell");
         }
 
-        //按间隔刷新资源数量。
+        //按间隔刷新招募积分。
         public override void MapComponentUpdate()
         {
-            //顶栏属于整个游戏，由第一张已加载地图计时，余额仍从当前地图读取。
+            //顶栏属于整个游戏，由第一张已加载地图计时。
             if (!UiMapData.uiclose || map != Find.Maps[0])
             {
                 return;
@@ -182,11 +179,9 @@ namespace newpro
             UpdateResourceDisplay();
         }
 
-        //更新 UI 上的资源数量显示
+        //同步两个招募积分文本。
         private void UpdateResourceDisplay()
         {
-            RefreshStoneBalance();
-            // 积分数量
             string poitCount = (GetCachedPoitComp()?.poit ?? 0).ToString();
             if (UiMapData.poitText != null)
             {
@@ -197,14 +192,6 @@ namespace newpro
                 UiMapData.poitText2.text = poitCount;
             }
 
-        }
-
-        //首页顶栏和招募页都显示当前地图可扣除的青辉石。
-        internal static void RefreshStoneBalance()
-        {
-            string count = ItemUtility.GetTotalItemCount("QinghuiStone").ToString();
-            if (UiMapData.qinghuishitext1 != null) UiMapData.qinghuishitext1.text = count;
-            if (UiMapData.stoneText != null) UiMapData.stoneText.text = count;
         }
 
         //获取缓存的 PoitSaveComponent

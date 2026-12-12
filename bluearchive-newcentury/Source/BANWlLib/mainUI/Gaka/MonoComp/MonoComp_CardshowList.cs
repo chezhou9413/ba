@@ -46,7 +46,7 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
             Image.GetComponent<RectTransform>().anchoredPosition += offset;
             Image.transform.localScale = Vector3.one * initSize;
             Image.gameObject.SetActive(true);
-            Sequence cardSeq = DOTween.Sequence().SetLink(gameObject, LinkBehaviour.KillOnDisable);
+            Sequence cardSeq = DOTween.Sequence().SetUpdate(true).SetLink(gameObject, LinkBehaviour.KillOnDisable);
             cardSeq.Append(Image.transform.DOScale(TargetSize, 0.35f).SetEase(Ease.Linear));
             cardSeq.OnComplete(() =>
             {

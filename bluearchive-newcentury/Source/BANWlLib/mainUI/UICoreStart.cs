@@ -142,14 +142,13 @@ namespace BANWlLib
             UiMapData.mainUI.transform.Find("shangdian").transform.Find("xuanze").transform.Find("shenmingwenzi2").gameObject.AddComponent<ShopButtonPage>();
         }
 
-        //打开商店页面并刷新商店事件。
+        //商店启用时由商品网格读取余额。
         public static bool ShowShopUI()
         {
             UiMapData.isOpenShop = true;
             LoopBGMManager.switchUiBgm("bgm3");
             UiMapData.mainUI.transform.Find("shangdian").gameObject.SetActive(true);
             MonoComp_BackButton.instance.setNewObj(UiMapData.mainUI.transform.Find("shangdian").gameObject, "bgm3");
-            ShopEvents.RaiseRefresh();
             return true;
         }
 
@@ -160,7 +159,6 @@ namespace BANWlLib
             GakaMapData.GakaUIPet.SetActive(true);
             Gakalord.OpenGakaUI();
             MonoComp_BackButton.instance.setNewObj(UiMapData.mainUI.transform.Find("GaKa").gameObject, "bgm");
-            ShopEvents.RaiseRefresh();
             return true;
         }
 
@@ -170,7 +168,6 @@ namespace BANWlLib
             LoopBGMManager.switchUiBgm("bgm5");
             UiMapData.mainUI.transform.Find("Mission").gameObject.SetActive(true);
             MonoComp_BackButton.instance.setNewObj(UiMapData.mainUI.transform.Find("Mission").gameObject, "bgm5");
-            ShopEvents.RaiseRefresh();
             return true;
         }
 
@@ -180,7 +177,6 @@ namespace BANWlLib
             LoopBGMManager.switchUiBgm("bgm3");
             UiMapData.mainUI.transform.Find("TotalWar").gameObject.SetActive(true);
             MonoComp_BackButton.instance.setNewObj(UiMapData.mainUI.transform.Find("TotalWar").gameObject, "bgm3");
-            ShopEvents.RaiseRefresh();
             return true;
         }
 

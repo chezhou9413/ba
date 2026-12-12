@@ -38,6 +38,7 @@ namespace BANWlLib.mainUI.Gaka
     {
         public static GameObject Content;
         public static GameObject GakaUIPet;
+        internal static RimUnity.Video.VideoPlayer preview;
         public static Gacha selectGachaDef;
         public static GameObject GachaPofab;
         public static GameObject GakaAnimationPofab;
@@ -47,7 +48,7 @@ namespace BANWlLib.mainUI.Gaka
 
         public static Sprite cardZheng;
         public static Sprite cardFan;
-        public static Dictionary<Gacha, int> GachaType = new Dictionary<Gacha, int>();
+        internal static readonly List<Gacha> displayedHeads = new();
 
         public static GameObject showGaList;
 
@@ -115,7 +116,8 @@ namespace BANWlLib.mainUI.Gaka
             isP3 = false;
             tenGacha = false;
             gacaDatas = new List<gacaData>();
-            GachaType = new Dictionary<Gacha,int>();
+            displayedHeads.Clear();
+            preview = null;
             gamecomp_GakaAction = null;
             Content = null;
             GakaUIPet = null;

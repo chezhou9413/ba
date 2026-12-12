@@ -6,7 +6,6 @@ using BANWlLib.mainUI.StudentManual.MonoComp;
 using BANWlLib.StudentEquipment;
 using BANWlLib.Tool;
 using BANWlLib.Warehouse;
-using newpro;
 using RimUnity;
 using RimUnity.UI;
 using static BANWlLib.StudentEquipment.EquipmentView;
@@ -26,11 +25,11 @@ internal sealed class StudentStarUpPanel : MonoBehaviour
     private Sprite gold, gray;
     private Image icon;
     private GameObject itemCard, emptySlot;
-    private Text owned, silver, effect, rank, hint, caption;
+    private Text owned, creditBalance, effect, rank, hint, caption;
     private Button confirm;
     private bool dirty, submitting;
     private float nextRead;
-    private int displayedSilver, displayedProgress;
+    private int displayedProgress;
 
     //预制体提供所有布局、图片和文字，仅绑定数据和按钮事件。
     internal static StudentStarUpPanel Create(RectTransform parent, int index, StudentData student, StudentDetailsController details)
@@ -60,7 +59,8 @@ internal sealed class StudentStarUpPanel : MonoBehaviour
         page.rank = Text(root,"RankValue");
         page.hint = Text(root,"Hint");
         page.caption = Text(root,"Confirm/Caption");
-        page.silver = Text(root,"Fee");
+        page.creditBalance = Text(root,"Fee");
+        WarehouseWidgets.FitBalance(page.creditBalance, 46);
         page.confirm = Button(root,"Confirm",page.Confirm);
         return page;
     }
@@ -94,23 +94,14 @@ internal sealed class StudentStarUpPanel : MonoBehaviour
     //释放总画布下的演出实例。
     private void OnDestroy() => result?.Destroy();
 
-    //仅在库存、白银或地图上的阶级进度变化时重新计算三项属性。
+    //仓库变动时刷新面板，定时检查地图上学生的阶级进度。
     private void Update()
     {
         if (result?.Playing == true) { result.Tick(); return; }
         if (dirty) { Refresh(); return; }
         if (Time.unscaledTime < nextRead) return;
         nextRead = Time.unscaledTime + .5f;
-        int balance = ItemUtility.CreditBalance;
-        if (balance != displayedSilver) ShowSilver(balance);
         if (student != null && definition != null && StudentStarProgress.Read(student, definition) != displayedProgress) Refresh();
-    }
-
-    //黄票位置表示殖民地当前持有的白银，沿用项目仅扣神明文字的升阶规则。
-    private void ShowSilver(int balance)
-    {
-        displayedSilver = balance;
-        silver.text = balance.ToString("N0");
     }
 
     //使用同一套成长计算预览当前阶与下一阶。
@@ -156,7 +147,8 @@ internal sealed class StudentStarUpPanel : MonoBehaviour
             owned.text = quantity + "/" + progress.Needed;
             owned.color = quantity >= progress.Needed ? Color.yellow : new Color32(255,142,134,255);
         }
-        ShowSilver(ItemUtility.CreditBalance);
+        //神秘解放只消耗神明文字，这里仅显示信用点余额。
+        creditBalance.text = WarehouseStock.Current.CreditBalance.ToString("N0");
         caption.text = max ? "已达最高星级" : "神秘解放";
         hint.text = student == null ? "招募后可进行神秘解放" : max ? "" : material == null ? "未配置该学生的神明文字" :
             quantity < progress.Needed ? "神明文字不足" : "";

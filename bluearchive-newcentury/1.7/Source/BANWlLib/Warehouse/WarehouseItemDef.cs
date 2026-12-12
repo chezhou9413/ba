@@ -22,6 +22,8 @@ public sealed class WarehouseItemDef : Def
     [Unsaved] public EquipmentSeriesDef series;
     [Unsaved] public int tier;
     public ThingDef Apparel => series.tiers[tier - 1];
+    internal static WarehouseItemDef Credits => Named("BANW_Credits");
+    internal static WarehouseItemDef Stones => Named("QinghuiStone");
 
     public bool Usable => category is WarehouseCategory.Report or WarehouseCategory.Eleph or WarehouseCategory.Design;
     public string FrameImage => frame switch { WarehouseFrame.Gold => "金物品框", WarehouseFrame.Purple => "紫物品框", _ => "蓝物品框" };

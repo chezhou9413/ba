@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using BANWlLib.mainUI.Audio;
 using BANWlLib.mainUI.MonoComp;
 using BANWlLib.mainUI.pojo;
 using BANWlLib.Warehouse;
+using MyCoolMusicMod.MyCoolMusicMod;
 using newpro;
 using RimUnity;
 using RimUnity.UI;
@@ -23,22 +25,24 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
     private readonly EquipmentGrowthFeedback[] feedback = new EquipmentGrowthFeedback[4];
     private readonly Button[] minus = new Button[4], plus = new Button[4], maximum = new Button[4];
     private ScrollRect materialScroll;
+    private AudioSource resultSound;
     private Button confirm;
     private Text balance, fee;
     private EquipmentGrowthModeToggle modeToggle;
     private EquipmentGrowthPlan plan;
     private bool batch = true, shortagesOnly, dirty, inputLocked;
-    private int shopIndex = -1, silver;
-    private float checkBalanceAt;
+    private int shopIndex = -1, creditBalance;
     private float? resultStartedAt;
     private float resultDuration;
 
     //遮罩平铺画布，窗口始终保持原图比例。
-    internal static EquipmentGrowthWindow Create()
+    internal static EquipmentGrowthWindow Create(GameObject equipmentPage)
     {
         var shade = EquipmentView.Create("EquipmentGrowthWindow", UiMapData.mainUI.transform);
         var window = shade.gameObject.AddComponent<EquipmentGrowthWindow>();
         window.body = (RectTransform)shade.Find("Dialog");
+        //升阶尾音比弹窗动画稍长，挂在下层装备页上让它自然播完。
+        window.resultSound = equipmentPage.AddComponent<AudioSource>();
         window.Build();
         return window;
     }
@@ -65,14 +69,29 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
         var mode = EditButton(body, "Mode", ChangeMode);
         modeToggle = new EquipmentGrowthModeToggle(mode.transform);
         EditButton(body, "Filter", () => { shortagesOnly = !shortagesOnly; Refresh(); });
-        confirm = Button(body, "Confirm", ConfirmGrowth);
+        confirm = EditButton(body, "Confirm", ConfirmGrowth);
         balance = Text(body, "Credits");
         fee = Text(body, "CreditBar/Cost");
+        LayoutCredits();
+    }
+
+    //将材料列表与状态提示之间的空间分给余额和消耗，避免两行互相覆盖。
+    private void LayoutCredits()
+    {
+        var bar = (RectTransform)body.Find("CreditBar");
+        bar.anchoredPosition = new Vector2(837, -624);
+        bar.sizeDelta = new Vector2(404, 88);
+        ((RectTransform)bar.Find("Ticket")).anchoredPosition = new Vector2(46, -44);
+        balance.rectTransform.sizeDelta = new Vector2(298, 56);
+        balance.rectTransform.anchoredPosition = new Vector2(1071, -653);
+        FitBalance(balance, 44);
+        fee.rectTransform.anchoredPosition = new Vector2(234, -71);
+        FitLine(fee, 14);
     }
 
     //结算时拦住鼠标和键盘操作，让其余按钮保持当前颜色。
     private Button EditButton(Transform parent, string path, Action action)
-        => Button(parent, path, () => { if (!inputLocked) action(); });
+        => Button(parent, path, action, () => !inputLocked);
 
     //从装备栏打开时直接列出下一阶费用，从商店返回时沿用原方案。
     internal void Open(StudentData student, EquipmentSlot selectedSlot, int targetTier)
@@ -111,7 +130,7 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
     //合并同一帧内的多笔库存变化。
     private void MarkDirty() => dirty = true;
 
-    //暂停游戏也会播放升阶反馈，预览期间定时读取地图上的实际白银。
+    //暂停游戏也会播放升阶反馈，预览期间随仓库变化刷新费用。
     private void LateUpdate()
     {
         if (resultStartedAt.HasValue)
@@ -122,11 +141,6 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
                     ShowGear(i, plan.Start[i].series.At(plan.Targets[i]), plan.Targets[i]);
             if (elapsed >= resultDuration && MonoComp_BackButton.instance.backObj == gameObject) GoBack();
             return;
-        }
-        if (Time.unscaledTime >= checkBalanceAt)
-        {
-            checkBalanceAt = Time.unscaledTime + .5f;
-            dirty |= silver != ItemUtility.CreditBalance;
         }
         if (dirty) Refresh();
         foreach (var effect in feedback) effect.UpdatePreview();
@@ -160,22 +174,23 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
         modeToggle.Set(batch);
         body.Find("Filter/Tick").gameObject.SetActive(shortagesOnly);
         BindMaterials();
-        fee.text = $"本次消耗 {plan.Credits:N0}";
-        fee.color = silver < plan.Credits ? new Color32(255, 147, 140, 255) : new Color32(206, 227, 242, 255);
+        int cost = plan.Credits;
+        fee.text = $"消耗 {cost:N0} 信用点";
+        fee.color = creditBalance < cost ? new Color32(255, 147, 140, 255) : new Color32(206, 227, 242, 255);
         bool missingDesigns = plan.Materials.Any(p => WarehouseStock.Current.Count(p.Key) < p.Value);
-        confirm.interactable = plan.HasChanges && !missingDesigns && silver >= plan.Credits;
+        confirm.interactable = plan.HasChanges && !missingDesigns && creditBalance >= cost;
         Text(body, "Confirm/Caption").text = batch ? "一次成长" : "确认成长";
         string status = missingDesigns ? "仓库设计图不足" : "";
-        if (silver < plan.Credits)
-            status += (missingDesigns ? "，" : "") + $"黄票还差 {plan.Credits - silver:N0}";
+        if (creditBalance < cost)
+            status += (missingDesigns ? "，" : "") + $"信用点还差 {cost - creditBalance:N0}";
         Text(body, "Status").text = status;
     }
 
-    //打开、换图和付款后都在黄票旁显示当前地图的实际余额。
+    //打开面板和结算后都显示仓库中的信用点余额。
     private void RefreshBalance()
     {
-        silver = ItemUtility.CreditBalance;
-        balance.text = silver.ToString("N0");
+        creditBalance = WarehouseStock.Current.CreditBalance;
+        balance.text = creditBalance.ToString("N0");
     }
 
     //槽框始终占据原位，空槽只显示居中的 Empty，已穿戴的槽才绑定升阶控件。
@@ -252,6 +267,7 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
     private void Shop(WarehouseItemDef item)
     {
         if (inputLocked || WarehouseStock.Current.Count(item) >= plan.Materials.GetValueOrDefault(item)) return;
+        BAUiClick.Play();
         if (!shotlord.ShowProduct(item.defName))
         {
             Text(body, "Status").text = "商店暂无此材料";
@@ -266,7 +282,6 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
     //先锁定提交并核实付款，只有成交的行才播放升阶反馈。
     private void ConfirmGrowth()
     {
-        if (inputLocked) return;
         inputLocked = true;
         try
         {
@@ -280,10 +295,11 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
         finally { inputLocked = resultStartedAt.HasValue; }
     }
 
-    //各槽依次发射自己的设计图，同一张材料卡只播放一次起手光效。
+    //整批升阶共用一次音效，各槽依次发射设计图，同一张材料卡只亮一次。
     private void PlayResult()
     {
         resultStartedAt = Time.unscaledTime;
+        LoopBGMManager.PlayUiOneShot(resultSound, "equip_levelup");
         RefreshBalance();
         materialScroll.StopMovement();
         var litSources = new HashSet<Image>();

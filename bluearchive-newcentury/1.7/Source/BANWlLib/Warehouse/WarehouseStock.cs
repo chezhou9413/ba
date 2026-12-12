@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using newpro;
 using Verse;
 
 namespace BANWlLib.Warehouse;
@@ -12,7 +11,9 @@ public sealed class WarehouseStock : GameComponent
     public static WarehouseStock Current => Verse.Current.Game.GetComponent<WarehouseStock>();
     public IEnumerable<WarehouseItemDef> Items => counts.Keys;
     public event Action Changed;
-    internal bool FreeUpgradeSilver { get; private set; }
+    internal int CreditBalance => Count(WarehouseItemDef.Credits);
+    internal int StoneBalance => Count(WarehouseItemDef.Stones);
+    internal bool FreeUpgradeCredits { get; private set; }
 
     //游戏负责库存的创建与读档。
     public WarehouseStock(Game game) { }
@@ -28,14 +29,14 @@ public sealed class WarehouseStock : GameComponent
     public int Count(WarehouseItemDef item) => counts.TryGetValue(item, out int n) ? n : 0;
 
     //本次游戏的养成调试开关，切换时让已打开的面板重新报价。
-    internal void ToggleFreeUpgradeSilver()
+    internal void ToggleFreeUpgradeCredits()
     {
-        FreeUpgradeSilver = !FreeUpgradeSilver;
+        FreeUpgradeCredits = !FreeUpgradeCredits;
         Changed?.Invoke();
     }
 
-    //学生与装备养成用同一份白银报价预览并结算。
-    internal int UpgradeSilverCost(int cost) => FreeUpgradeSilver ? 0 : cost;
+    //学生与装备养成共用信用点减免规则。
+    internal int UpgradeCreditCost(int cost) => FreeUpgradeCredits ? 0 : cost;
 
     //发放奖励或商品并通知打开的仓库。
     public void Add(WarehouseItemDef item, int amount)
@@ -45,12 +46,23 @@ public sealed class WarehouseStock : GameComponent
         Changed?.Invoke();
     }
 
-    //补齐所有已注册的仓库道具，整批入账后通知界面一次。
-    internal int TopUpAll(int targetCount)
+    //一次击杀的同类奖励已合并并核对容量，整批入库后统一刷新。
+    internal void AddDrops(Dictionary<WarehouseItemDef, int> drops)
+    {
+        foreach (var pair in drops)
+            counts[pair.Key] = checked(Count(pair.Key) + pair.Value);
+        Changed?.Invoke();
+    }
+
+    //信用点和青辉石单独补足，神明精髓等其余物品沿用普通数量。
+    internal int TopUpAll(int itemCount, int balance)
     {
         int changedKinds = 0;
+        var credits = WarehouseItemDef.Credits;
+        var stones = WarehouseItemDef.Stones;
         foreach (var item in DefDatabase<WarehouseItemDef>.AllDefsListForReading)
         {
+            int targetCount = item == credits || item == stones ? balance : itemCount;
             if (Count(item) >= targetCount) continue;
             counts[item] = targetCount;
             changedKinds++;
@@ -105,21 +117,17 @@ public sealed class WarehouseStock : GameComponent
         return true;
     }
 
-    //先核对仓库扣款、白银和返还容量，养成结果入账后再通知界面。
+    //先核对信用点、材料和返还容量，整笔交易完成后只通知一次。
     internal bool TryExchange(IReadOnlyDictionary<WarehouseItemDef, int> costs, WarehouseItemDef returned, Action apply, int credits = 0)
     {
+        if (credits < 0 || credits > CreditBalance) return false;
         if (returned != null && Count(returned) == int.MaxValue) return false;
         foreach (var pair in costs)
             if (pair.Value <= 0 || Count(pair.Key) < pair.Value) return false;
-        bool Commit()
-        {
-            foreach (var pair in costs) Deduct(pair.Key, pair.Value);
-            if (returned != null) counts[returned] = Count(returned) + 1;
-            apply();
-            return true;
-        }
-        if (credits == 0) Commit();
-        else if (!ItemUtility.TryRemoveItem("Silver", credits, Commit)) return false;
+        if (credits > 0) Deduct(WarehouseItemDef.Credits, credits);
+        foreach (var pair in costs) Deduct(pair.Key, pair.Value);
+        if (returned != null) counts[returned] = Count(returned) + 1;
+        apply();
         Changed?.Invoke();
         return true;
     }

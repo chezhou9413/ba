@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <BANWlLib.Warehouse.WarehouseItemDef>
+    <defName>BANW_Credits</defName>
+    <label>信用点</label>
+    <description>基沃托斯的通用货币。可用于学生升级、装备升阶和商店购物。</description>
+    <iconPath>1.7/Textures/Stone/XYDS</iconPath>
+    <category>Currency</category>
+    <frame>Gold</frame>
+  </BANWlLib.Warehouse.WarehouseItemDef>
+  <BANWlLib.Warehouse.WarehouseItemDef>
+    <defName>QinghuiStone</defName>
+    <label>青辉石</label>
+    <description>用于招募学生的货币。可通过击败敌人或在商店购买获得。</description>
+    <iconPath>1.7/Textures/QinghuiStone</iconPath>
+    <category>Currency</category>
+    <frame>Purple</frame>
+  </BANWlLib.Warehouse.WarehouseItemDef>
+  <BANWlLib.Warehouse.WarehouseItemDef>
     <defName>Kami_Proplevel</defName>
     <label>神明精髓</label>
     <description>蕴含未知力量的精髓。可在商店兑换道具，也用于建造基沃托斯制作台。</description>

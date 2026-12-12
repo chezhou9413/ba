@@ -12,7 +12,7 @@ namespace BANWlLib.mainUI.Images
     public sealed class BAUIImageBinding : MonoBehaviour
     {
         private Image target;
-        private string path;
+        private string path, key;
         private BAUIImageEntry entry;
         private Vector4 spriteBorder;
         private Sprite slicedSprite;
@@ -33,6 +33,7 @@ namespace BANWlLib.mainUI.Images
             target = image;
             target.sprite = null;
             path = resourcePath;
+            key = null;
             spriteBorder = border;
             mode = loadMode;
             failed = false;
@@ -45,10 +46,12 @@ namespace BANWlLib.mainUI.Images
         //恢复显示时安排可见性检查，不立即加载尚未完成布局的列表图片。
         private void OnEnable()
         {
+            //在已显示的对象上添加组件时，首次绑定会在 Configure 中进行。
+            if (target == null) return;
             earliestFrame = Time.frameCount + (mode == BAUIImageLoadMode.Visible ? 1 : 0);
             nextCheck = 0;
             RefreshParents();
-            if (mode != BAUIImageLoadMode.Visible && target != null) LoadEnabledImage();
+            if (mode != BAUIImageLoadMode.Visible) LoadEnabledImage();
         }
 
         //随父节点改变更新裁剪和透明度依赖。
@@ -77,40 +80,30 @@ namespace BANWlLib.mainUI.Images
                 return;
             }
             nextCheck = Time.realtimeSinceStartup + 0.15f;
-            bool visible = IsVisible();
-            if (!visible) ReleaseImage();
-            else if (entry == null && !failed && !string.IsNullOrWhiteSpace(path))
-            {
-                entry = BAUIImageCache.Acquire(path);
-                failed = entry == null;
-                if (entry != null)
-                {
-                    if (spriteBorder != Vector4.zero)
-                    {
-                        var original = entry.Sprite;
-                        slicedSprite = Sprite.Create(original.texture, original.rect, new Vector2(.5f, .5f),
-                            original.pixelsPerUnit, border: spriteBorder);
-                    }
-                    target.sprite = slicedSprite ?? entry.Sprite;
-                }
-            }
+            if (!IsVisible()) ReleaseImage();
+            else LoadEnabledImage();
         }
 
-        //装备立即绑定现有纹理，头像等虚拟列表仍按每帧预算加载。
+        //预算用尽时留到下一帧，只有实际加载失败才标记失败。
         private void LoadEnabledImage()
         {
-            if (entry == null && !failed && !string.IsNullOrWhiteSpace(path))
+            if (mode != BAUIImageLoadMode.Visible) nextCheck = float.PositiveInfinity;
+            if (entry != null || failed || string.IsNullOrWhiteSpace(path)) return;
+            key ??= BAUIImagePath.Key(path);
+            if (!BAUIImageCache.TryAcquire(path, key, mode == BAUIImageLoadMode.Immediate, out entry))
             {
-                if (mode == BAUIImageLoadMode.Immediate) entry = BAUIImageCache.Acquire(path);
-                else if (!BAUIImageCache.TryAcquirePooled(path, out entry))
-                {
-                    nextCheck = 0;
-                    return;
-                }
-                failed = entry == null;
-                if (entry != null) target.sprite = entry.Sprite;
+                nextCheck = 0;
+                return;
             }
-            nextCheck = float.PositiveInfinity;
+            failed = entry == null;
+            if (failed) return;
+            if (spriteBorder != Vector4.zero)
+            {
+                var original = entry.Sprite;
+                slicedSprite = Sprite.Create(original.texture, original.rect, new Vector2(.5f, .5f),
+                    original.pixelsPerUnit, border: spriteBorder);
+            }
+            target.sprite = slicedSprite ?? entry.Sprite;
         }
 
         //只为启用且与所有滚动视口相交的控件保留图片引用。
@@ -160,7 +153,7 @@ namespace BANWlLib.mainUI.Images
         internal void Clear()
         {
             ReleaseImage();
-            path = null;
+            path = key = null;
             failed = false;
         }
 

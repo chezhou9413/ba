@@ -1,27 +1,22 @@
-using Engine = RimUnity;
-using AssetBundle = BANWlLib.RimUnityMigration.BAUiAssets;
-
-using BANWlLib;
+using System.Collections.Generic;
+using BANWlLib.mainUI.Gaka;
 using BANWlLib.mainUI.MonoComp;
-using BANWlLib.mainUI.StudentManual;
 using newpro;
 using RimUnity;
 using Verse;
 //处理主界面的退出按键和鼠标点击特效。
 public class keyevents : MonoBehaviour
 {
-   
-    void Start()
-    {
-        
-    }
+    private readonly List<ParticleSystem> clicks = new();
 
     //点击位置投影到独立UI画布，粒子与界面保持同一深度。
     void Update()
     {
         if (UiMapData.uiclose)
         {
-            if (Input.GetKeyDown(global::UnityEngine.KeyCode.Escape) && !BANWlLib.Warehouse.WarehouseInput.HandlesEscape)
+            //抽卡期间由过场处理跳过，Esc 不触发下层页面的返回操作。
+            if (GakaMapData.activeAnimation == null && Input.GetKeyDown(global::UnityEngine.KeyCode.Escape)
+                && !BANWlLib.Warehouse.WarehouseInput.HandlesEscape)
             {
                 MonoComp_BackButton.instance.onback();
             }
@@ -30,71 +25,46 @@ public class keyevents : MonoBehaviour
                 Camera camera = UiMapData.uiCamera;
                 float depth = Vector3.Dot(UiMapData.mainUI.transform.position - camera.transform.position, camera.transform.forward);
                 Vector3 worldPos = camera.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, depth));
-                ShopEvents.RaiseRefresh();
                 SpawnParticleAtPosition(worldPos);
             }
         }
     }
 
-    //在指定的世界坐标播放粒子
+    //点击粒子播完会自行隐藏，连点时只为仍在重叠播放的效果增加实例。
     public void SpawnParticleAtPosition(Vector3 worldPos)
     {
-
-        // 检查粒子预制体是否存在
-        if (UiMapData.buyParticle == null)
+        if (UiMapData.buyParticle == null) return;
+        var effect = clicks.Find(static particle => !particle.gameObject.activeSelf);
+        if (effect == null)
         {
-            return;
-        }
-
-        GameObject instGo = null;
-        ParticleSystem particleSystem = null;
-
-        try
-        {
-            var goPrefab = UiMapData.buyParticle as GameObject;
-            if (goPrefab != null)
+            var instance = Object.Instantiate(UiMapData.buyParticle, worldPos, Quaternion.identity);
+            instance.transform.SetParent(transform, true);
+            effect = instance.GetComponent<ParticleSystem>();
+            if (effect == null)
             {
-                instGo = Object.Instantiate(goPrefab, worldPos, Quaternion.identity);
-                //随画布提交到最后一层，避免场景粒子被随后绘制的UI背景盖住。
-                instGo.transform.SetParent(UiMapData.mainUI.transform, true);
-                instGo.transform.SetAsLastSibling();
-                BANWlLib.mainUI.Initialization.BAUiParticles.Configure(instGo);
-                particleSystem = instGo.GetComponent<ParticleSystem>() ?? instGo.GetComponentInChildren<ParticleSystem>();
-
-                if (particleSystem == null)
-                {
-                    Object.Destroy(instGo);
-                    return;
-                }
-            }
-            else
-            {
+                Object.Destroy(instance);
+                Log.Error("[BA UI] 点击特效预制体缺少根粒子系统。");
                 return;
             }
-
-            // 播放粒子
-            instGo.SetActive(true);
-            particleSystem.Clear(true);
-            particleSystem.Play(true);
-
-            // 计算销毁时间
-            var main = particleSystem.main;
-            float duration = main.duration;
-            float startLifetime = main.startLifetime.constantMax;
-            float destroyTime = duration + startLifetime + 0.5f;
-
-            Object.Destroy(instGo, destroyTime);
+            effect.main.useUnscaledTime = true;
+            effect.main.stopAction = ParticleSystemStopAction.Disable;
+            clicks.Add(effect);
         }
-        catch (System.Exception ex)
-        {
-            Log.Error($"SpawnParticleAtPosition 发生错误: {ex.Message}\n{ex.StackTrace}");
-            if (instGo != null)
-            {
-                Object.Destroy(instGo);
-            }
-        }
+        effect.transform.position = worldPos;
+        effect.transform.SetAsLastSibling();
+        effect.gameObject.SetActive(true);
+        effect.Play(false);
     }
 
-
+    //关闭主界面时清空尚未结束的点击特效，避免下次打开时继续播放。
+    private void OnDisable()
+    {
+        foreach (var effect in clicks)
+        {
+            if (effect == null || !effect.gameObject.activeSelf) continue;
+            effect.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+            effect.gameObject.SetActive(false);
+        }
+    }
 }
 
