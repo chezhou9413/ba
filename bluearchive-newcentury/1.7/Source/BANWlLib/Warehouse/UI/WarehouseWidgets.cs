@@ -1,4 +1,5 @@
 using System;
+using BANWlLib.mainUI.Audio;
 using BANWlLib.mainUI.Images;
 using BANWlLib.mainUI.MonoComp;
 using RimUnity;
@@ -153,6 +154,18 @@ internal static class WarehouseWidgets
         label.resizeTextMaxSize = label.fontSize;
     }
 
+    //顶栏和养成页都优先用大号粗体，长余额按实际字形宽度缩小，保留完整数字。
+    internal static void FitBalance(Text label, int size)
+    {
+        label.fontStyle = FontStyle.Bold;
+        label.fontSize = size;
+        FitLine(label, 24);
+    }
+
+    //仓库的货币数量沿用顶栏的千位分隔，普通材料沿用原有计数。
+    internal static string QuantityText(WarehouseItemDef item, int count) =>
+        item.category == WarehouseCategory.Currency ? count.ToString("N0") : count.ToString();
+
     //给已绘制的底图添加按钮。
     internal static Button Click(Image image, Action action)
     {
@@ -160,8 +173,7 @@ internal static class WarehouseWidgets
         var button = image.gameObject.AddComponent<Button>();
         button.targetGraphic = image;
         button.colors = UiMapData.mainUI.transform.Find("Buttom/cangku").GetComponent<Button>().colors;
-        button.onClick.AddListener(() => action());
-        return button;
+        return BAUiClick.Bind(button, action);
     }
 
     //工具栏和数量键的文字或符号已经画在素材上。
@@ -186,7 +198,7 @@ internal static class WarehouseWidgets
         heading.text = title;
         heading.raycastTarget = false;
         var dismiss = RimUnity.Object.Instantiate(template.Find("Close").GetComponent<Button>(), rect, false);
-        dismiss.onClick.AddListener(close.Invoke);
+        BAUiClick.Bind(dismiss, close);
         return rect;
     }
 
@@ -203,8 +215,7 @@ internal static class WarehouseWidgets
         var label = rect.Find("Text").GetComponent<Text>();
         label.text = caption;
         label.raycastTarget = false;
-        button.onClick.AddListener(click.Invoke);
-        return button;
+        return BAUiClick.Bind(button, click);
     }
 
     //物品摘要使用购买窗口的原尺寸内框。

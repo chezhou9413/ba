@@ -69,7 +69,7 @@ internal sealed class WarehouseItemTooltip
 
     //库存变化时只更新浮窗的数量。
     internal void UpdateCount(WarehouseItemDef item, int count) =>
-        balance.text = $"{WarehouseItemDef.CategoryLabel(item.category)}　·　持有 {count}";
+        balance.text = $"{WarehouseItemDef.CategoryLabel(item.category)}　·　持有 {QuantityText(item, count)}";
 
     //优先贴卡片右侧，靠近右边时翻到左侧，底边留在仓库可见区域内。
     private void Place(RectTransform card)

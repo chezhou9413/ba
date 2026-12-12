@@ -139,7 +139,8 @@ namespace MyCoolMusicMod
                     {
                         string fileNameKey = Path.GetFileNameWithoutExtension(filePath);
                         if (audioPool.ContainsKey(fileNameKey)) continue;
-                        AudioClip clip = await LoadAudioAsync(filePath);
+                        //升星尾音等短音效提前解码，播放时直接从缓存起音。
+                        AudioClip clip = await LoadAudioAsync(filePath, streaming: false);
                         if (clip != null)
                         {
                             clip.name = fileNameKey;
@@ -166,6 +167,28 @@ namespace MyCoolMusicMod
                 }
             }
 
+            //按钮和成长演出共用初始化时加载的界面音效。
+            private static bool TryGetEffect(string name, out AudioClip clip)
+            {
+                if (audioPool.TryGetValue(name, out clip)) return true;
+                Log.Warning($"[BA UI音频] UI音效未能加载：{name}，请检查前面的音频加载日志。");
+                return false;
+            }
+
+            //单次播放时补偿素材的音量差，保留游戏音效音量和独立的按钮点击声。
+            internal static void PlayUiOneShot(AudioSource source, string name, float gain = 1f)
+            {
+                if (!TryGetEffect(name, out var clip)) return;
+                try
+                {
+                    source.PlayOneShot(clip, Prefs.VolumeGame * gain);
+                }
+                catch (InvalidOperationException error)
+                {
+                    Log.Error($"[BA UI音频] 演出音效播放失败：{name}\n{error}");
+                }
+            }
+
             //首次播放等待音效加载，关闭页面或后续请求会取消旧播放请求。
             public static async void playEffAudio(string AudioName, float volume = 1.0f)
             {
@@ -177,18 +200,12 @@ namespace MyCoolMusicMod
                     await audioLoadTask;
                     if (requestVersion != effectRequestVersion || source == null ||
                         source != UiMapData.mainAudioPlay || !source.isActiveAndEnabled) return;
-                    if (audioPool.TryGetValue(AudioName, out AudioClip audioClip))
-                    {
-                        source.Stop();
-                        ReleaseDirectClip();
-                        source.clip = audioClip;
-                        source.volume = Prefs.VolumeGame * Mathf.Clamp01(volume);
-                        source.Play();
-                    }
-                    else
-                    {
-                        Log.Warning($"[BA UI音频] UI音效未能加载：{AudioName}，请检查前面的音频加载日志。");
-                    }
+                    if (!TryGetEffect(AudioName, out var audioClip)) return;
+                    source.Stop();
+                    ReleaseDirectClip();
+                    source.clip = audioClip;
+                    source.volume = Prefs.VolumeGame * Mathf.Clamp01(volume);
+                    source.Play();
                 }
                 catch (Exception error)
                 {
@@ -196,11 +213,11 @@ namespace MyCoolMusicMod
                 }
             }
             //按版本使用实际音频后端，解码失败时记录路径和异常，继续处理其他文件。
-            public static async Task<AudioClip> LoadAudioAsync(string absolutePath)
+            public static async Task<AudioClip> LoadAudioAsync(string absolutePath, bool streaming = true)
             {
                 try
                 {
-                    return AudioClip.LoadFromFile(absolutePath, streaming: true);
+                    return AudioClip.LoadFromFile(absolutePath, streaming);
                 }
                 catch (Exception error)
                 {

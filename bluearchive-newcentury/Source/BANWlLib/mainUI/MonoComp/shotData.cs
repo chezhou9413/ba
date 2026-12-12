@@ -1,10 +1,9 @@
 using Engine = RimUnity;
-using AssetBundle = BANWlLib.RimUnityMigration.BAUiAssets;
+using BANWlLib.mainUI.Images;
 using BANWlLib.mainUI.pojo;
-using MyCoolMusicMod;
 using newpro;
-using System.IO;
 using RimUnity;
+using RimUnity.EventSystems;
 using RimUnity.UI;
 using Verse;
 using System.Text.RegularExpressions;
@@ -13,12 +12,13 @@ using BANWlLib.mainUI.MonoComp;
 //商品条目组件把商店配置绑定到单个商品预制体，并处理显示、购买按钮和刷新状态。
 public class shotData : MonoBehaviour
 {
-    internal string ProductIcon => BANWlLib.Warehouse.WarehouseItemDef.Find(shot.ProductDefName)?.iconPath
-        ?? "Common/Textures/" + shot.ProductImage;
+    //青辉石礼包按商品数量展示各自的图案。
+    internal string ProductIcon => shot.ProductDefName == "QinghuiStone"
+        ? "Common/Textures/" + shot.ProductImage
+        : BANWlLib.Warehouse.WarehouseItemDef.Find(shot.ProductDefName)?.iconPath ?? "Common/Textures/" + shot.ProductImage;
     internal string CurrencyIcon => BANWlLib.Warehouse.WarehouseItemDef.Find(shot.CurrencyDefName)?.iconPath
         ?? "Common/Textures/" + shot.CurrencyImage;
     public shot shot;
-    public string shoptype;
     public GameObject goumaiback;
     public Button gounauvbutton;
 
@@ -31,53 +31,56 @@ public class shotData : MonoBehaviour
     private Engine.UI.Text titleText; // 标题文本缓存
     private string lastTitle;              // 上次计算过的标题内容
 
-    //销毁当前商品条目对象，用于商店列表重建时清理旧 UI。
-    public void delect()
+    private Engine.UI.Text amountText, priceText;
+    private Image productImage, currencyImage;
+    private GameObject quality;
+
+    //商品控件只查找一次子节点，按钮始终使用当前绑定的数据。
+    private void Initialize()
     {
-        Destroy(this.gameObject);
-    }
-
-    //Unity 生命周期入口，在商品数据已经绑定后初始化显示内容和按钮事件。
-    void Start()
-    {
-        if (shot == null)
-        {
-            Log.Error("[shotData] 商品数据未绑定，跳过商品条目初始化。");
-            return;
-        }
-
-        goumaiback = this.transform.Find("lock").gameObject;
-        gounauvbutton = this.transform.Find("goumai").GetComponent<Button>();
-
-        titleText = this.transform.Find("title").GetComponent<Engine.UI.Text>();
-        titleText.text = shot.ProductName;
-        titleText.fontSize = baseFontSize;
-
-        ApplyTitleAutoFit();
-
-        this.transform.Find("cont").GetComponent<Engine.UI.Text>().text = "x" + shot.ProductAmount;
-        this.transform.Find("pingzhi/" + shot.ProductQuality).gameObject.SetActive(true);
-        imgcvT2d.SetImage(this.transform.Find("bodytitle").GetComponent<Engine.UI.Image>(), ProductIcon);
-        imgcvT2d.SetImage(this.transform.Find("goumai/jiageback/shotimag").GetComponent<Engine.UI.Image>(), CurrencyIcon);
-        this.transform.Find("goumai/jiageback/JIAGESHOW").GetComponent<Engine.UI.Text>().text = shot.CurrencyAmount.ToString();
-
-        this.GetComponent<Button>().onClick.AddListener(() =>
-        {
-            UiMapData.dsptext.text = shot.ProductDescription;
-        });
-
+        goumaiback = transform.Find("lock").gameObject;
+        gounauvbutton = transform.Find("goumai").GetComponent<Button>();
+        titleText = transform.Find("title").GetComponent<Engine.UI.Text>();
+        amountText = transform.Find("cont").GetComponent<Engine.UI.Text>();
+        priceText = transform.Find("goumai/jiageback/JIAGESHOW").GetComponent<Engine.UI.Text>();
+        productImage = transform.Find("bodytitle").GetComponent<Image>();
+        currencyImage = transform.Find("goumai/jiageback/shotimag").GetComponent<Image>();
+        GetComponent<Button>().onClick.AddListener(() => UiMapData.dsptext.text = shot.ProductDescription);
         gounauvbutton.onClick.AddListener(() =>
         {
-            GameObject maskgoumai = GameObject.Instantiate(UiMapData.goumaiMack,this.transform.parent.parent.parent.parent.parent);
-            BANWlLib.mainUI.Initialization.BAFullscreenLayout.ConfigureModal(maskgoumai);
-            pilianggoumai pilianggoumai = maskgoumai.AddComponent<pilianggoumai>();
-            pilianggoumai.shotData = this;
+            GameObject mask = GameObject.Instantiate(UiMapData.goumaiMack, UiMapData.mainUI.transform, false);
+            BANWlLib.mainUI.Initialization.BAFullscreenLayout.ConfigureModal(mask);
+            mask.AddComponent<pilianggoumai>().Initialize(this);
         });
+    }
 
-        setLockButtton();
-
-        // 验证粒子预制体是否正确加载
-        ValidateParticlePrefab();
+    //换行时只更新被复用的卡片，余额改动只需要同步购买权限。
+    internal void Bind(shot item, bool canBuy)
+    {
+        if (shot == null) Initialize();
+        if (shot != item)
+        {
+            //控件移到另一行后，键盘焦点不能跟着跳到新商品。
+            var events = EventSystem.current;
+            if (events != null && (events.currentSelectedGameObject == gameObject ||
+                events.currentSelectedGameObject == gounauvbutton.gameObject))
+                events.SetSelectedGameObject(null);
+            if (shot?.ProductQuality != item.ProductQuality)
+            {
+                if (quality != null) quality.SetActive(false);
+                quality = transform.Find("pingzhi/" + item.ProductQuality).gameObject;
+                quality.SetActive(true);
+            }
+            shot = item;
+            titleText.text = item.ProductName;
+            ApplyTitleAutoFit();
+            amountText.text = "x" + item.ProductAmount;
+            priceText.text = item.CurrencyAmount.ToString();
+            BAUIImageCache.SetPooledImage(productImage, ProductIcon);
+            BAUIImageCache.SetPooledImage(currencyImage, CurrencyIcon);
+        }
+        gounauvbutton.interactable = canBuy;
+        goumaiback.SetActive(!canBuy);
     }
 
     //Unity 尺寸变化回调，在布局尺寸改变后重新计算标题字号。
@@ -141,38 +144,6 @@ public class shotData : MonoBehaviour
         titleText.horizontalOverflow = HorizontalWrapMode.Overflow; // 防止 Unity 因换行影响宽度计算
         titleText.verticalOverflow = VerticalWrapMode.Truncate;
         titleText.fontSize = targetFontSize;
-    }
-
-    //验证粒子预制体是否正确加载
-    private void ValidateParticlePrefab()
-    {
-        if (UiMapData.buyParticle == null)
-        {
-            return;
-        }
-
-
-        var go = UiMapData.buyParticle as GameObject;
-        if (go != null)
-        {
-            var ps = go.GetComponent<ParticleSystem>();
-            if (ps != null)
-            {
-            }
-            else
-            {
-                var childPs = go.GetComponentInChildren<ParticleSystem>();
-                if (childPs != null)
-                {
-                }
-                else
-                {
-                }
-            }
-        }
-        else
-        {
-        }
     }
 
     //在购买按钮位置播放购买粒子效果。
@@ -287,48 +258,5 @@ public class shotData : MonoBehaviour
     {
         //相机 UI 的粒子与控件共同按层级提交，最后一个同级节点位于购买按钮上方。
         root.transform.SetAsLastSibling();
-    }
-
-    //根据玩家持有货币数量刷新购买按钮可用状态。
-    private void setLockButtton()
-    {
-        if (shot == null || gounauvbutton == null || goumaiback == null)
-        {
-            return;
-        }
-
-        if (ItemUtility.GetTotalItemCount(shot.CurrencyDefName) >= shot.CurrencyAmount)
-        {
-            gounauvbutton.interactable = true;
-            goumaiback.SetActive(false);
-            this.gameObject.transform.SetAsFirstSibling();
-        }
-        else
-        {
-            gounauvbutton.interactable = false;
-            goumaiback.SetActive(true);
-        }
-    }
-
-    //Unity 销毁回调，解除商店刷新事件订阅。
-    void OnDestroy()
-    {
-        ShopEvents.OnRefreshAllButtons -= setLockButtton;
-    }
-
-    //Unity 启用回调，订阅商店刷新事件并在数据可用时刷新排序。
-    void OnEnable()
-    {
-        ShopEvents.OnRefreshAllButtons += setLockButtton;
-        if (shot != null && ItemUtility.GetTotalItemCount(shot.CurrencyDefName) >= shot.CurrencyAmount)
-        {
-            this.gameObject.transform.SetAsFirstSibling();
-        }
-    }
-
-    //Unity 禁用回调，解除商店刷新事件订阅。
-    void OnDisable()
-    {
-        ShopEvents.OnRefreshAllButtons -= setLockButtton;
     }
 }

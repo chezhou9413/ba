@@ -55,7 +55,7 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
         //循环展示本次实际发放的首获或重复道具奖励。
         IEnumerator IterateForever()
         {
-            yield return new WaitForSeconds(2f);
+            yield return new WaitForSecondsRealtime(2f);
 
             while (true)
             {
@@ -77,29 +77,29 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
                     ItemShow.transform.Find("ItemCont").GetComponent<Engine.UI.Text>().text = "X" + count;
 
                     // 动画播放
-                    ItemShow.transform.DOScale(Vector3.one, 0.3f).SetEase(Ease.OutBack)
+                    ItemShow.transform.DOScale(Vector3.one, 0.3f).SetEase(Ease.OutBack).SetUpdate(true)
                         .SetLink(gameObject, LinkBehaviour.KillOnDisable);
 
                     // 等待一段时间让玩家看清
-                    yield return new WaitForSeconds(1f);
+                    yield return new WaitForSecondsRealtime(1f);
                 }
                 ItemShow.SetActive(false);
                 CharacteShow.SetActive(true);
 
                 CharacteShow.transform.localScale = Vector3.zero;
-                CharacteShow.transform.DOScale(Vector3.one, 0.3f).SetEase(Ease.OutBack)
+                CharacteShow.transform.DOScale(Vector3.one, 0.3f).SetEase(Ease.OutBack).SetUpdate(true)
                     .SetLink(gameObject, LinkBehaviour.KillOnDisable);
 
                 // 人物停留时间
-                yield return new WaitForSeconds(1f);
+                yield return new WaitForSecondsRealtime(1f);
             }
         }
 
         //播放卡牌翻转并在头像显示时绑定资源路径。
         IEnumerator showStudnt()
         {
-            yield return new WaitForSeconds(0.1f);
-            Sequence cardSeq = DOTween.Sequence().SetLink(gameObject, LinkBehaviour.KillOnDisable);
+            yield return new WaitForSecondsRealtime(0.1f);
+            Sequence cardSeq = DOTween.Sequence().SetUpdate(true).SetLink(gameObject, LinkBehaviour.KillOnDisable);
             cardSeq.Append(Image.transform.DOLocalRotate(new Vector3(0, 90, 0), 0.2f).SetEase(Ease.Linear));
             cardSeq.AppendCallback(() =>
             {
@@ -136,7 +136,7 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
                     newTagTransform.gameObject.SetActive(true);
                     Image image = newTagTransform.GetComponent<Image>();
                     newTagTransform.localScale = Vector3.one;
-                    newTagTransform.DOScale(1.1f, 0.8f)
+                    newTagTransform.DOScale(1.1f, 0.8f).SetUpdate(true)
                         .SetLoops(-1, LoopType.Yoyo)
                         .SetEase(Ease.InOutSine)
                         .SetLink(gameObject, LinkBehaviour.KillOnDisable);

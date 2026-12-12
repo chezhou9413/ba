@@ -17,6 +17,8 @@ namespace BANWlLib.CostSystem
         private CostRingView innerRing;
         private CostDigitView digitView;
         private Map currentMap;
+        private MapComponent_BACostPool pool;
+        private bool innerVisible;
         private float displayedCost;
         private float displayVelocity;
         private int previousTargetTenths;
@@ -47,7 +49,7 @@ namespace BANWlLib.CostSystem
             initialized = true;
         }
 
-        //每帧读取当前地图池，平滑进度并更新数字弹跳。
+        //换地图时重新取得费用池，静止时跳过环形材质写入与数字排版。
         private void Update()
         {
             if (!initialized)
@@ -63,18 +65,23 @@ namespace BANWlLib.CostSystem
 
             canvasGroup.alpha = 1f;
             Map map = Find.CurrentMap;
-            MapComponent_BACostPool pool = BACostPoolService.GetPool(map);
             bool mapChanged = currentMap != map;
+            float previousDisplay = displayedCost;
             if (mapChanged)
             {
                 currentMap = map;
+                pool = BACostPoolService.GetPool(map);
                 displayedCost = pool.CurrentCost;
                 displayVelocity = 0f;
                 previousTargetTenths = pool.CurrentCostTenths;
             }
-            else
+            if (mapChanged || previousTargetTenths != pool.CurrentCostTenths)
             {
-                DetectCompletedCost(pool.CurrentCostTenths);
+                if (!mapChanged) DetectCompletedCost(pool.CurrentCostTenths);
+                digitView.SetValue(pool.CurrentCostTenths);
+            }
+            if (displayedCost != pool.CurrentCost)
+            {
                 displayedCost = Mathf.SmoothDamp(
                     displayedCost,
                     pool.CurrentCost,
@@ -85,10 +92,18 @@ namespace BANWlLib.CostSystem
                 if (Mathf.Abs(displayedCost - pool.CurrentCost) < 0.001f)
                 {
                     displayedCost = pool.CurrentCost;
+                    displayVelocity = 0f;
                 }
             }
 
-            ApplyVisuals(pool);
+            bool showInner = displayedCost >= 0f && pool.MaximumCost > 10;
+            bool visibilityChanged = mapChanged || innerVisible != showInner;
+            if (visibilityChanged)
+            {
+                innerVisible = showInner;
+                innerRing.SetActive(showInner);
+            }
+            if (visibilityChanged || displayedCost != previousDisplay) ApplyVisuals();
             digitView.UpdateBounce(Time.unscaledDeltaTime);
         }
 
@@ -138,26 +153,21 @@ namespace BANWlLib.CostSystem
         }
 
         //把平滑值分配给普通外圈、20点内圈或最多5格反向债务。
-        private void ApplyVisuals(MapComponent_BACostPool pool)
+        private void ApplyVisuals()
         {
             bool debtMode = displayedCost < 0f;
             if (debtMode)
             {
                 outerRing.SetValue(Mathf.Min(5f, -displayedCost), true, true);
-                innerRing.SetActive(false);
             }
             else
             {
                 outerRing.SetValue(Mathf.Min(10f, displayedCost), false, false);
-                bool showInner = pool.MaximumCost > 10;
-                innerRing.SetActive(showInner);
-                if (showInner)
+                if (innerVisible)
                 {
                     innerRing.SetValue(Mathf.Max(0f, displayedCost - 10f), false, false);
                 }
             }
-
-            digitView.SetValue(pool.CurrentCostTenths);
         }
     }
 }

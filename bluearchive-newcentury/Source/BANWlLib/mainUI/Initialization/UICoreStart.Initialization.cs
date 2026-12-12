@@ -101,7 +101,7 @@ namespace BANWlLib
                 lordHudong.LordPunara(PunaraSpineUI);
                 timing.Mark("对话路径绑定");
                 UiMapData.qinghuishitext1 = UiMapData.mainUI.transform.Find("daohang").transform.Find("qinghuishishuliang").GetComponent<Engine.UI.Text>();
-                UiMapData.huangpiaotext1 = UiMapData.mainUI.transform.Find("daohang").transform.Find("qianxianshi").GetComponent<Engine.UI.Text>();
+                UiMapData.creditBalanceText = UiMapData.mainUI.transform.Find("daohang").transform.Find("qianxianshi").GetComponent<Engine.UI.Text>();
                 UiMapData.mainUI.transform.Find("fanhui").gameObject.AddComponent<MonoComp_BackButton>();
                 Warehouse.WarehousePage.Install(UiMapData.mainUI);
                 //音乐使用原版播放器，移除旧预制体声源以免重新激活界面时自动播放。
@@ -138,7 +138,7 @@ namespace BANWlLib
         //准备招募所需的预制体和按钮。
         internal static void InitializeRecruitmentUI() => Gakalord.lordGaka(UiMapData.bundle);
 
-        //创建商店商品并接入仓库余额显示。
+        //读取商店配置并接入仓库余额显示。
         internal static void InitializeShopUI()
         {
             shotlord.Initializeshotlord();

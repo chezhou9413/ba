@@ -1,7 +1,11 @@
 using Engine = RimUnity;
 using AssetBundle = BANWlLib.RimUnityMigration.BAUiAssets;
+using BANWlLib.mainUI.Audio;
 using BANWlLib.mainUI.Mission.MonoComp;
 using BANWlLib.mainUI.ManualUI;
+using BANWlLib.mainUI.StudentManual;
+using BANWlLib.StudentEquipment;
+using BANWlLib.Warehouse;
 using MyCoolMusicMod.MyCoolMusicMod;
 using newpro;
 using System;
@@ -17,6 +21,7 @@ namespace BANWlLib.mainUI.MonoComp
         public GameObject backObj;
         public string bgm;
     }
+    //管理什亭之匣的返回按钮和页面历史。
     public class MonoComp_BackButton : MonoBehaviour
     {
         public static MonoComp_BackButton instance;
@@ -32,10 +37,15 @@ namespace BANWlLib.mainUI.MonoComp
             button = GetComponent<Button>();
         }
 
+        //只给手册和仓库的返回按钮配音，自动退层和退出键仍直接调用 onback。
         void Start()
         {
             button.onClick.AddListener(() =>
             {
+                if (!UiMapData.isLocKBack && backObj != null &&
+                    (backObj == ManualMapData.StudentManual || backObj == ManualMapData.StudentDetailOBJ ||
+                     backObj.GetComponent<EquipmentGrowthWindow>() != null || backObj.GetComponentInParent<WarehousePage>() != null))
+                    BAUiClick.Play();
                 onback();
             });
         }

@@ -6,7 +6,6 @@ using BANWlLib.mainUI.pojo;
 using BANWlLib.StudentEquipment;
 using BANWlLib.Tool;
 using BANWlLib.Warehouse;
-using newpro;
 using RimUnity;
 using RimUnity.UI;
 using static BANWlLib.StudentEquipment.EquipmentView;
@@ -30,8 +29,7 @@ internal sealed class StudentLevelPanel : MonoBehaviour
     private Action refreshPortrait;
     private StudentLevelFeedback feedback;
     private decimal from, to;
-    private int silver;
-    private float checkSilverAt;
+    private int creditBalance;
     private bool dirty, submitting, landed;
     private string status;
 
@@ -54,6 +52,7 @@ internal sealed class StudentLevelPanel : MonoBehaviour
         page.shortcut = rect.Find("Confirm/Shortcut").gameObject;
         page.confirm = Button(rect, "Confirm", page.Confirm);
         page.auto = Button(rect, "Auto", page.AutoSelect);
+        page.LayoutCredits(rect);
         for (int i = 0; i < page.books.Length; i++)
         {
             int n = i;
@@ -68,6 +67,25 @@ internal sealed class StudentLevelPanel : MonoBehaviour
             page.nextStats[i] = Text(rect, "Stat" + i + "/Next");
         }
         return page;
+    }
+
+    //给余额和消耗各留一行，自动选择与升级按钮仍在原来的底栏范围内。
+    private void LayoutCredits(RectTransform panel)
+    {
+        var band = (RectTransform)panel.Find("SilverBand");
+        band.sizeDelta = new Vector2(400, 98);
+        band.anchoredPosition = new Vector2(221, -730);
+        panel.Find("Ticket").GetComponent<RectTransform>().anchoredPosition = new Vector2(68, -730);
+        balance.rectTransform.sizeDelta = new Vector2(296, 56);
+        balance.rectTransform.anchoredPosition = new Vector2(252, -711);
+        WarehouseWidgets.FitBalance(balance, 44);
+        fee.rectTransform.sizeDelta = new Vector2(296, 30);
+        fee.rectTransform.anchoredPosition = new Vector2(252, -754);
+        WarehouseWidgets.FitLine(fee, 14);
+        auto.GetComponent<RectTransform>().anchoredPosition = new Vector2(494, -730.5f);
+        var button = confirm.GetComponent<RectTransform>();
+        button.sizeDelta = new Vector2(256, 115);
+        button.anchoredPosition = new Vector2(695, -730.5f);
     }
 
     //切换到另一位学生时清除原选择和原学生的动效。
@@ -113,7 +131,7 @@ internal sealed class StudentLevelPanel : MonoBehaviour
     private void Reload()
     {
         dirty = false;
-        ShowBalance(ItemUtility.CreditBalance);
+        ShowBalance();
         StudentRosterUtility.SyncStudentRuntimeState(StudentRosterUtility.GetTracker(), student);
         selection.Bind(student);
         attributes = student != null && StudentIdentityUtility.TryGetStudentDef(student.DefName, out var def)
@@ -152,10 +170,10 @@ internal sealed class StudentLevelPanel : MonoBehaviour
     private void AutoSelect()
     {
         if (submitting || feedback?.Playing == true) return;
-        ShowBalance(ItemUtility.CreditBalance);
-        selection.Auto(silver);
+        ShowBalance();
+        selection.Auto();
         status = selection.Counts.Count == 0 && Enumerable.Range(0, books.Length).Any(i => selection.Room(i) > 0)
-            ? "黄票不足，无法自动投入报告书。" : "";
+            ? "信用点不足，无法自动投入报告书。" : "";
         Refresh();
         if (confirm.interactable) confirm.Select();
     }
@@ -171,7 +189,7 @@ internal sealed class StudentLevelPanel : MonoBehaviour
             var used = selection.Use(student, out from, out to, out status);
             if (!used.Any(success => success)) { Reload(); return; }
             SetConfirmAvailable(false);
-            ShowBalance(ItemUtility.CreditBalance);
+            ShowBalance();
             landed = false;
             bool gainedLevel = StudentExperience.Level(to) > StudentExperience.Level(from);
             reserveVoice = gainedLevel && student.StudentPawn?.Spawned != true &&
@@ -206,12 +224,6 @@ internal sealed class StudentLevelPanel : MonoBehaviour
             return;
         }
         if (dirty) Reload();
-        if (Time.unscaledTime >= checkSilverAt)
-        {
-            checkSilverAt = Time.unscaledTime + .5f;
-            int available = ItemUtility.CreditBalance;
-            if (silver != available) { ShowBalance(available); status = ""; Refresh(); }
-        }
     }
 
     //绿条显示未提交的经验；跨级时显示目标等级内的进度。
@@ -240,11 +252,11 @@ internal sealed class StudentLevelPanel : MonoBehaviour
         }
     }
 
-    //黄票旁显示实际余额，结算后立即更新。
-    private void ShowBalance(int available)
+    //显示仓库信用点，结算后立即更新。
+    private void ShowBalance()
     {
-        silver = available;
-        balance.text = available.ToString("N0");
+        creditBalance = WarehouseStock.Current.CreditBalance;
+        balance.text = creditBalance.ToString("N0");
     }
 
     //按钮状态同时控制底图颜色和空格提示。
@@ -258,24 +270,28 @@ internal sealed class StudentLevelPanel : MonoBehaviour
     private void Refresh()
     {
         bool anyRoom = false;
+        bool canAuto = false;
         for (int i = 0; i < books.Length; i++)
         {
             var report = selection.Reports[i];
             int selected = selection.Counts.GetValueOrDefault(report);
             books[i].interactable = selection.Room(i) > 0;
             anyRoom |= books[i].interactable;
+            if ((books[i].interactable || selected > 0) && ReportSelection.UnitCost(report) <= creditBalance)
+                canAuto = true;
             counts[i].text = selected.ToString();
             owned[i].text = "×" + (WarehouseStock.Current.Count(report) - selected);
             marked[i].SetActive(selected > 0);
             minus[i].SetActive(selected > 0);
         }
         bool ready = selection.Counts.Count > 0;
-        bool affordable = silver >= selection.Credits;
-        auto.interactable = (anyRoom || ready) && (silver > 0 || WarehouseStock.Current.FreeUpgradeSilver);
+        int cost = selection.Credits;
+        bool affordable = creditBalance >= cost;
+        auto.interactable = canAuto;
         SetConfirmAvailable(ready && affordable);
-        fee.text = $"本次消耗 {selection.Credits:N0}";
+        fee.text = $"消耗 {cost:N0} 信用点";
         hint.text = !string.IsNullOrEmpty(status) ? status : student == null ? "尚未招募这名学生" :
-            !affordable ? $"黄票不足，还差 {selection.Credits - silver:N0}" :
+            !affordable ? $"信用点不足，还差 {cost - creditBalance:N0}" :
             selection.Current >= StudentExperience.Limit ? "已达等级上限" : !anyRoom && !ready ? "没有可用的活动报告书" :
             ready ? $"本次经验  +{StudentExperience.Points(selection.Gain):N0} EXP" : "";
         hint.color = !affordable || !string.IsNullOrEmpty(status) ? new Color32(160, 68, 66, 255) : new Color32(64, 92, 108, 255);

@@ -1,4 +1,5 @@
 using System;
+using BANWlLib.mainUI.Audio;
 using RimUnity;
 using RimUnity.EventSystems;
 using RimUnity.UI;
@@ -29,6 +30,7 @@ internal sealed class ReportCardInput : MonoBehaviour, IPointerDownHandler, IPoi
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(card, e.position, e.pressEventCamera, out var point)) return;
         ((RectTransform)pulse.transform).anchoredPosition = point - card.rect.center;
         holding = Pick(1);
+        if (holding) BAUiClick.Play();
         repeatAt = Time.unscaledTime + .4f;
     }
 
@@ -42,7 +44,7 @@ internal sealed class ReportCardInput : MonoBehaviour, IPointerDownHandler, IPoi
     public void OnSubmit(BaseEventData e)
     {
         ((RectTransform)pulse.transform).anchoredPosition = Vector2.zero;
-        Pick(1);
+        if (Pick(1)) BAUiClick.Play();
     }
 
     //页面隐藏时停止旧学生的输入反馈。

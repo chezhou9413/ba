@@ -4,7 +4,6 @@ using System.Linq;
 using BANWlLib.mainUI.pojo;
 using BANWlLib.Tool;
 using BANWlLib.Warehouse;
-using newpro;
 
 namespace BANWlLib.StudentGrowth;
 
@@ -19,9 +18,11 @@ internal sealed class ReportSelection
     private readonly bool[] applicable = new bool[4];
     internal decimal Gain => Counts.Sum(p => p.Value * (decimal)p.Key.experience);
     internal decimal Target => Math.Min(StudentExperience.Limit, Current + Gain);
-    //每点投入经验的原价为七白银，自动选书与确认使用相同报价。
-    private static int Fee(decimal gain) => WarehouseStock.Current.UpgradeSilverCost(checked(7 * StudentExperience.Points(gain)));
-    internal int Credits => Fee(Gain);
+    internal int Credits => Counts.Sum(p => checked(p.Value * UnitCost(p.Key)));
+
+    //按整本计价，最后一本超出经验上限的部分不影响单价。
+    internal static int UnitCost(WarehouseItemDef report) =>
+        WarehouseStock.Current.UpgradeCreditCost(UpgradeCreditCostDef.Current.reportCosts[report]);
 
     //换人或库存变化后按实际持有量和等级上限重新约束选择。
     internal void Bind(StudentData student)
@@ -68,21 +69,22 @@ internal sealed class ReportSelection
     }
 
     //优先选整本可用的高级报告，再用最低面额补齐最后差额。
-    internal void Auto(int silver)
+    internal void Auto()
     {
         Counts.Clear();
+        int balance = WarehouseStock.Current.CreditBalance;
         for (int i = Reports.Length - 1; i >= 0; i--)
         {
             int whole = (int)((StudentExperience.Limit - Target) / (decimal)Reports[i].experience);
-            int price = Fee((decimal)Reports[i].experience);
-            if (price > 0) whole = Math.Min(whole, (silver - Credits) / price);
+            int price = UnitCost(Reports[i]);
+            if (price > 0) whole = Math.Min(whole, (balance - Credits) / price);
             Add(i, whole);
         }
         for (int i = 0; i < Reports.Length && Target < StudentExperience.Limit; i++)
-            if (silver - Credits >= Fee((decimal)Reports[i].experience) && Add(i, 1)) break;
+            if (balance - Credits >= UnitCost(Reports[i]) && Add(i, 1)) break;
     }
 
-    //确认时核对整组数量，仓库与地图白银一次结算，经验走原有的报告书使用逻辑。
+    //确认时核对整组数量，报告书和信用点一起结算。
     internal bool[] Use(StudentData student, out decimal before, out decimal after, out string message)
     {
         int[] requested = Reports.Select(r => Counts.GetValueOrDefault(r)).ToArray();
@@ -99,9 +101,11 @@ internal sealed class ReportSelection
             return used;
         }
         decimal gain = Gain;
-        if (!WarehouseStock.Current.TryExchange(Counts, null, () => WarehouseUse.ApplyReports(student, def, gain), Credits))
+        int cost = Credits;
+        var stock = WarehouseStock.Current;
+        if (!stock.TryExchange(Counts, null, () => WarehouseUse.ApplyReports(student, def, gain), cost))
         {
-            message = ItemUtility.CreditBalance < Credits ? "黄票不足。" : "报告书不足。";
+            message = stock.CreditBalance < cost ? "信用点不足。" : "报告书不足。";
             return used;
         }
         for (int i = 0; i < Reports.Length; i++) used[i] = requested[i] > 0;

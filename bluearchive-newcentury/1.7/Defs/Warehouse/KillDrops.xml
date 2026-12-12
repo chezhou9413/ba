@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 每个敌人单独结算，点数取自被击杀敌人的 PawnKindDef.combatPower。 -->
+  <BANWlLib.Warehouse.WarehouseKillDropsDef>
+    <defName>BANW_KillDrops</defName>
+    <drops>
+      <!-- 数量 = 四舍五入(曲线值 × 倍率) + 随机整数。省略曲线时直接使用点数。 -->
+      <li>
+        <item>BANW_Credits</item>
+        <chance>1</chance>
+        <ratio>50</ratio>
+        <randomRange>0~0</randomRange>
+      </li>
+      <li>
+        <item>QinghuiStone</item>
+        <chance>0.35</chance>
+        <curve>
+          <points>
+            <li>(0, 0)</li>
+            <li>(100, 100)</li>
+            <li>(300, 180)</li>
+          </points>
+        </curve>
+        <ratio>0.5</ratio>
+        <randomRange>1~9</randomRange>
+      </li>
+    </drops>
+    <!-- 普通非敌对生物沿用原来的青辉石概率与数量，不叠加敌人奖励。 -->
+    <nonHostileCreature>
+      <item>QinghuiStone</item>
+      <chance>0.35</chance>
+      <ratio>0</ratio>
+      <randomRange>1~99</randomRange>
+    </nonHostileCreature>
+  </BANWlLib.Warehouse.WarehouseKillDropsDef>
+</Defs>

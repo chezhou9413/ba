@@ -33,10 +33,9 @@ public class StudentInfoType : MonoBehaviour
         studentBio = bio;
         foreach (Tab tab in AllTabs)
         {
-            var button = transform.Find(tab.ToString()).GetComponent<Button>();
+            var button = EquipmentView.Button(transform, tab.ToString(), () => Select(tab));
             buttons[(int)tab] = button;
             labels[(int)tab] = button.transform.Find("Caption").GetComponent<Text>();
-            button.onClick.AddListener(() => Select(tab));
         }
         BindStudent(null);
     }

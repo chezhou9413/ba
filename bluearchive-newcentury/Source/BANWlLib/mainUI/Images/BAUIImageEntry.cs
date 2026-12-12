@@ -1,6 +1,7 @@
 using Engine = RimUnity;
 using AssetBundle = BANWlLib.RimUnityMigration.BAUiAssets;
 using RimUnity;
+using System.Collections.Generic;
 
 namespace BANWlLib.mainUI.Images
 {
@@ -14,6 +15,7 @@ namespace BANWlLib.mainUI.Images
         internal bool Borrowed;
         internal bool Transient;
         internal int References;
+        internal LinkedListNode<BAUIImageEntry> IdleNode;
         internal float LastUse;
         internal long Bytes;
     }

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <BANWlLib.StudentGrowth.UpgradeCreditCostDef>
+    <defName>BANW_UpgradeCreditCosts</defName>
+    <!-- 初级、中级、高级、特级报告书每本消耗的信用点。 -->
+    <reportCosts>
+      <li><key>BANW_Huodongbaogao_A</key><value>350</value></li>
+      <li><key>BANW_Huodongbaogao_B</key><value>3500</value></li>
+      <li><key>BANW_Huodongbaogao_C</key><value>14000</value></li>
+      <li><key>BANW_Huodongbaogao_D</key><value>70000</value></li>
+    </reportCosts>
+    <!-- key 是目标阶数，value 是从上一阶升到该阶的信用点费用。跨阶和多件升级逐笔相加。 -->
+    <equipmentCosts>
+      <li><key>2</key><value>10388</value></li>
+      <li><key>3</key><value>31824</value></li>
+      <li><key>4</key><value>74304</value></li>
+      <li><key>5</key><value>119304</value></li>
+      <li><key>6</key><value>169204</value></li>
+      <li><key>7</key><value>224564</value></li>
+      <li><key>8</key><value>285924</value></li>
+      <li><key>9</key><value>353844</value></li>
+      <li><key>10</key><value>428864</value></li>
+    </equipmentCosts>
+  </BANWlLib.StudentGrowth.UpgradeCreditCostDef>
+</Defs>

@@ -59,11 +59,10 @@
 					<count>450</count>
 					<allowRoofed>True</allowRoofed>
 				</li>
-				<li Class="ScenPart_ScatterThingsNearPlayerStart">
-					<def>ScatterThingsNearPlayerStart</def>
-					<thingDef>QinghuiStone</thingDef>
+				<li Class="BANWlLib.Warehouse.ScenPart_WarehouseStock">
+					<def>BANW_WarehouseStock</def>
+					<item>QinghuiStone</item>
 					<count>3600</count>
-					<allowRoofed>True</allowRoofed>
 				</li>
 				<li Class="BANWlLib.Warehouse.ScenPart_WarehouseStock">
 					<def>BANW_WarehouseStock</def>
@@ -182,4 +181,4 @@
 			</parts>
 		</scenario>
 	</ScenarioDef>
-</Defs> 
+</Defs>

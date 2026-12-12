@@ -3,6 +3,7 @@ using AssetBundle = BANWlLib.RimUnityMigration.BAUiAssets;
 using BANWlLib.BANWGamecomp;
 using BANWlLib.DamageFontSystem.Setting;
 using BANWlLib.uicreater.tool;
+using BANWlLib.Warehouse;
 using RimUnity.Tweening;
 using MyCoolMusicMod.MyCoolMusicMod;
 using newpro;
@@ -30,11 +31,10 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
         public GameObject Clip1;
         public VideoPlayer videoPlayer;
 
-        // 双击ESC跳过相关
-        private float lastEscTime = -1f;
-        private float doubleClickThreshold = 0.3f;
-        private bool videoSkipped = false;
-        private Tween delayedCallTween;
+        //开场计时和双击跳过使用同一个界面时钟。
+        private float lastSkipTime = -1f;
+        private float introEndsAt;
+        private bool introFinished;
         private Sequence flashSequence;
         private Sequence resultTransitionSequence;
 
@@ -75,8 +75,9 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
             showEnd.interactable = false;
             Clip1 = transform.Find("Clip1").gameObject;
             videoPlayer = Clip1.GetComponent<VideoPlayer>();
+            videoPlayer.playOnAwake = false;
+            videoPlayer.errorReceived += OnVideoError;
             CacheChildReferences();
-            PreloadSprites();
             drawCost = tenGacha ? 1200 : 120;
             tryAgainButton = Clip55.transform.Find("TryAgainButtom").GetComponent<Button>();
             //结果页尚未激活，扣费前也要取得并确认按钮的文字控件。
@@ -115,17 +116,18 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
             {
                 Gamecomp_gakaAction gamecomp = Current.Game.GetComponent<Gamecomp_gakaAction>();
                 transform.Find("Clip55/poit/poit_cont").GetComponent<Engine.UI.Text>().text = gamecomp.gacaPoit.ToString();
-                int current = ItemUtility.GetTotalItemCount("QinghuiStone");
+                int current = WarehouseStock.Current.StoneBalance;
                 bool canAfford = (Prefs.DevMode && DebugSettings.godMode) || current >= drawCost;
                 tryAgainButton.interactable = canAfford;
                 if (!canAfford)
                 {
-                    tryAgainText.text = $"青辉石不足 ({current}/{drawCost})";
+                    tryAgainText.text = $"青辉石不足 ({current:N0}/{drawCost:N0})";
                     tryAgainText.color = Color.gray;
                 }
-                PrewarmGameObjects();
-                delayedCallTween = DOVirtual.DelayedCall(6f, OnVideoEnd)
-                    .SetLink(gameObject, LinkBehaviour.KillOnDisable);
+                //过场和结果页覆盖卡池预览，暂停底层播放直到最后一次展示结束。
+                GakaMapData.preview.Pause();
+                introEndsAt = Time.unscaledTime + 6f;
+                videoPlayer.Play();
             }
             catch (System.Exception error)
             {
@@ -150,7 +152,8 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
             {
                 redShow = Clip35.transform.Find("Red_Show")?.gameObject;
                 blueShow = Clip35.transform.Find("Blue_Shou")?.gameObject;
-                clip45Image = Clip35.transform.Find("Clip45")?.GetComponent<Image>();
+                clip45Image = Clip35.transform.Find("Clip45")?.GetComponent<Image>()
+                    ?? throw new System.InvalidOperationException("抽卡预制体缺少结果转场图像 Clip35/Clip45。");
                 danTransform = Clip35.transform.Find("dan");
                 tenContentTransform = Clip35.transform.Find("ten/Content");
             }
@@ -162,98 +165,47 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
             }
         }
 
-        //预热可选粒子时尊重特效设置，关闭时不短暂激活粒子。
-        private void PrewarmGameObjects()
+        //双击鼠标左键或连按两次 Esc 只跳过开场，签名、翻牌和结果页不响应 Esc。
+        private void Update()
         {
-            if (!DamageFontMod.settings.enableBurstParticle) return;
+            if (introFinished) return;
+            if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(global::UnityEngine.KeyCode.Escape)) RequestSkip();
+            if (Time.unscaledTime < introEndsAt) return;
+            introFinished = true;
+            FadeToWhite(Flash2, 2f).OnComplete(() => StartCoroutine(RunStage(ActivateClip2AndSetup())));
+        }
 
-            // 先预热 clip2 整体（最重的对象，包含 Canvas、所有子物体）
-            // 无论当前 activeSelf 状态，都强制走一遍激活流程
-            if (clip2 != null)
-            {
-                bool wasActive = clip2.activeSelf;
-                clip2.SetActive(true);
-                if (!wasActive) clip2.SetActive(false);
-            }
+        //只提前开场结束时间，跳过后继续走正常转场和结果展示。
+        private void RequestSkip()
+        {
+            float now = Time.unscaledTime;
+            if (now - lastSkipTime <= .3f) introEndsAt = now;
+            lastSkipTime = now;
+        }
 
-            if (Clip35 != null)
-            {
-                bool wasActive = Clip35.activeSelf;
-                Clip35.SetActive(true);
-                if (!wasActive) Clip35.SetActive(false);
-            }
+        //视频解码失败时仍展示已结算的卡片。
+        private void OnVideoError(VideoPlayer source, string message)
+        {
+            Log.Warning($"[抽卡UI] 开场视频播放失败，继续展示本次招募结果。{message}");
+            introEndsAt = Time.unscaledTime;
+        }
 
-            //预热子对象（粒子、卡背标记等）。
-            GameObject[] toPrewarm = new GameObject[]
+        //协程跨帧后已离开启动时的异常处理，创建卡面失败也要释放返回锁。
+        private IEnumerator RunStage(IEnumerator stage)
+        {
+            while (true)
             {
-                redStart, blueStart, redLoop, blueLoop,
-                redShan, blueShan, cardTree, cardOne,
-                redShow, blueShow
-            };
-
-            foreach (var go in toPrewarm)
-            {
-                if (go != null)
+                try
                 {
-                    bool wasActive = go.activeSelf;
-                    go.SetActive(true);
-                    if (!wasActive) go.SetActive(false);
+                    if (!stage.MoveNext()) yield break;
                 }
-            }
-        }
-
-        //确认卡背纹理可以读取。
-        private void PreloadSprites()
-        {
-            if (GakaMapData.cardZheng != null && GakaMapData.cardZheng.texture != null)
-            {
-                var _ = GakaMapData.cardZheng.texture.width;
-            }
-            if (GakaMapData.cardFan != null && GakaMapData.cardFan.texture != null)
-            {
-                var _ = GakaMapData.cardFan.texture.width;
-            }
-        }
-
-        //双击鼠标或 ESC 跳过开场视频。
-        void Update()
-        {
-            if (!videoSkipped && (Input.GetKeyDown(KeyCode.Escape) || Input.GetMouseButtonDown(0)))
-            {
-                float currentTime = Time.time;
-                if (currentTime - lastEscTime <= doubleClickThreshold)
+                catch (System.Exception error)
                 {
-                    SkipVideo();
+                    Gakalord.AbortPresentation(this, error);
+                    yield break;
                 }
-                lastEscTime = currentTime;
+                yield return stage.Current;
             }
-        }
-
-        //跳过开场计时后沿用正常换景流程。
-        private void SkipVideo()
-        {
-            if (videoSkipped) return;
-            videoSkipped = true;
-
-            if (delayedCallTween != null && delayedCallTween.IsActive())
-            {
-                delayedCallTween.Kill();
-            }
-
-            // 把视频跳转到末尾
-            if (videoPlayer != null)
-            {
-                videoPlayer.time = 6.0;
-            }
-
-            OnVideoEnd();
-        }
-
-        //白幕完全遮住画面后再切换，使用同一动画时钟决定交接点。
-        private void OnVideoEnd()
-        {
-            videoSkipped = true;
-            FadeToWhite(Flash2, 2f).OnComplete(() => StartCoroutine(ActivateClip2AndSetup()));
         }
 
         //分帧激活卡片场景，闪光覆盖完成后释放开场视频。
@@ -268,11 +220,11 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
 
             yield return null; //等待下一幕完成首帧布局。
 
-            videoPlayer.Stop();
+            //隐藏视频节点时播放器会自行结束解码。
             Clip1.SetActive(false);
             FadeOutFlash(Flash2, 1f);
 
-            // 第2帧：激活循环粒子
+            //下一帧再激活循环粒子。
             if (DamageFontMod.settings.enableBurstParticle)
             {
                 if (GakaMapData.isP3)
@@ -305,10 +257,6 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
                     if (cardOne != null) cardOne.SetActive(true);
                 }
             }).SetLink(gameObject, LinkBehaviour.KillOnDisable);
-            DOVirtual.DelayedCall(0.7f, () =>
-            {
-                showEnd.interactable = true;
-            }).SetLink(gameObject, LinkBehaviour.KillOnDisable);
             showEnd.onClick.AddListener(() =>
             {
                 if (DamageFontMod.settings.enableBurstParticle)
@@ -330,7 +278,7 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
                 Vector3 scaleSmall = Vector3.one * 0.8f;
                 Vector3 scaleBig = scaleSmall * 3f;
                 float flipSpeed = 0.7f;
-                Sequence cardSeq = DOTween.Sequence().SetLink(gameObject, LinkBehaviour.KillOnDisable);
+                Sequence cardSeq = PresentationSequence();
                 cardSeq.Append(Card.transform.DOScale(scaleSmall, 0.4f).SetEase(Ease.OutQuad));
                 cardSeq.Join(Card.transform.DOLocalRotate(new Vector3(0, 0, 0), 0.4f).SetEase(Ease.OutQuad));
                 cardSeq.Append(Card.transform.DOLocalRotate(new Vector3(0, 90, 0), flipSpeed).SetEase(Ease.Linear));
@@ -351,7 +299,7 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
                     Clip35.SetActive(true);
                     clip2.SetActive(false);
                     //只让底板承接白幕，退场后才启动可见动画。
-                    FadeOutFlash(Flash2, 0.15f, BeginCardReveal);
+                    FadeOutFlash(Flash2, 0.15f, () => StartCoroutine(RunStage(RevealCards())));
                 });
             });
             DOVirtual.DelayedCall(0.5f, () =>
@@ -359,7 +307,7 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
                 Card.gameObject.SetActive(true);
                 showEnd.gameObject.SetActive(true);
                 float animDuration = 0.5f;
-                Sequence cardSeq = DOTween.Sequence().SetLink(gameObject, LinkBehaviour.KillOnDisable);
+                Sequence cardSeq = PresentationSequence();
                 cardSeq.Append(Card.transform.DOScale(Vector3.one, animDuration).SetEase(Ease.OutBack));
                 cardSeq.Join(Card.transform.DOLocalRotate(new Vector3(0, 0, 0), animDuration).SetEase(Ease.OutQuad));
                 cardSeq.Append(Card.transform.DOLocalRotate(new Vector3(30, 0, 0), animDuration).SetEase(Ease.OutQuad));
@@ -372,10 +320,16 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
                     if (cardOne != null) cardOne.SetActive(true);
                 }
             }).SetLink(gameObject, LinkBehaviour.KillOnDisable);
+            //先显示签名页再开放操作，卡顿跨过两个时点时键盘也能选中按钮。
+            DOVirtual.DelayedCall(0.7f, () =>
+            {
+                showEnd.interactable = true;
+                showEnd.Select();
+            }).SetLink(gameObject, LinkBehaviour.KillOnDisable);
         }
 
-        //白幕消失后再启动粒子和卡片入场，展示时长从实际可见时开始计算。
-        private void BeginCardReveal()
+        //单抽和十连共用一次展示流程，所有结果就绪后才切换页面。
+        private IEnumerator RevealCards()
         {
             if (DamageFontMod.settings.enableBurstParticle)
             {
@@ -388,53 +342,27 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
                     if (blueShow != null) blueShow.SetActive(true);
                 }
             }
-            if (!GakaMapData.tenGacha)
-            {
-                GameObject gameObject = Instantiate(GakaMapData.showGaList);
-                gameObject.transform.SetParent(danTransform, false);
-                MonoComp_CardshowList cardShow = gameObject.AddComponent<MonoComp_CardshowList>();
-                cardShow.gacaData = GakaMapData.gacaDatas[0];
-                GameObject result = Instantiate(GakaMapData.ResultList);
-                result.transform.SetParent(danTransform55, false);
-                MonoComp_ResultListShow resultShow = result.AddComponent<MonoComp_ResultListShow>();
-                resultShow.gacaData = GakaMapData.gacaDatas[0];
-                StartCoroutine(showResult());
-            }
-            else
-            {
-                StartCoroutine(CreateCardsWithDelay());
-            }
-        }
-
-        //十连卡片按原有间隔入场，结果卡片分帧创建。
-        IEnumerator CreateCardsWithDelay()
-        {
+            bool ten = GakaMapData.tenGacha;
+            Transform cards = ten ? tenContentTransform : danTransform;
+            Transform results = ten ? tenResContentTransform : danTransform55;
             foreach (gacaData data in GakaMapData.gacaDatas)
             {
-                GameObject newCard = Instantiate(GakaMapData.showGaList);
-                newCard.transform.SetParent(tenContentTransform, false);
-                MonoComp_CardshowList monoComp = newCard.AddComponent<MonoComp_CardshowList>();
-                monoComp.gacaData = data;
-                monoComp.TargetSize = 1.2f;
-                monoComp.initSize = 4;
-                monoComp.offset = Vector2.zero;
-
-                yield return null; // 分帧：卡片和结果分开实例化
-
-                GameObject resObj = Instantiate(GakaMapData.ResultList);
-                resObj.transform.SetParent(tenResContentTransform, false);
-                MonoComp_ResultListShow monoComp_ResultListShow = resObj.AddComponent<MonoComp_ResultListShow>();
-                monoComp_ResultListShow.gacaData = data;
-                yield return new WaitForSeconds(0.1f);
+                var card = Instantiate(GakaMapData.showGaList, cards, false).AddComponent<MonoComp_CardshowList>();
+                card.gacaData = data;
+                if (ten)
+                {
+                    card.TargetSize = 1.2f;
+                    card.initSize = 4;
+                    card.offset = Vector2.zero;
+                    yield return null;
+                }
+                var result = Instantiate(GakaMapData.ResultList, results, false).AddComponent<MonoComp_ResultListShow>();
+                result.gacaData = data;
+                if (ten) yield return new WaitForSecondsRealtime(0.1f);
             }
-            //十张卡全部就绪后才开始退场，低帧率不能提前销毁仍在填充的容器。
-            StartCoroutine(showResult());
-        }
 
-        //结果页在白幕峰值切入，黑色淡出层独立于即将销毁的上一幕。
-        IEnumerator showResult()
-        {
-            yield return new WaitForSeconds(1f);
+            //将淡出层移出即将销毁的卡面容器。
+            yield return new WaitForSecondsRealtime(1f);
             clip45Image.transform.SetParent(transform, false);
             PlayWhiteInBlackOut(clip45Image, 0.5f, 0.4f, () =>
             {
@@ -443,12 +371,16 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
             });
         }
 
+        //过场沿用视频和延迟回调的实时时钟，暂停游戏时也能完成换景。
+        private Sequence PresentationSequence() =>
+            DOTween.Sequence().SetUpdate(true).SetLink(gameObject, LinkBehaviour.KillOnDisable);
+
         //替换根序列并保留当前透明度，让连续白幕从上一段自然接续。
         private Sequence FadeToWhite(Image image, float duration)
         {
             flashSequence?.Kill();
             image.gameObject.SetActive(true);
-            flashSequence = DOTween.Sequence().SetLink(gameObject, LinkBehaviour.KillOnDisable);
+            flashSequence = PresentationSequence();
             flashSequence.Append(image.DOFade(1f, duration).SetEase(Ease.OutQuad));
             return flashSequence;
         }
@@ -457,7 +389,7 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
         private void FadeOutFlash(Image image, float duration, System.Action onRevealed = null)
         {
             flashSequence?.Kill();
-            flashSequence = DOTween.Sequence().SetLink(gameObject, LinkBehaviour.KillOnDisable);
+            flashSequence = PresentationSequence();
             flashSequence.Append(image.DOFade(0f, duration).SetEase(Ease.InQuad));
             flashSequence.OnComplete(() =>
             {
@@ -469,7 +401,6 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
         //在白幕完全遮挡时交接页面，再以独立黑幕淡出。
         public void PlayWhiteInBlackOut(Image image, float fadeInDuration, float fadeOutDuration, System.Action switchScene)
         {
-            if (image == null) return;
             resultTransitionSequence?.Kill();
 
             Color tempColor = Color.white;
@@ -478,7 +409,7 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
 
             image.gameObject.SetActive(true);
 
-            Sequence seq = DOTween.Sequence().SetLink(gameObject, LinkBehaviour.KillOnDisable);
+            Sequence seq = PresentationSequence();
             resultTransitionSequence = seq;
 
             seq.Append(image.DOFade(1f, fadeInDuration).SetEase(Ease.OutQuad));
@@ -497,10 +428,10 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
                });
         }
 
-        //界面关闭时取消仍持有该界面的白幕序列和开场计时。
+        //界面关闭时解除视频回调并取消仍持有该界面的白幕序列。
         private void OnDestroy()
         {
-            delayedCallTween?.Kill();
+            if (videoPlayer != null) videoPlayer.errorReceived -= OnVideoError;
             flashSequence?.Kill();
             resultTransitionSequence?.Kill();
             if (GakaMapData.activeAnimation == this)
@@ -508,6 +439,10 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
                 GakaMapData.activeAnimation = null;
                 UiMapData.isLocKBack = false;
             }
+            //连续抽卡时旧实例也会销毁，只在返回仍然打开的招募页时恢复预览。
+            var preview = GakaMapData.preview;
+            if (GakaMapData.activeAnimation == null && preview != null && preview.isActiveAndEnabled && preview.isPaused)
+                preview.Play();
         }
 
         //设置初始透明度，不启动补间。

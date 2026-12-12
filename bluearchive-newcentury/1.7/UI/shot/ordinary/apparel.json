@@ -1,6 +1,6 @@
 [
     {
-        "CurrencyDefName": "Silver",
+        "CurrencyDefName": "BANW_Credits",
         "CurrencyAmount": 7,
         "CurrencyImage": "Stone/XYDS",
         "ProductAmount": 1,
@@ -11,7 +11,7 @@
         "ProductQuality": "low"
     },
     {
-        "CurrencyDefName": "Silver",
+        "CurrencyDefName": "BANW_Credits",
         "CurrencyAmount": 70,
         "CurrencyImage": "Stone/XYDS",
         "ProductAmount": 1,
@@ -22,7 +22,7 @@
         "ProductQuality": "medium"
     },
      {
-        "CurrencyDefName": "Silver",
+        "CurrencyDefName": "BANW_Credits",
         "CurrencyAmount": 300,
         "CurrencyImage": "Stone/XYDS",
         "ProductAmount": 1,
@@ -33,7 +33,7 @@
         "ProductQuality": "high"
     },
      {
-        "CurrencyDefName": "Silver",
+        "CurrencyDefName": "BANW_Credits",
         "CurrencyAmount": 1500,
         "CurrencyImage": "Stone/XYDS",
         "ProductAmount": 1,

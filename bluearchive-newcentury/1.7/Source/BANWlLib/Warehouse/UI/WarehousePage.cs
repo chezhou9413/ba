@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using BANWlLib.mainUI.Audio;
 using BANWlLib.mainUI.Images;
 using BANWlLib.mainUI.MonoComp;
 using BANWlLib.StudentEquipment;
@@ -24,6 +25,7 @@ internal sealed class WarehousePage : MonoBehaviour
     private bool reversed, dirty;
     private WarehouseItemDef selected;
     private Image largeFrame, largeIcon;
+    private RectTransform amountBox;
     private Text title, category, description, owned, useLabel, filterLabel, notice, empty;
     private Text upgradeTargets, blueprintAmounts;
     private Button use;
@@ -38,7 +40,7 @@ internal sealed class WarehousePage : MonoBehaviour
         var entry = slot.GetComponent<Button>();
         entry.interactable = true;
         WarehousePage page = null;
-        entry.onClick.AddListener(() =>
+        BAUiClick.Bind(entry, () =>
         {
             if (page == null)
             {
@@ -121,7 +123,7 @@ internal sealed class WarehousePage : MonoBehaviour
         designList.SetActive(false);
         var footer = Box(left, "道具操作", 0, -184, DetailsWidth, 184, Vector2.zero);
         notice = Label(footer, "", 40, 0, 610, 56, 25, TextAnchor.MiddleLeft, style: FontStyle.Normal);
-        var amountBox = Box(footer, "持有", 24, 79, 350, 72);
+        amountBox = Box(footer, "持有", 24, 79, 350, 72);
         QuantitySkin(Paint(amountBox, Color.white));
         Label(amountBox, "持有数量", 19, 0, 145, 72, 27, TextAnchor.MiddleLeft, Color.white);
         owned = Label(amountBox, "", 163, 0, 163, 72, 36, TextAnchor.MiddleRight, Color.white);
@@ -263,7 +265,7 @@ internal sealed class WarehousePage : MonoBehaviour
         largeFrame.gameObject.SetActive(selected != null);
         title.text = selected?.LabelCap.ToString() ?? "未选择道具";
         category.text = selected == null ? "" : WarehouseItemDef.CategoryLabel(selected.category);
-        owned.text = selected == null ? "0" : stock.Count(selected).ToString();
+        owned.text = selected == null ? "0" : QuantityText(selected, stock.Count(selected));
         use.interactable = UpdateUseHint();
         useLabel.text = selected?.category == WarehouseCategory.Equipment ? "取出一件" : use.interactable ? "前往使用" : "不可使用";
     }
@@ -280,6 +282,13 @@ internal sealed class WarehousePage : MonoBehaviour
         bool design = selected?.category == WarehouseCategory.Design;
         designList.SetActive(design);
         description.gameObject.SetActive(!design);
+        //货币自动扣除，把禁用按钮占用的空间留给完整余额。
+        bool currency = selected?.category == WarehouseCategory.Currency;
+        use.gameObject.SetActive(!currency);
+        amountBox.sizeDelta = new Vector2(currency ? 640 : 350, 72);
+        owned.rectTransform.sizeDelta = new Vector2(currency ? 453 : 163, 72);
+        owned.fontSize = currency ? 50 : 36;
+        FitLine(owned, 20);
         if (!design) return;
         var upgrades = EquipmentUpgradeCost.TargetsUsing(selected).ToList();
         upgradeTargets.text = string.Join("\n", upgrades.Select(u => u.target.LabelCap.ToString()));
@@ -297,7 +306,11 @@ internal sealed class WarehousePage : MonoBehaviour
             notice.text = hint;
             return targets.Count > 0;
         }
-        if (selected.category == WarehouseCategory.Currency)
+        if (selected == WarehouseItemDef.Credits)
+            notice.text = "学生升级、装备升阶和商店购物时自动扣除信用点。";
+        else if (selected == WarehouseItemDef.Stones)
+            notice.text = "招募学生时自动扣除青辉石，单抽消耗 120，十连消耗 1,200。";
+        else if (selected.category == WarehouseCategory.Currency)
             notice.text = "可用于商店兑换和建造基沃托斯制作台。";
         else if (selected.category == WarehouseCategory.Equipment)
         {

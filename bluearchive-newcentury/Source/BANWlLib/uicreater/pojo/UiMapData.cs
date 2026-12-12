@@ -42,7 +42,7 @@ namespace newpro
         public static GameObject costUI;
         public static AssetBundle bundle;
         public static Engine.UI.Text qinghuishitext1;
-        public static Engine.UI.Text huangpiaotext1;
+        public static Engine.UI.Text creditBalanceText;
         public static bool isOpenShop = false;
         public static VideoClip xiaokongvideoA;
         public static List<VideoClip> xiaokongvideoB = new List<VideoClip>();
@@ -53,9 +53,6 @@ namespace newpro
         public static string modRootPath;
         public static GameObject shop;
         public static GameObject shotpet;
-        public static List<GameObject> ordinaryOBJ = new List<GameObject>();
-        public static List<GameObject> Fragment1OBJ = new List<GameObject>();
-        public static List<GameObject> Fragment2OBJ = new List<GameObject>();
         public static Engine.UI.Text dsptext;
         public static GameObject buyParticle;
         public static Camera uiCamera;
@@ -111,13 +108,11 @@ namespace newpro
             openUIBUTT = null;
             isOpenGacha = false;
             jingcuixianshi = null;
+            creditBalanceText = null;
             uiCamera = null;
             buyParticle = null;
             dsptext = null;
             shotpet = null;
-            ordinaryOBJ.Clear();
-            Fragment1OBJ.Clear();
-            Fragment2OBJ.Clear();
             modRootPath = null;
             isOpenShop = false;
             showUI = null;

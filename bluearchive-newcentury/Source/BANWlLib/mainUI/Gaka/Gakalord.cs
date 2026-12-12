@@ -35,8 +35,11 @@ namespace BANWlLib.mainUI.Gaka
                 GakaMapData.gamecomp_GakaAction = Current.Game.GetComponent<Gamecomp_gakaAction>();
             }
             Transform contentTrans = GakaMapData.GakaUIPet.transform.Find("MainBack/cardHead/Viewport/Content");
+            GakaMapData.preview = GakaMapData.GakaUIPet.transform.Find("MainBack/vid").GetComponent<VideoPlayer>();
+            GakaMapData.preview.playOnAwake = false;
             GakaMapData.GakaUIPet.transform.Find("MainBack/box/Poit").gameObject.AddComponent<MonoComp_updataPoit>();
             GakaMapData.Content = contentTrans.gameObject;
+            GakaMapData.displayedHeads.Clear();
             GakaMapData.GachaPofab = bundle.LoadAsset<GameObject>("Assets/Scenes/Resources/GakaObj/GakaHead.prefab");
             GakaMapData.ShotMaskBack = bundle.LoadAsset<GameObject>("Assets/Scenes/Resources/GakaObj/ShotMaskBack.prefab");
             GakaMapData.GakaShotList = bundle.LoadAsset<GameObject>("Assets/Scenes/Resources/GakaObj/GakaShotList.prefab");
@@ -239,49 +242,38 @@ namespace BANWlLib.mainUI.Gaka
             SwitchGacha(GakaMapData.selectGachaDef);
         }
 
-        //为可选卡池创建选择按钮。
+        //固定池排在前面，只有卡池或显示顺序变化时才重建按钮。
         public static void creategakaHead()
         {
-            GakaMapData.GachaType.Clear();
-            Transform parentTrans = GakaMapData.Content.transform;
-
-            // 清空旧的子物体
-            for (int i = parentTrans.childCount - 1; i >= 0; i--)
-            {
-                Object.Destroy(parentTrans.GetChild(i).gameObject);
-            }
-
             var gameComp = GakaMapData.gamecomp_GakaAction;
-            var fixedPool = gameComp.gachaSetting?.FixedPool ?? new List<Gacha>();
-            var displayPool = gameComp.CurrentDisplayPool ?? new List<Gacha>();
+            var pools = new List<Gacha>();
+            if (gameComp.gachaSetting?.FixedPool != null) pools.AddRange(gameComp.gachaSetting.FixedPool);
+            if (gameComp.CurrentDisplayPool != null)
+                foreach (Gacha gacha in gameComp.CurrentDisplayPool)
+                    if (!pools.Contains(gacha)) pools.Add(gacha);
 
-            //先显示固定卡池。
-            foreach (Gacha gacha in fixedPool)
+            if (GakaMapData.displayedHeads.SequenceEqual(pools)) return;
+            Transform parent = GakaMapData.Content.transform;
+            for (int i = parent.childCount - 1; i >= 0; i--)
+                Object.Destroy(parent.GetChild(i).gameObject);
+            GakaMapData.displayedHeads.Clear();
+            foreach (Gacha gacha in pools)
             {
                 CreateGachaButton(gacha);
-            }
-
-            //再显示未包含在固定池中的随机卡池。
-            foreach (Gacha gacha in displayPool)
-            {
-                if (!fixedPool.Contains(gacha))
-                {
-                    CreateGachaButton(gacha);
-                }
+                GakaMapData.displayedHeads.Add(gacha);
             }
         }
 
         //创建卡池选择按钮，图片随按钮可见状态加载。
         private static void CreateGachaButton(Gacha gacha)
         {
-            GameObject gakaHead = GameObject.Instantiate(GakaMapData.GachaPofab);
+            GameObject gakaHead = GameObject.Instantiate(GakaMapData.GachaPofab, GakaMapData.Content.transform, false);
             imgcvT2d.SetImage(gakaHead.GetComponent<Image>(), imgcvT2d.getRimWorldImgPath(gacha.gachaTexPath));
             gakaHead.GetComponent<Button>().onClick.AddListener(delegate
             {
-                GakaMapData.selectGachaDef = gacha;
-                SwitchGacha(gacha);
+                if (GakaMapData.selectGachaDef != gacha) SwitchGacha(gacha);
+                else SettingGakaTextForRandPool(gacha);
             });
-            gakaHead.transform.SetParent(GakaMapData.Content.transform, false);
         }
 
         //切换当前卡池并更新展示内容。
@@ -292,12 +284,11 @@ namespace BANWlLib.mainUI.Gaka
             GakaMapData.selectGachaDef = gacha;
             string path = "\\Common\\Textures\\";
             string fpath = (UiMapData.modRootPath + path + gacha.gachaVidPath).Replace("/", "\\");
-            VideoPlayer videoPlayer = GakaMapData.GakaUIPet.transform.Find("MainBack/vid").GetComponent<VideoPlayer>();
-            PlayLocalVideo(videoPlayer, fpath);
+            PlayLocalVideo(GakaMapData.preview, fpath);
             SettingGakaTextForRandPool(gacha);
             MonoComp_updataPoit.instance?.RefreshShopList();
         }
-        //准备并播放指定路径的抽卡视频。
+        //播放器会自行准备媒体，只有切换文件时才重设来源并释放旧解码会话。
         public static void PlayLocalVideo(VideoPlayer videoPlayer, string videoPath)
         {
             if (videoPlayer == null || string.IsNullOrEmpty(videoPath)) return;
@@ -306,20 +297,11 @@ namespace BANWlLib.mainUI.Gaka
                 Log.Error("[VideoPlayer] 路径不存在: " + videoPath);
                 return;
             }
-            videoPlayer.Stop();
-            videoPlayer.prepareCompleted -= OnVideoPrepared;
-            videoPlayer.source = VideoSource.Url;
-            videoPlayer.url = videoPath;
+            if (videoPlayer.source != VideoSource.Url || videoPlayer.url != videoPath)
+                videoPlayer.url = videoPath;
+            else if (videoPlayer.isPlaying) return;
             videoPlayer.isLooping = true;
-            videoPlayer.prepareCompleted += OnVideoPrepared;
-            videoPlayer.Prepare();
-        }
-
-        //在视频准备完成后开始播放。
-        private static void OnVideoPrepared(VideoPlayer source)
-        {
-            source.prepareCompleted -= OnVideoPrepared;
-            source.Play();
+            videoPlayer.Play();
         }
 
         //根据卡池类型设置抽取信息文字。

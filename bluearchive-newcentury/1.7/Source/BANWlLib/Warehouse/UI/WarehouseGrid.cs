@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using BANWlLib.mainUI.Audio;
 using BANWlLib.mainUI.Images;
 using newpro;
 using RimUnity;
@@ -81,7 +82,7 @@ internal sealed class WarehouseGrid
         cell.count = face.Find("Quantity").GetComponent<Text>();
         cell.caption = face.Find("Nameplate/ItemName").GetComponent<Text>();
         cell.marker = cell.rect.Find("SelectionFrame").GetComponent<Image>();
-        instance.GetComponent<Button>().onClick.AddListener(() => select(cell.item));
+        BAUiClick.Bind(instance.GetComponent<Button>(), () => select(cell.item));
         return cell;
     }
 
@@ -197,10 +198,12 @@ internal sealed class WarehouseGrid
                 if (c == hovered) BeginHover(c);
                 SetName(c.caption, item);
                 SetItemFrame(c.frame, item);
+                //长余额可利用物品框内侧留白，复用为普通材料时恢复原边距。
+                c.count.margin = item.category == WarehouseCategory.Currency ? new Vector4(-17, -6, -8, 0) : Vector4.zero;
                 BAUIImageCache.SetPooledImage(c.icon, item.iconPath);
             }
             c.rect.gameObject.SetActive(true);
-            c.count.text = "x" + stock.Count(item);
+            c.count.text = "x" + QuantityText(item, stock.Count(item));
             c.marker.enabled = item == selected;
         }
         if (hovered != null && tooltip.Visible) tooltip.UpdateCount(hovered.item, stock.Count(hovered.item));

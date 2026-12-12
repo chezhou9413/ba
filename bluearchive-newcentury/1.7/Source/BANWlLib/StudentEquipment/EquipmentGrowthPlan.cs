@@ -2,9 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BANWlLib.mainUI.pojo;
+using BANWlLib.StudentGrowth;
 using BANWlLib.Warehouse;
-using newpro;
-using RimWorld;
 
 namespace BANWlLib.StudentEquipment;
 
@@ -15,8 +14,8 @@ internal sealed class EquipmentGrowthPlan
     internal readonly WarehouseItemDef[] Start = new WarehouseItemDef[4];
     internal readonly int[] Targets = new int[4];
     internal readonly Dictionary<WarehouseItemDef, int> Materials = new();
-    private int silverCost;
-    internal int Credits => WarehouseStock.Current.UpgradeSilverCost(silverCost);
+    private int creditCost;
+    internal int Credits => WarehouseStock.Current.UpgradeCreditCost(creditCost);
     internal bool HasChanges => Start.Where((gear, slot) => gear != null && Targets[slot] != gear.tier).Any();
 
     //记录打开时实际穿戴的装备，确认时再次比对。
@@ -62,11 +61,12 @@ internal sealed class EquipmentGrowthPlan
         }
     }
 
-    //跨阶时逐段合并图纸，黄票沿用首页白银，费用按成品基础市值差结算。
+    //逐件累加从当前阶到目标阶之间每一步的图纸和信用点。
     private void Calculate()
     {
         Materials.Clear();
-        silverCost = 0;
+        creditCost = 0;
+        var prices = UpgradeCreditCostDef.Current.equipmentCosts;
         for (int i = 0; i < Start.Length; i++)
         {
             var gear = Start[i];
@@ -76,17 +76,16 @@ internal sealed class EquipmentGrowthPlan
                 var next = gear.series.tiers[tier - 1];
                 foreach (var pair in next.GetModExtension<EquipmentUpgradeCost>().items)
                     Materials[pair.Key] = checked(Materials.GetValueOrDefault(pair.Key) + pair.Value);
-                float price = next.BaseMarketValue - gear.series.tiers[tier - 2].BaseMarketValue;
-                silverCost = checked(silverCost + Math.Max(0, (int)Math.Round(price)));
+                creditCost = checked(creditCost + prices[tier]);
             }
         }
     }
 
-    //本次总额必须同时满足当前库存和地图白银余额。
+    //自动选阶与确认操作都要求图纸和信用点充足。
     internal bool Affordable() => Materials.All(p => WarehouseStock.Current.Count(p.Key) >= p.Value) &&
-        ItemUtility.CreditBalance >= Credits;
+        WarehouseStock.Current.CreditBalance >= Credits;
 
-    //比较四个槽位，区分穿戴变动和单纯的材料或白银不足。
+    //比较四个槽位，区分穿戴变动和材料或信用点不足。
     internal bool MatchesWornEquipment()
     {
         for (int i = 0; i < Start.Length; i++)

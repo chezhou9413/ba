@@ -157,6 +157,9 @@ namespace BANWlLib.CostSystem
 
         private readonly Image image;
         private readonly Material material;
+        private float lastProgress = -1f, lastGlow;
+        private bool lastReverse, lastDebt;
+
         //为Image克隆独立材质并写入Sprite实际UV范围。
         public CostRingSegmentView(Image image)
         {
@@ -179,6 +182,12 @@ namespace BANWlLib.CostSystem
         public void SetVisual(float value, bool reverse, bool debtMode, float glow)
         {
             float clamped = Mathf.Clamp01(value);
+            //平滑过渡时，已满和未开始的分段通常保持不变。
+            if (lastProgress == clamped && lastGlow == glow && lastReverse == reverse && lastDebt == debtMode) return;
+            lastProgress = clamped;
+            lastGlow = glow;
+            lastReverse = reverse;
+            lastDebt = debtMode;
             material.SetFloat(ProgressId, clamped);
             material.SetFloat(ReverseId, reverse ? 1f : 0f);
             material.SetFloat(GlowEnabledId, Mathf.Clamp01(glow));
