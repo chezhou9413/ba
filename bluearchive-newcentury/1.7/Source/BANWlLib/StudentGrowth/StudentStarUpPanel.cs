@@ -183,7 +183,7 @@ internal sealed class StudentStarUpPanel : MonoBehaviour
             if (!WarehouseUse.TryStarUp(student, progress, out string message)) { Refresh(); hint.text = message; return; }
             Refresh();
             details.RefreshStars();
-            result.Play(progress.Rank, details.Portrait, "已提升至 " + progress.Rank + " 星");
+            result.PlayStudent(progress.Rank, details.Portrait, details.BaStudentUI);
         }
         finally { submitting = false; }
     }

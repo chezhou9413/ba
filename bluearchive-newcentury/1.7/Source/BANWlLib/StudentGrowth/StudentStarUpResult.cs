@@ -1,3 +1,4 @@
+using BANWlLib.BaDef;
 using BANWlLib.mainUI.Audio;
 using BANWlLib.mainUI.Images;
 using BANWlLib.StudentEquipment;
@@ -17,6 +18,7 @@ internal sealed class StudentStarUpResult
     private readonly Animator animator;
     private readonly AudioSource sound;
     private readonly Image portrait;
+    private readonly Vector2 portraitSize, portraitPosition;
     private readonly Text subtitle;
     private float start;
     private string starTail;
@@ -28,6 +30,8 @@ internal sealed class StudentStarUpResult
         root = EquipmentView.Create("StudentStarUpResult", UiMapData.mainUI.transform);
         stage = (RectTransform)root.Find("Stage");
         portrait = stage.Find("Portrait/Art").GetComponent<Image>();
+        portraitSize = portrait.rectTransform.sizeDelta;
+        portraitPosition = portrait.rectTransform.anchoredPosition;
         subtitle = EquipmentView.Text(stage, "Subtitle/Text");
         animator = root.GetComponent<Animator>();
         sound = root.gameObject.AddComponent<AudioSource>();
@@ -50,6 +54,15 @@ internal sealed class StudentStarUpResult
             BAUIImageCache.SetImmediateImage(star.Find("Critical").GetComponent<Image>(), WeaponGrowthView.BlueStar);
         }
         return result;
+    }
+
+    //每次从预制体原始布局计算，只调整立绘子图，保留父节点的入场动画。
+    internal void PlayStudent(int rank, Sprite art, BaStudentUI ui)
+    {
+        portrait.rectTransform.sizeDelta = portraitSize * ui.StarUpPortraitScale;
+        portrait.rectTransform.anchoredPosition = portraitPosition +
+            new Vector2(ui.StarUpPortraitOffsetX, ui.StarUpPortraitOffsetY);
+        Play(rank, art, $"已提升至 {rank} 星");
     }
 
     //旧星使用普通粒子，最新一颗使用原版强化光环和拖尾。

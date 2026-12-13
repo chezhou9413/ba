@@ -63,6 +63,10 @@ namespace BANWlLib.BaDef
         public float CharacterimageOffsetSize = 1f;
         public float CharacterimageOffsetX = 0f;
         public float CharacterimageOffsetY = 0f;
+        //神秘解放立绘按原图框等比缩放，偏移以 1440 高的演出舞台为准，右、上为正。
+        public float StarUpPortraitScale = 1f;
+        public float StarUpPortraitOffsetX;
+        public float StarUpPortraitOffsetY;
         public string CharacterTypePath;
         public int CharacterStarCount = 3;
         public string infotagImagePath1;
