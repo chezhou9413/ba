@@ -1,6 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
+using BANWlLib.BaDef;
+using BANWlLib.KindStats;
 using BANWlLib.mainUI.pojo;
+using BANWlLib.StudentGrowth;
+using BANWlLib.Tool;
 using RimWorld;
 using Verse;
 
@@ -10,6 +14,8 @@ namespace BANWlLib.StudentEquipment;
 public sealed class EquipmentBonuses : Hediff
 {
     private List<ThingDef> worn = new();
+    private BaStudentDef weaponOwner;
+    private int weaponRank;
     private HediffStage stage;
     public override HediffStage CurStage => stage ??= BuildStage();
 
@@ -18,6 +24,8 @@ public sealed class EquipmentBonuses : Hediff
     {
         base.ExposeData();
         Scribe_Collections.Look(ref worn, "gear", LookMode.Def);
+        Scribe_Defs.Look(ref weaponOwner, "weaponOwner");
+        Scribe_Values.Look(ref weaponRank, "weaponRank");
         if (Scribe.mode == LoadSaveMode.PostLoadInit) stage = null;
     }
 
@@ -25,6 +33,7 @@ public sealed class EquipmentBonuses : Hediff
     private HediffStage BuildStage() => new()
     {
         statOffsets = (worn ?? Enumerable.Empty<ThingDef>()).SelectMany(g => g.equippedStatOffsets ?? Enumerable.Empty<StatModifier>())
+            .Concat(WeaponGrowthDef.Current.Offsets(weaponOwner, weaponRank))
             .GroupBy(m => m.stat).Select(g => new StatModifier { stat = g.Key, value = g.Sum(m => m.value) }).ToList()
     };
 
@@ -36,21 +45,27 @@ public sealed class EquipmentBonuses : Hediff
         var def = HediffDef.Named("BANW_StudentEquipmentBonuses");
         var effect = (EquipmentBonuses)pawn.health.hediffSet.GetFirstHediffOfDef(def);
         var gear = student.equipment.Select(i => i.Apparel).ToList();
-        if (effect == null && gear.Count == 0 || effect != null && effect.worn.SequenceEqual(gear)) return;
+        //出击时地图组件可能尚未初始化，已解放的星数直接取名册记录。
+        int rank = StudentRosterUtility.GetStudentSave(StudentRosterUtility.GetTracker(), student.DefName)?.WeaponRank ?? 1;
+        bool empty = gear.Count == 0 && rank < 2;
+        if (effect == null && empty || effect != null && effect.weaponRank == rank && effect.worn.SequenceEqual(gear)) return;
         var touched = new HashSet<StatDef>();
         if (effect != null)
             foreach (var m in effect.CurStage.statOffsets) touched.Add(m.stat);
-        if (gear.Count == 0) pawn.health.RemoveHediff(effect);
+        if (empty) pawn.health.RemoveHediff(effect);
         else
         {
             bool add = effect == null;
             effect ??= (EquipmentBonuses)HediffMaker.MakeHediff(def, pawn);
             effect.worn = gear;
+            effect.weaponRank = rank;
+            if (rank >= 2) StudentIdentityUtility.TryGetStudentDef(student.DefName, out effect.weaponOwner);
             effect.stage = effect.BuildStage();
             foreach (var m in effect.stage.statOffsets) touched.Add(m.stat);
             if (add) pawn.health.AddHediff(effect);
             else pawn.health.hediffSet.DirtyCache();
         }
         foreach (var stat in touched) stat.Worker.ClearCacheForThing(pawn);
+        HealthScaleCache.Invalidate(pawn);
     }
 }

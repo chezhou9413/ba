@@ -56,7 +56,7 @@ namespace BANWlLib.mainUI.Gaka
 
                 prepared = PrepareAnimation(tenGacha);
                 List<BaStudentDef> students = tenGacha ? DrawTen() : new List<BaStudentDef> { DrawOne() };
-                if (students.Count != (tenGacha ? 10 : 1) || students.Any(student => student == null || student.baStudentData == null))
+                if (students.Count != (tenGacha ? 10 : 1) || students.Any(student => student?.baStudentData == null || student.kindDef?.race == null))
                     throw new InvalidOperationException("卡池返回了缺失的学生或学生数据，请检查卡池定义。");
 
                 if (!free)

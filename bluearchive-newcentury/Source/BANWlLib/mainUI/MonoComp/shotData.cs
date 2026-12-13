@@ -46,12 +46,15 @@ public class shotData : MonoBehaviour
         productImage = transform.Find("bodytitle").GetComponent<Image>();
         currencyImage = transform.Find("goumai/jiageback/shotimag").GetComponent<Image>();
         GetComponent<Button>().onClick.AddListener(() => UiMapData.dsptext.text = shot.ProductDescription);
-        gounauvbutton.onClick.AddListener(() =>
-        {
-            GameObject mask = GameObject.Instantiate(UiMapData.goumaiMack, UiMapData.mainUI.transform, false);
-            BANWlLib.mainUI.Initialization.BAFullscreenLayout.ConfigureModal(mask);
-            mask.AddComponent<pilianggoumai>().Initialize(this);
-        });
+        gounauvbutton.onClick.AddListener(() => OpenPurchase(1));
+    }
+
+    //商品按钮和升星材料跳转使用同一购买确认框。
+    internal void OpenPurchase(int units)
+    {
+        GameObject mask = GameObject.Instantiate(UiMapData.goumaiMack, UiMapData.mainUI.transform, false);
+        BANWlLib.mainUI.Initialization.BAFullscreenLayout.ConfigureModal(mask);
+        mask.AddComponent<pilianggoumai>().Initialize(this, units);
     }
 
     //换行时只更新被复用的卡片，余额改动只需要同步购买权限。

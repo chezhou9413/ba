@@ -3,7 +3,9 @@ using AssetBundle = BANWlLib.RimUnityMigration.BAUiAssets;
 using BANWlLib.BaDef;
 using BANWlLib.BANWGamecomp;
 using BANWlLib.mainUI.Gaka.MonoComp;
+using BANWlLib.mainUI.pojo;
 using BANWlLib.mainUI.StudentManual;
+using BANWlLib.StudentGrowth;
 using BANWlLib.Tool;
 using BANWlLib.uicreater.tool;
 using MyCoolMusicMod.MyCoolMusicMod;
@@ -147,11 +149,13 @@ namespace BANWlLib.mainUI.Gaka
             gacaData.StudentId = studentId;
             gacaData.StudentUI = studentUI;
             gacaData.BaStudentData = studentData;
-            gacaData.starNum = studentUI != null ? studentUI.CharacterStarCount : 1;
+            gacaData.starNum = StudentStarProgress.InitialRank(studentDef);
             gacaData.AvatarPath = studentData?.avtTexPath;
             if (!StudentRosterUtility.IsStudentDef(tracker, studentId))
             {
-                tracker.HaveStudent.Add(new BANWlLib.mainUI.pojo.StudentData(studentId));
+                var student = new StudentData(studentId);
+                StudentRosterUtility.GetOrCreateStudentSave(student, studentDef);
+                tracker.HaveStudent.Add(student);
                 gacaData.isNew = true;
             }
             else
@@ -216,7 +220,7 @@ namespace BANWlLib.mainUI.Gaka
             GakaMapData.isP3 = false;
             foreach (gacaData gacaData in GakaMapData.gacaDatas)
             {
-                if(gacaData.BaStudentData != null && gacaData.BaStudentData.StarCont == 3)
+                if (gacaData.starNum == 3)
                 {
                     GakaMapData.isP3 = true;
                 }

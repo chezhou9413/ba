@@ -35,6 +35,7 @@ namespace BANWlLib.mainUI.StudentManual.MonoComp
         private static ManualDataGameComp tracker;
         private Image CharacterType;
         private GameObject CharacterStar;
+        private WeaponGrowthEntry weaponEntry;
         private GameObject SkillsBar;
         private GameObject mainInfo;
         private GameObject StudentBioContent;
@@ -352,6 +353,7 @@ namespace BANWlLib.mainUI.StudentManual.MonoComp
             int totalStars = studentData != null && StudentIdentityUtility.TryGetStudentDef(studentData.DefName, out var def)
                 ? StudentStarProgress.Display(studentData, def) : BaStudentUI.CharacterStarCount;
             float starSpacing = 50f; // 调整这个值来改变星星之间的间距
+            weaponEntry?.Refresh();
 
             // 计算初始偏移量
             float startX = 0f;
@@ -544,19 +546,11 @@ namespace BANWlLib.mainUI.StudentManual.MonoComp
             }
         }
 
-        //绑定学生武器图片与文字信息。
-        void SetWapenUI()
+        //手册共用一个专武入口，切换学生时只换绑图片和星级。
+        private void SetWapenUI()
         {
-            if (BaStudentUI.WapenUI.WapenTypeText != null)
-            {
-                mainInfo.transform.Find("StudentInfo").transform.Find("wapen").gameObject.SetActive(true);
-                imgcvT2d.SetImage(mainInfo.transform.Find("StudentInfo").transform.Find("wapen").transform.Find("wapenImage").GetComponent<Image>(), imgcvT2d.getRimWorldImgPath(BaStudentUI.WapenUI.WapenUIImagePath));
-                mainInfo.transform.Find("StudentInfo").transform.Find("wapen").transform.Find("TypeBack").transform.Find("Text").GetComponent<Engine.UI.Text>().text = BaStudentUI.WapenUI.WapenTypeText;
-            }
-            else
-            {
-                mainInfo.transform.Find("StudentInfo").transform.Find("wapen").gameObject.SetActive(false);
-            }
+            weaponEntry ??= new WeaponGrowthEntry(mainInfo.transform.Find("StudentInfo/wapen"), this);
+            weaponEntry.Bind();
         }
 
         //绑定头像、学院标志与个人资料。

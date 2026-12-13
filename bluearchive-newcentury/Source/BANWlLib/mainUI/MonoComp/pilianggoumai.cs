@@ -44,7 +44,7 @@ namespace BANWlLib.mainUI.MonoComp
         private int limit, displayedUnits = -1;
 
         //打开时立即记录购买内容，列表换行不会改变已经打开的订单。
-        internal void Initialize(shotData shotData)
+        internal void Initialize(shotData shotData, int initialUnits)
         {
             dirty = true;
             goodName = shotData.shot.ProductDefName;
@@ -63,11 +63,9 @@ namespace BANWlLib.mainUI.MonoComp
             totalText = this.transform.Find("pilianggoumai/buttommin1/cont").GetComponent<Engine.UI.Text>();
             Slider = this.transform.Find("pilianggoumai/Slider").GetComponent<Slider>();
             Slider.wholeNumbers = true;
-            Slider.value = 1;
-            Slider.minValue = 1;
             setCloseButtom();
             setBuyButtom();
-            RefreshAmount();
+            RefreshAmount(initialUnits);
         }
 
         //仓库变更可能同时影响余额和可存数量。
@@ -106,7 +104,7 @@ namespace BANWlLib.mainUI.MonoComp
         }
 
         //仅在余额变化时调整范围，拖动期间只在整数份数改变时更新文字。
-        private void RefreshAmount()
+        private void RefreshAmount(int initialUnits = 0)
         {
             if (dirty || mapCurrency && Time.unscaledTime >= nextMapCheck)
             {
@@ -115,6 +113,8 @@ namespace BANWlLib.mainUI.MonoComp
                 limit = MaxUnits();
                 Slider.minValue = limit == 0 ? 0 : 1;
                 Slider.maxValue = limit;
+                //只在打开时预选可负担的份数，后续刷新保留玩家调整的数量。
+                if (initialUnits > 0) Slider.value = Math.Min(initialUnits, limit);
             }
             int units = SelectedUnits(limit);
             if (displayedUnits == units) return;

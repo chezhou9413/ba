@@ -80,8 +80,8 @@ namespace BANWlLib
             UiMapData.shotpet.GetComponent<ShopGrid>().ShowPage(page);
         }
 
-        //在配置中查找强化材料，按可购买状态排序后定位目标行。
-        internal static bool ShowProduct(string defName)
+        //定位对应商品，传入材料缺口时按每份数量换算要购买的份数。
+        internal static bool ShowProduct(string defName, int quantity = 0)
         {
             var tabs = UiMapData.mainUI.transform.Find("shangdian/xuanze");
             foreach (var (items, tab) in new[] { (Fragment2, "shenmingwenzi2"),
@@ -91,7 +91,8 @@ namespace BANWlLib
                 if (product == null) continue;
                 UICoreStart.ShowShopUI();
                 UiMapData.selectShotPage = tabs.Find(tab).gameObject;
-                UiMapData.shotpet.GetComponent<ShopGrid>().ShowPage(items, product);
+                int units = quantity > 0 ? 1 + (quantity - 1) / product.ProductAmount : 0;
+                UiMapData.shotpet.GetComponent<ShopGrid>().ShowPage(items, product, units);
                 return true;
             }
             return false;
