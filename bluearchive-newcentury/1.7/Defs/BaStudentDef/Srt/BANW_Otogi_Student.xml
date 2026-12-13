@@ -11,7 +11,7 @@
       <CharacterimagePath>ManuaUI/Live/Otogi</CharacterimagePath>
       <BackgroundPath>ManuaUI/Bg/BG_FoxHQRoom_Collection</BackgroundPath>
       <CharacterimageOffsetSize>2.0</CharacterimageOffsetSize>
-      <CharacterimageOffsetX>0</CharacterimageOffsetX>
+      <CharacterimageOffsetX>50</CharacterimageOffsetX>
       <CharacterimageOffsetY>50</CharacterimageOffsetY>
       <CharacterTypePath>ManuaUI/Type/Assault</CharacterTypePath>
       <CharacterStarCount>1</CharacterStarCount>
@@ -90,16 +90,15 @@
 
       <DraggableAudio>Common\Sounds\Fight\Otogi</DraggableAudio>
       <GakaStudentThingData>
-        <li><key>Kami_Proplevel</key><value>50</value></li>
-        <li><key>BANW_Otogi_Proplevel</key><value>30</value></li>
-      </GakaStudentThingData>
-      <UpGakaStudentThingData>
-        <li><key>Kami_Proplevel</key><value>50</value></li>
-        <li><key>BANW_Otogi_Proplevel</key><value>100</value></li>
-      </UpGakaStudentThingData>
-      <OneGakaStudentThingData>
-        <li><key>BANW_Otogi_Proplevel</key><value>100</value></li>
-      </OneGakaStudentThingData>
+                <li>
+                    <key>Kami_Proplevel</key>
+                    <value>1</value>
+                </li>
+                <li>
+                    <key>BANW_Otogi_Proplevel</key>
+                    <value>1</value>
+                </li>
+            </GakaStudentThingData>
       <avtTexPath>Gacha/Student/Otogi</avtTexPath>
     </baStudentData>
   </BANWlLib.BaDef.BaStudentDef>

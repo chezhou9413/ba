@@ -1,36 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- 每个敌人单独结算，点数取自被击杀敌人的 PawnKindDef.combatPower。 -->
+  <!-- 击杀掉落总表：每个敌人单独结算一次，点数取自被击杀敌人的 PawnKindDef.combatPower。 -->
   <BANWlLib.Warehouse.WarehouseKillDropsDef>
+    <!-- 全局唯一的 Def 名，代码通过这个名字取用本表，改名会让掉落失效。 -->
     <defName>BANW_KillDrops</defName>
+    <!-- 敌对目标共用的掉落规则列表，每条 li 独立掷一次概率，互不影响。 -->
     <drops>
       <!-- 数量 = 四舍五入(曲线值 × 倍率) + 随机整数。省略曲线时直接使用点数。 -->
       <li>
+        <!-- 要发放的仓库道具，必须是 WarehouseItemDef。 -->
         <item>BANW_Credits</item>
+        <!-- 触发概率(0~1)：1 表示必定掉落，0.35 表示 35% 概率。 -->
         <chance>1</chance>
+        <!-- 数量倍率：本条不写曲线，故数量 = 四舍五入(combatPower × 50)，即每 1 点战力给 50 信用点。 -->
         <ratio>50</ratio>
-        <randomRange>0~0</randomRange>
+        <!-- 在结算数量上再加的随机整数闭区间，0~0 表示不加随机量。 -->
+        <randomRange>-10~10</randomRange>
       </li>
       <li>
+        <!-- 青辉石：数量随敌人战力增长，但增长会逐渐放缓。 -->
         <item>QinghuiStone</item>
-        <chance>0.35</chance>
+        <!-- 只有 10% 的敌人会掉青辉石。 -->
+        <chance>0.1</chance>
+        <!-- 曲线横坐标 = 点数(combatPower)，纵坐标 = 基准数量；节点横坐标必须严格递增。 -->
         <curve>
           <points>
+            <!-- 战力 0 时基准数量 0。 -->
             <li>(0, 0)</li>
+            <!-- 战力 100 时基准数量 100，即 100 点以内基本 1 点战力换 1 个。 -->
             <li>(100, 100)</li>
+            <!-- 战力 300 时基准数量只涨到 180，超过 100 点后收益递减。 -->
             <li>(300, 180)</li>
           </points>
         </curve>
-        <ratio>0.5</ratio>
+        <!-- 基准数量再乘 0.5：战力 100 的敌人约 50 个青辉石。 -->
+        <ratio>0.0</ratio>
+        <!-- 最终再额外加 1~9 个随机量，避免同类敌人掉落数量完全相同。 -->
         <randomRange>1~9</randomRange>
       </li>
     </drops>
     <!-- 普通非敌对生物沿用原来的青辉石概率与数量，不叠加敌人奖励。 -->
     <nonHostileCreature>
+      <!-- 非敌对生物(如野生动物)只走这一条独立规则，不参与上面的 drops 列表。 -->
       <item>QinghuiStone</item>
+      <!-- 35% 概率掉落，与敌对单位的青辉石条目互不影响。 -->
       <chance>0.35</chance>
+      <!-- 倍率为 0：忽略点数与曲线，数量完全由下面的随机区间决定。 -->
       <ratio>0</ratio>
+      <!-- 命中后固定给 1~99 个青辉石。 -->
       <randomRange>1~99</randomRange>
     </nonHostileCreature>
+    <!-- 补充说明：同种道具的多次结算会累加进同一批奖励，但不会超过仓库剩余容量。 -->
   </BANWlLib.Warehouse.WarehouseKillDropsDef>
 </Defs>
