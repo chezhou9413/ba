@@ -85,6 +85,12 @@ BANWlLib.mainUI.Images.BAUIImageCache.SetImage(image, "ManuaUI/Avatar/Shiroko");
 
 在 `Player.log` 搜索 `[BA UI耗时]` 可以查看资源包、控件实例、商店、学生手册和任务界面的初始化耗时。`[BA UI语音]` 会报告缺失或无法解码的语音文件路径。
 
+## 抽卡开场视频
+
+重新导出 `Prefabs/GakaAnimation` 时，保留 `Clip1` 引用的 VP8 WebM，避免重新触发 Vulkan H.264 解码器分配图像时的原生崩溃。制作工程的源文件名仍是 `1月17日.mp4`，实际播放文件由 `VideoClip` 导出记录的 `file` 指定。
+
+画面为 1600 × 720、30 帧每秒，第 6 秒设有跳转关键帧。Waylith 1.7.5028 不读取 WebM 内嵌音轨，替换视频时请同步更新 `Sounds/UIAudio/抽卡开场.ogg`，保持起点和时长一致。
+
 ## 1.7 UI 着色器导出
 
 抽卡的 Panda UI 材质关闭了深度淡出、屏幕折射和静态法线偏移。重新导出 RimUnity 资源后，在模组目录执行 `python Tools/Build/Optimize-UiShaderExports.py`，使用本地 RimUnity ShaderTool 编译检查后生成专用变体。脚本会检查材质值和动画；如果重新启用了这些功能，会中止并提示使用通用 Shader。

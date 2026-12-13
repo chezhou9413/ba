@@ -19,6 +19,9 @@ namespace BANWlLib.BaDef
     {
         public string WapenUIImagePath;
         public string WapenTypeText;
+        //可按学生形态指定专武名称和个别星级的强化技能。
+        public string weaponName;
+        public List<StudentGrowth.WeaponSkill> weaponSkills;
     }
 
     //学生技能展示配置，保存图鉴界面显示的各项技能等级。

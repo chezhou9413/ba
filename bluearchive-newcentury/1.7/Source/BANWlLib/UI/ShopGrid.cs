@@ -16,6 +16,8 @@ internal sealed class ShopGrid : MonoBehaviour
     private readonly Dictionary<string, int> balances = new();
     private List<shot> page;
     private shot focus;
+    private int purchaseUnits, shopIndex = -1;
+    private Transform shop;
     private RectTransform content;
     private ScrollRect scroll;
     private GridLayoutGroup grid;
@@ -45,12 +47,19 @@ internal sealed class ShopGrid : MonoBehaviour
         MarkDirty();
     }
 
-    //隐藏页面后停止接收库存通知。
+    //退出商店时恢复原有层级，未展示的购买请求不带到下次打开。
     private void OnDisable()
     {
         UiMapData.isOpenShop = false;
         stock.Changed -= MarkDirty;
         ShopEvents.OnRefreshAllButtons -= MarkDirty;
+        focus = null;
+        purchaseUnits = 0;
+        if (shopIndex >= 0)
+        {
+            shop.SetSiblingIndex(shopIndex);
+            shopIndex = -1;
+        }
     }
 
     //页面销毁时解除滚动回调。
@@ -60,7 +69,7 @@ internal sealed class ShopGrid : MonoBehaviour
     private void MarkDirty() => dirty = true;
 
     //只记录目标分页与定位请求，在可见且尺寸确定后绑定。
-    internal void ShowPage(List<shot> items, shot target = null)
+    internal void ShowPage(List<shot> items, shot target = null, int units = 0)
     {
         if (page == items && target == null) return;
         if (page != items)
@@ -78,7 +87,15 @@ internal sealed class ShopGrid : MonoBehaviour
             }
             UiMapData.dsptext.text = "";
         }
+        //从学生手册补货时让商店盖住详情页，返回后仍停留在原学生和原页签。
+        if (target != null && shopIndex < 0)
+        {
+            shop = UiMapData.mainUI.transform.Find("shangdian");
+            shopIndex = shop.GetSiblingIndex();
+            shop.SetSiblingIndex(UiMapData.mainUI.transform.Find("cangku").GetSiblingIndex());
+        }
         focus = target;
+        purchaseUnits = units;
         MarkDirty();
     }
 
@@ -179,8 +196,15 @@ internal sealed class ShopGrid : MonoBehaviour
             {
                 UiMapData.dsptext.text = focus.ProductDescription;
                 card.GetComponent<Button>().Select();
+                //虚拟列表绑定到目标商品后才能打开购买框，余额不足时保留定位并显示原因。
+                if (purchaseUnits > 0)
+                {
+                    if (card.gounauvbutton.interactable) card.OpenPurchase(purchaseUnits);
+                    else UiMapData.dsptext.text = $"购买{focus.ProductName}需要 {focus.CurrencyAmount} 个{WarehouseItemDef.Named(focus.CurrencyDefName).label}，余额不足。";
+                }
             }
         }
         focus = null;
+        purchaseUnits = 0;
     }
 }

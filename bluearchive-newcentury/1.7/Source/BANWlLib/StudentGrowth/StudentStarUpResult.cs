@@ -1,4 +1,5 @@
 using BANWlLib.mainUI.Audio;
+using BANWlLib.mainUI.Images;
 using BANWlLib.StudentEquipment;
 using MyCoolMusicMod.MyCoolMusicMod;
 using newpro;
@@ -32,6 +33,23 @@ internal sealed class StudentStarUpResult
         sound = root.gameObject.AddComponent<AudioSource>();
         sound.playOnAwake = false;
         BAUiClick.Bind(root.GetComponent<Button>(), Stop, () => Time.unscaledTime - start >= 4.34f);
+    }
+
+    //专武和学生各自持有演出实例，共用光柱、闪光、逐星点亮与音效时间轴。
+    internal static StudentStarUpResult ForWeapon()
+    {
+        var result = new StudentStarUpResult();
+        result.portrait.rectTransform.anchoredPosition = new Vector2(0, 150);
+        result.portrait.rectTransform.sizeDelta = new Vector2(1040, 490);
+        EquipmentView.Text(result.stage, "Banner/Title").text = "极限解放！";
+        var icons = result.stage.Find("Stars/Grid/Icons");
+        for (int i = 0; i < 5; i++)
+        {
+            var star = icons.Find("Star" + i);
+            BAUIImageCache.SetImmediateImage(star.Find("Basic").GetComponent<Image>(), WeaponGrowthView.BlueStar);
+            BAUIImageCache.SetImmediateImage(star.Find("Critical").GetComponent<Image>(), WeaponGrowthView.BlueStar);
+        }
+        return result;
     }
 
     //旧星使用普通粒子，最新一颗使用原版强化光环和拖尾。

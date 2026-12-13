@@ -19,7 +19,7 @@ internal sealed class StudentLevelPanel : MonoBehaviour
     private readonly Button[] books = new Button[4];
     private readonly Text[] owned = new Text[4], counts = new Text[4], stats = new Text[4], nextStats = new Text[4];
     private readonly GameObject[] marked = new GameObject[4], minus = new GameObject[4];
-    private Text levelLabel, nextLevelLabel, expLabel, fee, balance, hint;
+    private Text levelLabel, nextLevelLabel, expLabel, fee, hint;
     private Image currentFill, previewFill;
     private Button confirm, auto;
     private GameObject shortcut;
@@ -29,7 +29,6 @@ internal sealed class StudentLevelPanel : MonoBehaviour
     private Action refreshPortrait;
     private StudentLevelFeedback feedback;
     private decimal from, to;
-    private int creditBalance;
     private bool dirty, submitting, landed;
     private string status;
 
@@ -47,7 +46,6 @@ internal sealed class StudentLevelPanel : MonoBehaviour
         page.currentFill = rect.Find("Experience/Current").GetComponent<Image>();
         page.previewFill = rect.Find("Experience/Preview").GetComponent<Image>();
         page.fee = Text(rect, "Fee");
-        page.balance = Text(rect, "Balance");
         page.hint = Text(rect, "Hint");
         page.shortcut = rect.Find("Confirm/Shortcut").gameObject;
         page.confirm = Button(rect, "Confirm", page.Confirm);
@@ -61,6 +59,11 @@ internal sealed class StudentLevelPanel : MonoBehaviour
             card.gameObject.AddComponent<ReportCardInput>().Select = amount => page.Add(n, amount);
             page.owned[i] = Text(card, "Owned");
             page.counts[i] = Text(card, "Count");
+            //斜体末位会伸出右对齐边界，向卡内留白并允许笔画越过文字框。
+            page.owned[i].rectTransform.anchoredPosition += new Vector2(-16, -4);
+            page.owned[i].verticalOverflow = VerticalWrapMode.Overflow;
+            WarehouseWidgets.FitLine(page.owned[i], 14);
+            WarehouseWidgets.FitLine(page.counts[i], 16);
             page.marked[i] = card.Find("Selected").gameObject;
             page.minus[i] = Button(card, "Minus", () => page.Remove(n)).gameObject;
             page.stats[i] = Text(rect, "Stat" + i + "/Value");
@@ -69,19 +72,17 @@ internal sealed class StudentLevelPanel : MonoBehaviour
         return page;
     }
 
-    //给余额和消耗各留一行，自动选择与升级按钮仍在原来的底栏范围内。
+    //余额由顶栏显示，底栏在信用点图标旁单行显示所选报告书的总费用。
     private void LayoutCredits(RectTransform panel)
     {
+        panel.Find("Balance").gameObject.SetActive(false);
         var band = (RectTransform)panel.Find("SilverBand");
         band.sizeDelta = new Vector2(400, 98);
         band.anchoredPosition = new Vector2(221, -730);
         panel.Find("Ticket").GetComponent<RectTransform>().anchoredPosition = new Vector2(68, -730);
-        balance.rectTransform.sizeDelta = new Vector2(296, 56);
-        balance.rectTransform.anchoredPosition = new Vector2(252, -711);
-        WarehouseWidgets.FitBalance(balance, 44);
-        fee.rectTransform.sizeDelta = new Vector2(296, 30);
-        fee.rectTransform.anchoredPosition = new Vector2(252, -754);
-        WarehouseWidgets.FitLine(fee, 14);
+        fee.rectTransform.sizeDelta = new Vector2(296, 56);
+        fee.rectTransform.anchoredPosition = new Vector2(252, -730);
+        WarehouseWidgets.FitBalance(fee, 44);
         auto.GetComponent<RectTransform>().anchoredPosition = new Vector2(494, -730.5f);
         var button = confirm.GetComponent<RectTransform>();
         button.sizeDelta = new Vector2(256, 115);
@@ -131,7 +132,6 @@ internal sealed class StudentLevelPanel : MonoBehaviour
     private void Reload()
     {
         dirty = false;
-        ShowBalance();
         StudentRosterUtility.SyncStudentRuntimeState(StudentRosterUtility.GetTracker(), student);
         selection.Bind(student);
         attributes = student != null && StudentIdentityUtility.TryGetStudentDef(student.DefName, out var def)
@@ -170,7 +170,6 @@ internal sealed class StudentLevelPanel : MonoBehaviour
     private void AutoSelect()
     {
         if (submitting || feedback?.Playing == true) return;
-        ShowBalance();
         selection.Auto();
         status = selection.Counts.Count == 0 && Enumerable.Range(0, books.Length).Any(i => selection.Room(i) > 0)
             ? "信用点不足，无法自动投入报告书。" : "";
@@ -189,9 +188,10 @@ internal sealed class StudentLevelPanel : MonoBehaviour
             var used = selection.Use(student, out from, out to, out status);
             if (!used.Any(success => success)) { Reload(); return; }
             SetConfirmAvailable(false);
-            ShowBalance();
             landed = false;
             bool gainedLevel = StudentExperience.Level(to) > StudentExperience.Level(from);
+            //清单会复用当前卡片，升级入账后立即通知它更新等级和排序。
+            if (gainedLevel) StudentManualEvents.RaiseRefresh();
             reserveVoice = gainedLevel && student.StudentPawn?.Spawned != true &&
                 StudentIdentityUtility.TryGetStudentDef(student.DefName, out var def) ? def : null;
             feedback.Play(used, gainedLevel);
@@ -252,13 +252,6 @@ internal sealed class StudentLevelPanel : MonoBehaviour
         }
     }
 
-    //显示仓库信用点，结算后立即更新。
-    private void ShowBalance()
-    {
-        creditBalance = WarehouseStock.Current.CreditBalance;
-        balance.text = creditBalance.ToString("N0");
-    }
-
     //按钮状态同时控制底图颜色和空格提示。
     private void SetConfirmAvailable(bool available)
     {
@@ -269,6 +262,7 @@ internal sealed class StudentLevelPanel : MonoBehaviour
     //保持底栏、书卡与当前学生的仓库选择一致。
     private void Refresh()
     {
+        int creditBalance = WarehouseStock.Current.CreditBalance;
         bool anyRoom = false;
         bool canAuto = false;
         for (int i = 0; i < books.Length; i++)
@@ -289,7 +283,8 @@ internal sealed class StudentLevelPanel : MonoBehaviour
         bool affordable = creditBalance >= cost;
         auto.interactable = canAuto;
         SetConfirmAvailable(ready && affordable);
-        fee.text = $"消耗 {cost:N0} 信用点";
+        fee.text = cost.ToString("N0");
+        fee.color = affordable ? Color.white : new Color32(255, 147, 140, 255);
         hint.text = !string.IsNullOrEmpty(status) ? status : student == null ? "尚未招募这名学生" :
             !affordable ? $"信用点不足，还差 {cost - creditBalance:N0}" :
             selection.Current >= StudentExperience.Limit ? "已达等级上限" : !anyRoom && !ready ? "没有可用的活动报告书" :

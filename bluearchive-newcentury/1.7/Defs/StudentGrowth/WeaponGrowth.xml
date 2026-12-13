@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <BANWlLib.StudentGrowth.WeaponGrowthDef>
+    <defName>BANW_WeaponGrowth</defName>
+    <!-- 学生五星时自动开放专一。各步按目标星级依次填写，所有已解锁的加成叠加。 -->
+    <steps>
+      <li>
+        <eleph>120</eleph>
+        <credits>1500000</credits>
+        <!-- materials 最多三种仓库材料，写法见下方示例。
+        <materials>
+          <li><key>材料的仓库定义名</key><value>10</value></li>
+        </materials>
+        -->
+        <skill>
+          <star>2</star>
+          <AbilityTitle>强化技能+</AbilityTitle>
+          <AbilityTypeText>强化技能+</AbilityTypeText>
+          <AbilityImagePath>Ability/Icon/Mika/Mika_A</AbilityImagePath>
+          <statOffsets>
+            <BANW_FinalDamageMultiplier>0.05</BANW_FinalDamageMultiplier>
+          </statOffsets>
+        </skill>
+      </li>
+      <li>
+        <eleph>180</eleph>
+        <credits>3000000</credits>
+        <skill>
+          <star>3</star>
+          <AbilityTitle>体力强化</AbilityTitle>
+          <AbilityTypeText>体力强化</AbilityTypeText>
+          <AbilityImagePath>Ability/Icon/Yuuka/Yuuka_A</AbilityImagePath>
+          <statOffsets>
+            <BANW_HealthBonusMultiplier>0.10</BANW_HealthBonusMultiplier>
+          </statOffsets>
+        </skill>
+      </li>
+      <li>
+        <eleph>200</eleph>
+        <credits>5000000</credits>
+        <skill>
+          <star>4</star>
+          <AbilityTitle>综合强化</AbilityTitle>
+          <AbilityTypeText>综合强化</AbilityTypeText>
+          <AbilityImagePath>Ability/Icon/Natsu/Natsu_A</AbilityImagePath>
+          <statOffsets>
+            <BANW_FinalDamageMultiplier>0.05</BANW_FinalDamageMultiplier>
+            <BANW_HealBonusMultiplier>0.05</BANW_HealBonusMultiplier>
+          </statOffsets>
+        </skill>
+      </li>
+    </steps>
+  </BANWlLib.StudentGrowth.WeaponGrowthDef>
+  <!-- 单独配置时，将以下字段放入目标学生的 BaStudentUI/WapenUI。
+       每个 li 覆盖指定星级，statOffsets 按整组替换，其他星级继续使用通用加成。
+  <weaponName>专武显示名称</weaponName>
+  <weaponSkills>
+    <li>
+      <star>2</star>
+      <AbilityTitle>专属强化</AbilityTitle>
+      <AbilityTypeText>强化技能+</AbilityTypeText>
+      <AbilityImagePath>Ability/Icon/Mika/Mika_A</AbilityImagePath>
+      <AbilityIntroduction>专属技能说明</AbilityIntroduction>
+      <statOffsets>
+        <BANW_FinalDamageMultiplier>0.08</BANW_FinalDamageMultiplier>
+      </statOffsets>
+    </li>
+  </weaponSkills>
+  -->
+</Defs>

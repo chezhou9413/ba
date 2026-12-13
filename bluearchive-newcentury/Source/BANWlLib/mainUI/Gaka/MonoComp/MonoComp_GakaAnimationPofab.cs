@@ -30,11 +30,12 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
         //视频组件。
         public GameObject Clip1;
         public VideoPlayer videoPlayer;
+        private AudioSource introAudio;
 
-        //开场计时和双击跳过使用同一个界面时钟。
+        //开场计时结束和双击跳过共用同一个视频交接点。
+        private const float IntroDuration = 6f;
         private float lastSkipTime = -1f;
-        private float introEndsAt;
-        private bool introFinished;
+        private Tween introTimer;
         private Sequence flashSequence;
         private Sequence resultTransitionSequence;
 
@@ -76,6 +77,12 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
             Clip1 = transform.Find("Clip1").gameObject;
             videoPlayer = Clip1.GetComponent<VideoPlayer>();
             videoPlayer.playOnAwake = false;
+            //开场用 VP8 避开 Vulkan H.264 解码器，Waylith 的 WebM 播放器只处理画面。
+            videoPlayer.audioOutputMode = VideoAudioOutputMode.None;
+            introAudio = Clip1.AddComponent<AudioSource>();
+            introAudio.playOnAwake = false;
+            videoPlayer.sendFrameReadyEvents = true;
+            videoPlayer.frameReady += PlayIntroAudio;
             videoPlayer.errorReceived += OnVideoError;
             CacheChildReferences();
             drawCost = tenGacha ? 1200 : 120;
@@ -126,7 +133,8 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
                 }
                 //过场和结果页覆盖卡池预览，暂停底层播放直到最后一次展示结束。
                 GakaMapData.preview.Pause();
-                introEndsAt = Time.unscaledTime + 6f;
+                introTimer = DOVirtual.DelayedCall(IntroDuration, OnVideoEnd)
+                    .SetLink(gameObject, LinkBehaviour.KillOnDisable);
                 videoPlayer.Play();
             }
             catch (System.Exception error)
@@ -165,29 +173,56 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
             }
         }
 
+        //首次出画和跳转后的第一帧按实际视频时间起音，避免解码准备期间提前播放。
+        private void PlayIntroAudio(VideoPlayer source, long frame)
+        {
+            source.sendFrameReadyEvents = false;
+            if (!LoopBGMManager.TryGetEffect("抽卡开场", out var clip)) return;
+            try
+            {
+                introAudio.clip = clip;
+                introAudio.volume = Prefs.VolumeGame;
+                introAudio.Play();
+                introAudio.time = (float)source.time;
+            }
+            catch (System.InvalidOperationException error)
+            {
+                Log.Warning($"[抽卡UI] 开场原声播放失败，继续展示本次招募结果。{error}");
+            }
+        }
+
         //双击鼠标左键或连按两次 Esc 只跳过开场，签名、翻牌和结果页不响应 Esc。
         private void Update()
         {
-            if (introFinished) return;
-            if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(global::UnityEngine.KeyCode.Escape)) RequestSkip();
-            if (Time.unscaledTime < introEndsAt) return;
-            introFinished = true;
-            FadeToWhite(Flash2, 2f).OnComplete(() => StartCoroutine(RunStage(ActivateClip2AndSetup())));
+            if (introTimer == null) return;
+            if (!Input.GetKeyDown(global::UnityEngine.KeyCode.Escape) && !Input.GetMouseButtonDown(0)) return;
+
+            float now = Time.time;
+            if (now - lastSkipTime <= 0.3f)
+            {
+                introAudio.Stop();
+                videoPlayer.sendFrameReadyEvents = true;
+                videoPlayer.time = IntroDuration;
+                OnVideoEnd();
+            }
+            lastSkipTime = now;
         }
 
-        //只提前开场结束时间，跳过后继续走正常转场和结果展示。
-        private void RequestSkip()
+        //开场只结束一次，白幕完全遮住视频后再播放签名入场。
+        private void OnVideoEnd()
         {
-            float now = Time.unscaledTime;
-            if (now - lastSkipTime <= .3f) introEndsAt = now;
-            lastSkipTime = now;
+            if (introTimer == null) return;
+            introTimer.Kill();
+            introTimer = null;
+            FadeToWhite(Flash2, 2f).OnComplete(() => StartCoroutine(RunStage(ActivateClip2AndSetup())));
         }
 
         //视频解码失败时仍展示已结算的卡片。
         private void OnVideoError(VideoPlayer source, string message)
         {
+            introAudio.Stop();
             Log.Warning($"[抽卡UI] 开场视频播放失败，继续展示本次招募结果。{message}");
-            introEndsAt = Time.unscaledTime;
+            OnVideoEnd();
         }
 
         //协程跨帧后已离开启动时的异常处理，创建卡面失败也要释放返回锁。
@@ -428,10 +463,15 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
                });
         }
 
-        //界面关闭时解除视频回调并取消仍持有该界面的白幕序列。
+        //界面关闭时解除视频回调并取消开场计时和白幕序列。
         private void OnDestroy()
         {
-            if (videoPlayer != null) videoPlayer.errorReceived -= OnVideoError;
+            if (videoPlayer != null)
+            {
+                videoPlayer.frameReady -= PlayIntroAudio;
+                videoPlayer.errorReceived -= OnVideoError;
+            }
+            introTimer?.Kill();
             flashSequence?.Kill();
             resultTransitionSequence?.Kill();
             if (GakaMapData.activeAnimation == this)

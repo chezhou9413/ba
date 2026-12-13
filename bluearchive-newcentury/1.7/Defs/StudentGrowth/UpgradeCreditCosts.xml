@@ -9,6 +9,13 @@
       <li><key>BANW_Huodongbaogao_C</key><value>14000</value></li>
       <li><key>BANW_Huodongbaogao_D</key><value>70000</value></li>
     </reportCosts>
+    <!-- 按目标星级配置单次神秘解放消耗的信用点。 -->
+    <starCosts>
+      <li><key>2</key><value>10000</value></li>
+      <li><key>3</key><value>40000</value></li>
+      <li><key>4</key><value>200000</value></li>
+      <li><key>5</key><value>1000000</value></li>
+    </starCosts>
     <!-- key 是目标阶数，value 是从上一阶升到该阶的信用点费用。跨阶和多件升级逐笔相加。 -->
     <equipmentCosts>
       <li><key>2</key><value>10388</value></li>

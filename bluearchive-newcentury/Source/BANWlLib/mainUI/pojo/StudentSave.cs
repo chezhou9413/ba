@@ -11,6 +11,8 @@ namespace BANWlLib.mainUI.pojo
         public int StudentLvInt = 0;
         public int StudentExtra = 0;
         public int CurrentStarLevel = 1;
+        //五星学生从专一开始，专武进度随培养记录保留。
+        public int WeaponRank = 1;
         public Dictionary<string, int> SkillXPs;
 
         //构造空学生保存数据，满足 Scribe 深度序列化创建实例的要求。
@@ -43,6 +45,7 @@ namespace BANWlLib.mainUI.pojo
             Scribe_Values.Look(ref StudentLvInt, "StudentLvInt", 0);
             Scribe_Values.Look(ref StudentExtra, "StudentExtra", 0);
             Scribe_Values.Look(ref CurrentStarLevel, "CurrentStarLevel", 1);
+            Scribe_Values.Look(ref WeaponRank, "WeaponRank", 1);
             Scribe_Collections.Look(ref SkillXPs, "SkillXPs", LookMode.Value, LookMode.Value);
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)

@@ -167,8 +167,8 @@ namespace MyCoolMusicMod
                 }
             }
 
-            //按钮和成长演出共用初始化时加载的界面音效。
-            private static bool TryGetEffect(string name, out AudioClip clip)
+            //按钮、成长和抽卡演出共用初始化时加载的界面音效。
+            internal static bool TryGetEffect(string name, out AudioClip clip)
             {
                 if (audioPool.TryGetValue(name, out clip)) return true;
                 Log.Warning($"[BA UI音频] UI音效未能加载：{name}，请检查前面的音频加载日志。");

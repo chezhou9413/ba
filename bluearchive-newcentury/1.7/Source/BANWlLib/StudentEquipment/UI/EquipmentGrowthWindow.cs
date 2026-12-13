@@ -27,11 +27,10 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
     private ScrollRect materialScroll;
     private AudioSource resultSound;
     private Button confirm;
-    private Text balance, fee;
+    private Text fee;
     private EquipmentGrowthModeToggle modeToggle;
     private EquipmentGrowthPlan plan;
     private bool batch = true, shortagesOnly, dirty, inputLocked;
-    private int shopIndex = -1, creditBalance;
     private float? resultStartedAt;
     private float resultDuration;
 
@@ -41,6 +40,8 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
         var shade = EquipmentView.Create("EquipmentGrowthWindow", UiMapData.mainUI.transform);
         var window = shade.gameObject.AddComponent<EquipmentGrowthWindow>();
         window.body = (RectTransform)shade.Find("Dialog");
+        //在 1920 × 1080 参考画布上占约 93% 的宽度，控件和点击范围随弹窗等比缩放。
+        window.body.localScale = Vector3.one * 1.13f;
         //升阶尾音比弹窗动画稍长，挂在下层装备页上让它自然播完。
         window.resultSound = equipmentPage.AddComponent<AudioSource>();
         window.Build();
@@ -70,23 +71,12 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
         modeToggle = new EquipmentGrowthModeToggle(mode.transform);
         EditButton(body, "Filter", () => { shortagesOnly = !shortagesOnly; Refresh(); });
         confirm = EditButton(body, "Confirm", ConfirmGrowth);
-        balance = Text(body, "Credits");
+        //持有量由顶栏显示，弹窗只在信用点图标旁显示本次升阶总价。
+        body.Find("Credits").gameObject.SetActive(false);
         fee = Text(body, "CreditBar/Cost");
-        LayoutCredits();
-    }
-
-    //将材料列表与状态提示之间的空间分给余额和消耗，避免两行互相覆盖。
-    private void LayoutCredits()
-    {
-        var bar = (RectTransform)body.Find("CreditBar");
-        bar.anchoredPosition = new Vector2(837, -624);
-        bar.sizeDelta = new Vector2(404, 88);
-        ((RectTransform)bar.Find("Ticket")).anchoredPosition = new Vector2(46, -44);
-        balance.rectTransform.sizeDelta = new Vector2(298, 56);
-        balance.rectTransform.anchoredPosition = new Vector2(1071, -653);
-        FitBalance(balance, 44);
-        fee.rectTransform.anchoredPosition = new Vector2(234, -71);
-        FitLine(fee, 14);
+        fee.rectTransform.sizeDelta = new Vector2(298, 56);
+        fee.rectTransform.anchoredPosition = new Vector2(234, -35);
+        FitBalance(fee, 44);
     }
 
     //结算时拦住鼠标和键盘操作，让其余按钮保持当前颜色。
@@ -105,15 +95,9 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
         materialScroll.verticalNormalizedPosition = 1f;
     }
 
-    //返回本页时恢复原有页面层级，并读取购买后的实际余额。
+    //返回本页时读取购买后的实际余额。
     private void OnEnable()
     {
-        if (shopIndex >= 0)
-        {
-            UiMapData.mainUI.transform.Find("shangdian").SetSiblingIndex(shopIndex);
-            UiMapData.isOpenShop = false;
-            shopIndex = -1;
-        }
         WarehouseStock.Current.Changed += MarkDirty;
         Refresh(true);
     }
@@ -169,14 +153,14 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
     private void Refresh(bool snap = false)
     {
         dirty = false;
-        RefreshBalance();
         for (int i = 0; i < equippedRows.Length; i++) RefreshRow(i, snap);
         modeToggle.Set(batch);
         body.Find("Filter/Tick").gameObject.SetActive(shortagesOnly);
         BindMaterials();
         int cost = plan.Credits;
-        fee.text = $"消耗 {cost:N0} 信用点";
-        fee.color = creditBalance < cost ? new Color32(255, 147, 140, 255) : new Color32(206, 227, 242, 255);
+        int creditBalance = WarehouseStock.Current.CreditBalance;
+        fee.text = cost.ToString("N0");
+        fee.color = creditBalance < cost ? new Color32(255, 147, 140, 255) : Color.white;
         bool missingDesigns = plan.Materials.Any(p => WarehouseStock.Current.Count(p.Key) < p.Value);
         confirm.interactable = plan.HasChanges && !missingDesigns && creditBalance >= cost;
         Text(body, "Confirm/Caption").text = batch ? "一次成长" : "确认成长";
@@ -184,13 +168,6 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
         if (creditBalance < cost)
             status += (missingDesigns ? "，" : "") + $"信用点还差 {cost - creditBalance:N0}";
         Text(body, "Status").text = status;
-    }
-
-    //打开面板和结算后都显示仓库中的信用点余额。
-    private void RefreshBalance()
-    {
-        creditBalance = WarehouseStock.Current.CreditBalance;
-        balance.text = creditBalance.ToString("N0");
     }
 
     //槽框始终占据原位，空槽只显示居中的 Empty，已穿戴的槽才绑定升阶控件。
@@ -273,9 +250,6 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
             Text(body, "Status").text = "商店暂无此材料";
             return;
         }
-        var shop = UiMapData.mainUI.transform.Find("shangdian");
-        shopIndex = shop.GetSiblingIndex();
-        shop.SetSiblingIndex(UiMapData.mainUI.transform.Find("cangku").GetSiblingIndex());
         gameObject.SetActive(false);
     }
 
@@ -300,7 +274,6 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
     {
         resultStartedAt = Time.unscaledTime;
         LoopBGMManager.PlayUiOneShot(resultSound, "equip_levelup");
-        RefreshBalance();
         materialScroll.StopMovement();
         var litSources = new HashSet<Image>();
         float delay = 0f;

@@ -1,6 +1,7 @@
 using BANWlLib.BaDef;
 using BANWlLib.KindStats;
 using BANWlLib.StudentEquipment;
+using BANWlLib.StudentGrowth;
 using BANWlLib.Warehouse;
 using BANWlLib.mainUI.Mission.GameComp;
 using BANWlLib.mainUI.Mission.MonoComp;
@@ -250,6 +251,21 @@ namespace BANWlLib.Tool
                    StudentIdentityUtility.GetStudentId(selectedStudentId) == studentId;
         }
 
+        //首次招募或培养时写入初始星级和对应进度，重新招募保留原有培养记录。
+        internal static StudentSave GetOrCreateStudentSave(StudentData student, BaStudentDef def)
+        {
+            var tracker = GetTracker();
+            var save = GetStudentSave(tracker, student.DefName);
+            if (save != null) return save;
+            if (student.StudentPawn != null) return GetOrCreateStudentSave(student.StudentPawn);
+
+            save = new StudentSave(student.DefName, 0f, student.StudentLv, StudentStarProgress.InitialProgress(def),
+                StudentStarProgress.InitialRank(def), new Dictionary<string, int>());
+            tracker.studentSaves.Add(save);
+            return save;
+        }
+
+        //已有地图角色时，按其实时等级和进度创建培养记录。
         public static StudentSave GetOrCreateStudentSave(Pawn pawn)
         {
             ManualDataGameComp tracker = GetTracker();
@@ -276,6 +292,7 @@ namespace BANWlLib.Tool
             return studentSave;
         }
 
+        //读取地图角色对应学生的原始星级。
         public static int GetDefaultStarLevel(Pawn pawn)
         {
             if (pawn == null)
@@ -286,7 +303,7 @@ namespace BANWlLib.Tool
             BaStudentDef studentDef;
             if (StudentIdentityUtility.TryGetStudentDef(StudentIdentityUtility.GetStudentId(pawn), out studentDef) && studentDef?.baStudentData != null)
             {
-                return UnityEngine.Mathf.Max(1, studentDef.baStudentData.StarCont);
+                return StudentStarProgress.InitialRank(studentDef);
             }
 
             return 1;

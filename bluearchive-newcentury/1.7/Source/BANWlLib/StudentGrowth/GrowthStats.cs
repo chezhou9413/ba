@@ -4,7 +4,6 @@ using System.Linq;
 using BANWlLib.BaDef;
 using BANWlLib.BattleSystem;
 using BANWlLib.mainUI.pojo;
-using BANWlLib.Tool;
 using BANWlLib.WeaponRestrictions;
 using RimWorld;
 using Verse;
@@ -21,17 +20,13 @@ internal sealed class GrowthStats
     private readonly float health, attack, heal, healthRank, attackRank, attackFlat, healRank;
 
     //同一次选书复用武器、阶级和装备，加减数量时无需遍历全游戏的武器定义。
-    internal GrowthStats(StudentData student, BaStudentDef def, int? previewRank = null)
+    internal GrowthStats(StudentData student, BaStudentDef def, int? previewRank = null, int? weaponRank = null)
     {
         race = def.kindDef.race;
         var pawn = student.StudentPawn;
         var basis = def.kindDef.GetModExtension<BattleBaseStatExtension>();
         var growth = def.kindDef.GetModExtension<BattleStarGrowthExtension>();
-        var save = StudentRosterUtility.GetStudentSave(StudentRosterUtility.GetTracker(), student.DefName);
-        int extra = save?.StudentExtra ?? race.GetCompProperties<HumanIntPropertyCompProperties>()?.defaultValue ?? 0;
-        var thresholds = race.GetCompProperties<DamageReductionCompProperties>()?.customValueThresholds;
-        int rank = previewRank ?? (pawn != null ? StudentRankUtility.GetCurrentRankLevel(pawn) :
-            StudentStarProgress.RankAt(thresholds, extra));
+        int rank = previewRank ?? StudentStarProgress.Display(student, def);
         health = pawn == null ? basis?.initialHealth ?? 0 : BattleStatUtility.GetInitialHealth(pawn);
         heal = basis?.initialHeal ?? 0;
         ThingDef weapon = pawn != null ? pawn.equipment?.Primary?.def : StudentWeapon(def.kindDef);
@@ -49,11 +44,12 @@ internal sealed class GrowthStats
         var equipment = student.equipment.Select(e => e.Apparel).Union(clothes).ToList();
         if (weapon != null) equipment.Add(weapon);
         gear = equipment.Where(e => e.equippedStatOffsets != null).SelectMany(e => e.equippedStatOffsets)
+            .Concat(WeaponGrowthDef.Current.Offsets(def, weaponRank ?? WeaponGrowthPlan.RankOf(student, def)))
             .GroupBy(m => m.stat).ToDictionary(g => g.Key, g => g.Sum(m => m.value));
     }
 
     //待命学生使用 PawnKind 武器标签指定的默认武器。
-    private static ThingDef StudentWeapon(PawnKindDef kind) =>
+    internal static ThingDef StudentWeapon(PawnKindDef kind) =>
         kind.GetModExtension<WeaponWhitelistKindExtension>()?.allowedWeapons.FirstOrDefault() ??
         (kind.weaponTags == null ? null : DefDatabase<ThingDef>.AllDefsListForReading.FirstOrDefault(d => d.IsWeapon &&
             d.weaponTags != null && d.weaponTags.Any(kind.weaponTags.Contains)));
