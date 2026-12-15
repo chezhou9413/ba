@@ -20,6 +20,9 @@
 			<CharacterimageOffsetX>50</CharacterimageOffsetX>
 			<!-- 角色立绘在Y轴上的偏移量，单位像素 -->
 			<CharacterimageOffsetY>-50</CharacterimageOffsetY>
+			<StarUpPortraitScale>1.073</StarUpPortraitScale>
+			<StarUpPortraitOffsetX>2.8</StarUpPortraitOffsetX>
+			<StarUpPortraitOffsetY>34.4</StarUpPortraitOffsetY>
 			<!-- 角色类型标签路径，用于显示学生的类型标签 -->
 			<CharacterTypePath>ManuaUI/Type/Assault</CharacterTypePath>
 			<!-- 角色的星星数量 -->

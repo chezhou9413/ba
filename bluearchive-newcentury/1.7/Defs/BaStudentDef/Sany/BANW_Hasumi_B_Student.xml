@@ -20,6 +20,9 @@
 			<CharacterimageOffsetX>50</CharacterimageOffsetX>
 			
 			<CharacterimageOffsetY>-80</CharacterimageOffsetY>
+			<StarUpPortraitScale>0.977</StarUpPortraitScale>
+			<StarUpPortraitOffsetX>-0.8</StarUpPortraitOffsetX>
+			<StarUpPortraitOffsetY>35.9</StarUpPortraitOffsetY>
 			
 			<CharacterTypePath>ManuaUI/Type/Assault</CharacterTypePath>
 			

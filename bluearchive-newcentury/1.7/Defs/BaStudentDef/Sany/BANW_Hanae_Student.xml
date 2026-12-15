@@ -20,6 +20,9 @@
 			<CharacterimageOffsetX>100</CharacterimageOffsetX>
 			
 			<CharacterimageOffsetY>-50</CharacterimageOffsetY>
+			<StarUpPortraitScale>0.962</StarUpPortraitScale>
+			<StarUpPortraitOffsetX>4.5</StarUpPortraitOffsetX>
+			<StarUpPortraitOffsetY>33.8</StarUpPortraitOffsetY>
 			
 			<CharacterTypePath>ManuaUI/Type/支援</CharacterTypePath>
 			

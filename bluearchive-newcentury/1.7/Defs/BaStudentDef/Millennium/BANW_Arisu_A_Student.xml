@@ -13,6 +13,9 @@
       <CharacterimageOffsetSize>1.5</CharacterimageOffsetSize>
       <CharacterimageOffsetX>20</CharacterimageOffsetX>
       <CharacterimageOffsetY>-50</CharacterimageOffsetY>
+      <StarUpPortraitScale>1.062</StarUpPortraitScale>
+      <StarUpPortraitOffsetX>4</StarUpPortraitOffsetX>
+      <StarUpPortraitOffsetY>35</StarUpPortraitOffsetY>
       <CharacterTypePath>ManuaUI/Type/Assault</CharacterTypePath>
       <CharacterStarCount>3</CharacterStarCount>
       <infotagImagePath1>ManuaUI/Type/输出</infotagImagePath1>

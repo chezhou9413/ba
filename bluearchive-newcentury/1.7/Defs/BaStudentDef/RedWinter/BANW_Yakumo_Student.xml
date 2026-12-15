@@ -21,6 +21,9 @@
 			<CharacterimageOffsetX>60</CharacterimageOffsetX>
 			<!-- 角色立绘在Y轴上的偏移量，单位像素 -->
 			<CharacterimageOffsetY>-100</CharacterimageOffsetY>
+			<StarUpPortraitScale>0.888</StarUpPortraitScale>
+			<StarUpPortraitOffsetX>3.5</StarUpPortraitOffsetX>
+			<StarUpPortraitOffsetY>30.9</StarUpPortraitOffsetY>
 			<!-- 角色类型标签路径，用于显示学生的类型标签 -->
 			<CharacterTypePath>ManuaUI/Type/支援</CharacterTypePath>
 			<!-- 角色的星星数量 -->
