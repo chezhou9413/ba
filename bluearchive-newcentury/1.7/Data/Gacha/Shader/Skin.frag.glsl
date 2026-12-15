@@ -1,0 +1,112 @@
+#version 450
+layout(set = 2, binding = 0, std140) uniform MaterialUniforms
+{
+    vec4 _WorldSpaceCameraPos;
+    vec4 _MxCharShadowTone;
+    vec4 _MxCharLightData;
+    vec4 _ShadowTint;
+    vec4 _ShadowLightDir;
+    vec4 unity_SHAr;
+    vec4 unity_SHAg;
+    vec4 unity_SHAb;
+    vec4 unity_SHBr;
+    vec4 unity_SHBg;
+    vec4 unity_SHBb;
+    vec4 unity_SHC;
+    vec4 _MxCharLightDir;
+    vec4 _MxCharLightTone;
+    vec4 _Tint;
+    vec4 _CodeAddColor;
+    vec4 _CodeMultiplyColor;
+    vec4 _CodeAddRimColor;
+    vec4 _BlushColor;
+    float _ShadowThreshold;
+    float _MaskGSensitivity;
+    float _RimAreaMultiplier;
+    float _RimAreaLeveler;
+    float _RimStrength;
+    float _SpecMultiplier;
+    float _SpecLeveler;
+    float _SpecStrength;
+    float _BlushStrength;
+    float _RimUnitySrgb_MainTex;
+    float _RimUnitySrgb_MaskTex;
+} material;
+layout(set = 2, binding = 1) uniform sampler2D _MainTex;
+layout(set = 2, binding = 2) uniform sampler2D _MaskTex;
+vec4 baSample(vec4 sampleValue, float srgb)
+{
+    vec3 c = sampleValue.rgb;
+    vec3 rgb = mix(c / 12.92, pow((c + .055) / 1.055, vec3(2.4)), greaterThan(c, vec3(.04045)));
+    return vec4(mix(c, rgb, srgb), sampleValue.a);
+}
+layout(location = 0) in vec2 vs_TEXCOORD0;
+layout(location = 1) in vec4 vs_TEXCOORD1;
+layout(location = 2) in vec3 vs_TEXCOORD2;
+layout(location = 3) in vec4 vs_TEXCOORD3;
+layout(location = 4) in vec4 vs_TEXCOORD4;
+layout(location = 5) in vec3 vs_TEXCOORD5;
+layout(location = 0) out vec4 SV_Target0;
+float u_xlat0;
+vec4 u_xlat16_0;
+vec3 u_xlat16_1;
+float u_xlat16_2;
+vec3 u_xlat16_3;
+vec2 u_xlat4;
+vec3 u_xlat5;
+vec3 u_xlat16_7;
+float u_xlat16_16;
+void main()
+{
+    u_xlat0 = dot(vs_TEXCOORD1.xyz, vec3(material._MxCharLightDir.x, material._MxCharLightDir.y, material._MxCharLightDir.z));
+    u_xlat16_1.x = u_xlat0 * 4.0 + 0.25;
+    u_xlat16_1.x = clamp(u_xlat16_1.x, 0.0, 1.0);
+    u_xlat16_1.x = u_xlat16_1.x * 0.399999976 + 0.300000012;
+    u_xlat16_1.xyz = u_xlat16_1.xxx * material._MxCharLightTone.xyz;
+    u_xlat16_16 = dot(vs_TEXCOORD1.xyz, vs_TEXCOORD5.xyz);
+    u_xlat16_2 = dot(vs_TEXCOORD1.xyz, vs_TEXCOORD2.xyz);
+    u_xlat16_16 = u_xlat16_2 * 0.769999981 + u_xlat16_16;
+    u_xlat16_2 = (-u_xlat16_2) + 1.0;
+    u_xlat16_0.xyz = baSample(texture(_MaskTex, vec2((vs_TEXCOORD0.xy).x, 1.0-(vs_TEXCOORD0.xy).y), 0.0), material._RimUnitySrgb_MaskTex).xyz;
+    u_xlat16_7.x = u_xlat16_0.y * 2.0 + -1.0;
+    u_xlat16_16 = (-u_xlat16_7.x) * material._MaskGSensitivity + u_xlat16_16;
+    //从镜头略上方补光，侧脸和下巴随法线转向逐渐保留原阴影。
+    vec3 fillDir = normalize(vs_TEXCOORD2.xyz + .20 * material._MxCharLightDir.xyz);
+    float facing = dot(normalize(vs_TEXCOORD1.xyz), fillDir);
+    float fill = .92 * smoothstep(0.0, .72, facing);
+    float keyLight = smoothstep(-.25, .25, u_xlat16_16 - vs_TEXCOORD4.w);
+    u_xlat16_7.xyz = mix(vs_TEXCOORD4.xyz, material._MxCharLightTone.xyz, mix(keyLight, 1.0, fill));
+    u_xlat16_7.xyz = u_xlat16_7.xyz * material._MxCharLightData.xxx + vs_TEXCOORD3.xyz;
+    u_xlat16_16 = u_xlat16_2 * material._RimAreaMultiplier + (-material._RimAreaLeveler);
+    u_xlat16_16 = clamp(u_xlat16_16, 0.0, 1.0);
+    u_xlat16_2 = u_xlat16_2 * u_xlat16_2;
+    u_xlat16_16 = u_xlat16_16 * vs_TEXCOORD1.w;
+    u_xlat16_16 = u_xlat16_16 * material._RimStrength;
+    u_xlat16_16 = u_xlat16_16 * material._MxCharLightData.x;
+    u_xlat16_1.xyz = vec3(u_xlat16_16) * u_xlat16_1.xyz + u_xlat16_7.xyz;
+    u_xlat5.xz = vs_TEXCOORD2.xz + vec2(material._MxCharLightDir.x, material._MxCharLightDir.z);
+    u_xlat4.x = dot(u_xlat5.xz, u_xlat5.xz);
+    u_xlat4.x = max(u_xlat4.x, 1.17549435e-38);
+    u_xlat4.x = inversesqrt(u_xlat4.x);
+    u_xlat5.xz = u_xlat5.xz * u_xlat4.xx;
+    u_xlat4.x = dot(vs_TEXCOORD1.xz, vs_TEXCOORD1.xz);
+    u_xlat4.x = max(u_xlat4.x, 1.17549435e-38);
+    u_xlat4.x = inversesqrt(u_xlat4.x);
+    u_xlat4.xy = u_xlat4.xx * vs_TEXCOORD1.xz;
+    u_xlat16_16 = dot(u_xlat4.xy, u_xlat5.xz);
+    u_xlat16_16 = u_xlat16_16 * material._SpecMultiplier + (-material._SpecLeveler);
+    u_xlat16_16 = clamp(u_xlat16_16, 0.0, 1.0);
+    u_xlat16_16 = u_xlat16_0.x * u_xlat16_16;
+    u_xlat16_7.x = u_xlat16_0.z * material._BlushStrength;
+    u_xlat16_1.xyz = vec3(u_xlat16_16) * vec3(vec3(material._SpecStrength, material._SpecStrength, material._SpecStrength)) + u_xlat16_1.xyz;
+    u_xlat16_3.xyz = material._BlushColor.xyz + vec3(-1.0, -1.0, -1.0);
+    u_xlat16_7.xyz = u_xlat16_7.xxx * u_xlat16_3.xyz + vec3(1.0, 1.0, 1.0);
+    u_xlat16_1.xyz = u_xlat16_1.xyz * u_xlat16_7.xyz;
+    u_xlat16_0 = baSample(texture(_MainTex, vec2((vs_TEXCOORD0.xy).x, 1.0-(vs_TEXCOORD0.xy).y), 0.0), material._RimUnitySrgb_MainTex);
+    u_xlat16_0 = u_xlat16_0 * material._Tint;
+    u_xlat16_1.xyz = u_xlat16_0.xyz * u_xlat16_1.xyz;
+    SV_Target0.w = u_xlat16_0.w;
+    u_xlat16_1.xyz = u_xlat16_1.xyz * material._CodeMultiplyColor.xyz + material._CodeAddColor.xyz;
+    SV_Target0.xyz = vec3(u_xlat16_2) * material._CodeAddRimColor.xyz + u_xlat16_1.xyz;
+    return;
+}

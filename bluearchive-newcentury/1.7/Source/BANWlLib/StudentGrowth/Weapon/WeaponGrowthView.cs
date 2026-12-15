@@ -57,7 +57,7 @@ internal sealed class WeaponGrowthView
         FitLine(name, 16);
         ownedStars = StarRow(body, 377, 374, 37);
         Art(body, "能力值", 39, 434, 546, 41);
-        Label(body, "能力值", 39, 432, 546, 42, 26, color: Color.white);
+        Label(body, "专武加成", 39, 432, 546, 42, 26, color: Color.white);
         Art(body, "能力数值框", 37, 476, 549, 196);
         Label(body, "星级", 55, 477, 99, 44, 23, TextAnchor.MiddleLeft, DetailBlue);
         currentStars = StarRow(body, 161, 481, 34);
@@ -122,7 +122,7 @@ internal sealed class WeaponGrowthView
         }
     }
 
-    //仅在学生或星级发生变化时计算整组属性。
+    //两列仅显示专武本身提供的点数，满星时保留当前加成。
     internal void Bind(WeaponGrowthPlan plan)
     {
         var def = plan.Definition;
@@ -135,17 +135,23 @@ internal sealed class WeaponGrowthView
         ShowStars(ownedStars, plan.Rank, true);
         ShowStars(currentStars, plan.Rank);
         ShowStars(nextStars, target);
-        var before = new GrowthStats(plan.Student, def, weaponRank: plan.Rank).At(plan.Student.StudentLv);
-        var after = plan.Maxed ? before : new GrowthStats(plan.Student, def, weaponRank: target).At(plan.Student.StudentLv);
-        int[] order = { 1, 0, 3 };
-        for (int i = 0; i < order.Length; i++)
-        {
-            current[i].text = before[order[i]];
-            next[i].text = after[order[i]];
-            next[i].color = next[i].text == current[i].text ? Ink : Increase;
-        }
+        var growth = WeaponGrowthDef.Current;
+        var before = growth.BonusAt(def, plan.Rank);
+        var after = plan.Maxed ? before : growth.BonusAt(def, target);
+        ShowBonus(0, before.Attack, after.Attack);
+        ShowBonus(1, before.Health, after.Health);
+        ShowBonus(2, before.Heal, after.Heal);
         skills.Bind(plan);
         RefreshCosts(plan);
+    }
+
+    //有加成时标出正号，只将下一星增加的数值标绿。
+    private void ShowBonus(int row, float before, float after)
+    {
+        const string format = "+#,0.##;-#,0.##;0";
+        current[row].text = before.ToString(format);
+        next[row].text = after.ToString(format);
+        next[row].color = after > before ? Increase : Ink;
     }
 
     //余额变化只更新材料数量、总价和确认权限。

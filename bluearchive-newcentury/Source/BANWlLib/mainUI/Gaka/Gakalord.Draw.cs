@@ -4,6 +4,7 @@ using BANWlLib.BaDef;
 using System.Collections.Generic;
 using System.Linq;
 using BANWlLib.mainUI.Gaka.MonoComp;
+using BANWlLib.StudentGrowth;
 using BANWlLib.uicreater.tool;
 using BANWlLib.Warehouse;
 using MyCoolMusicMod.MyCoolMusicMod;
@@ -58,6 +59,7 @@ namespace BANWlLib.mainUI.Gaka
                 List<BaStudentDef> students = tenGacha ? DrawTen() : new List<BaStudentDef> { DrawOne() };
                 if (students.Count != (tenGacha ? 10 : 1) || students.Any(student => student?.baStudentData == null || student.kindDef?.race == null))
                     throw new InvalidOperationException("卡池返回了缺失的学生或学生数据，请检查卡池定义。");
+                prepared.Prepare(students.Select(StudentStarProgress.InitialRank).ToArray());
 
                 if (!free)
                 {
@@ -111,6 +113,7 @@ namespace BANWlLib.mainUI.Gaka
                 GakaMapData.activeAnimation = null;
                 UiMapData.isLocKBack = false;
             }
+            animation.ReleaseScene();
             animation.gameObject.SetActive(false);
             GameObject.Destroy(animation.gameObject);
         }

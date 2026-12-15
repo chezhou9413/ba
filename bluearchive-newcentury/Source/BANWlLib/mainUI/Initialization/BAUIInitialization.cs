@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using BANWlLib.mainUI.Gaka;
 using BANWlLib.mainUI.Mission;
 using BANWlLib.mainUI.StudentManual;
 using MyCoolMusicMod.MyCoolMusicMod;
@@ -19,6 +20,7 @@ internal sealed class BAUIInitialization : IDisposable
         ("准备界面资源", PrepareResources),
         ("载入什亭之匣主页", LoadHome),
         ("载入学生招募", UICoreStart.InitializeRecruitmentUI),
+        ("预载抽卡演出", Gakalord.PreloadPresentation),
         ("整理商店商品", UICoreStart.InitializeShopUI),
         ("请求界面音效", LoopBGMManager.EnsureAudioLoaded),
         ("整理学生手册", ManualLord.lord),

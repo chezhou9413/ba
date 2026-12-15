@@ -17,16 +17,20 @@ internal sealed class GrowthStats
     private readonly ThingDef race;
     private readonly Dictionary<StatDef, float> gear;
     private readonly TraitDegreeData[] traits;
+    private readonly WeaponBonus weaponBonus;
     private readonly float health, attack, heal, healthRank, attackRank, attackFlat, healRank;
 
     //同一次选书复用武器、阶级和装备，加减数量时无需遍历全游戏的武器定义。
-    internal GrowthStats(StudentData student, BaStudentDef def, int? previewRank = null, int? weaponRank = null)
+    internal GrowthStats(StudentData student, BaStudentDef def, int? previewRank = null)
     {
         race = def.kindDef.race;
         var pawn = student.StudentPawn;
         var basis = def.kindDef.GetModExtension<BattleBaseStatExtension>();
         var growth = def.kindDef.GetModExtension<BattleStarGrowthExtension>();
         int rank = previewRank ?? StudentStarProgress.Display(student, def);
+        int weaponRank = WeaponGrowthPlan.RankOf(student, def, rank);
+        var weaponGrowth = WeaponGrowthDef.Current;
+        weaponBonus = weaponGrowth.BonusAt(def, weaponRank);
         health = pawn == null ? basis?.initialHealth ?? 0 : BattleStatUtility.GetInitialHealth(pawn);
         heal = basis?.initialHeal ?? 0;
         ThingDef weapon = pawn != null ? pawn.equipment?.Primary?.def : StudentWeapon(def.kindDef);
@@ -44,7 +48,7 @@ internal sealed class GrowthStats
         var equipment = student.equipment.Select(e => e.Apparel).Union(clothes).ToList();
         if (weapon != null) equipment.Add(weapon);
         gear = equipment.Where(e => e.equippedStatOffsets != null).SelectMany(e => e.equippedStatOffsets)
-            .Concat(WeaponGrowthDef.Current.Offsets(def, weaponRank ?? WeaponGrowthPlan.RankOf(student, def)))
+            .Concat(weaponGrowth.Offsets(def, weaponRank))
             .GroupBy(m => m.stat).ToDictionary(g => g.Key, g => g.Sum(m => m.value));
     }
 
@@ -72,6 +76,8 @@ internal sealed class GrowthStats
             (1f + Stat(BANW_FinalDamageMultiplier));
         float healing = ((heal + Stat(BANW_InitialHeal)) * (1f + Stat(BANW_HealLevelMultiplier)) * healRank +
             Stat(BANW_HealFlatBonus)) * (1f + Stat(BANW_HealBonusMultiplier));
-        return new[] { hp.ToString("0.#"), power.ToString("0.#"), Stat(StatDefOf.ArmorRating_Sharp).ToString("0.#%"), healing.ToString("0.#") };
+        //学生的等级、星级和百分比加成结算完毕后，再加专武点数。
+        return new[] { (hp + weaponBonus.Health).ToString("0.#"), (power + weaponBonus.Attack).ToString("0.#"),
+            Stat(StatDefOf.ArmorRating_Sharp).ToString("0.#%"), (healing + weaponBonus.Heal).ToString("0.#") };
     }
 }

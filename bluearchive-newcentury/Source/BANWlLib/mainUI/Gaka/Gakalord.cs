@@ -49,7 +49,7 @@ namespace BANWlLib.mainUI.Gaka
             SettingButtomData();
         }
 
-        //绑定入口事件，过场资源在确认抽卡后、扣费前准备。
+        //绑定单抽和十连入口。
         public static void SettingButtomData()
         {
             GakaMapData.GakaUIPet.transform.Find("MainBack/box/Button_one").GetComponent<Button>().onClick.AddListener(() => ConfirmDraw(false));
@@ -174,7 +174,6 @@ namespace BANWlLib.mainUI.Gaka
         public static void ExtGakaData(List<BaStudentDef> extlist)
         {
             GakaMapData.gacaDatas.Clear();
-            GakaMapData.tenGacha = true;
             foreach (BaStudentDef studentDef in extlist)
             {
                 gacaData gacaData = creatGacaData(studentDef);
@@ -191,7 +190,6 @@ namespace BANWlLib.mainUI.Gaka
         {
             ManualDataGameComp tracker = Current.Game.GetComponent<ManualDataGameComp>();
             GakaMapData.gacaDatas.Clear();
-            GakaMapData.tenGacha = false;
             if (extlist != null)
             {
                 gacaData gacaData = creatGacaData(extlist);
@@ -216,14 +214,6 @@ namespace BANWlLib.mainUI.Gaka
 
                 foreach (var reward in rewards)
                     Warehouse.WarehouseStock.Current.Add(reward.Key, reward.Value);
-            }
-            GakaMapData.isP3 = false;
-            foreach (gacaData gacaData in GakaMapData.gacaDatas)
-            {
-                if (gacaData.starNum == 3)
-                {
-                    GakaMapData.isP3 = true;
-                }
             }
         }
         //打开抽卡界面并刷新当前卡池信息。

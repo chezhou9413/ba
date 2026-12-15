@@ -16,8 +16,13 @@ public sealed class EquipmentBonuses : Hediff
     private List<ThingDef> worn = new();
     private BaStudentDef weaponOwner;
     private int weaponRank;
+    private WeaponBonus weaponBonus;
     private HediffStage stage;
     public override HediffStage CurStage => stage ??= BuildStage();
+
+    //战斗时直接用出击和升星时算好的点数，不逐次查询名册或技能。
+    internal static WeaponBonus WeaponOf(Pawn pawn) =>
+        pawn?.health?.hediffSet.GetFirstHediff<EquipmentBonuses>()?.weaponBonus ?? default;
 
     //随场上的小人保存属性来源，读档时无需等待打开手册。
     public override void ExposeData()
@@ -26,7 +31,11 @@ public sealed class EquipmentBonuses : Hediff
         Scribe_Collections.Look(ref worn, "gear", LookMode.Def);
         Scribe_Defs.Look(ref weaponOwner, "weaponOwner");
         Scribe_Values.Look(ref weaponRank, "weaponRank");
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) stage = null;
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            stage = null;
+            weaponBonus = weaponOwner == null ? default : WeaponGrowthDef.Current.BonusAt(weaponOwner, weaponRank);
+        }
     }
 
     //同一属性只写一项，保留来自不同槽位的全部数值。
@@ -45,10 +54,14 @@ public sealed class EquipmentBonuses : Hediff
         var def = HediffDef.Named("BANW_StudentEquipmentBonuses");
         var effect = (EquipmentBonuses)pawn.health.hediffSet.GetFirstHediffOfDef(def);
         var gear = student.equipment.Select(i => i.Apparel).ToList();
-        //出击时地图组件可能尚未初始化，已解放的星数直接取名册记录。
-        int rank = StudentRosterUtility.GetStudentSave(StudentRosterUtility.GetTracker(), student.DefName)?.WeaponRank ?? 1;
-        bool empty = gear.Count == 0 && rank < 2;
-        if (effect == null && empty || effect != null && effect.weaponRank == rank && effect.worn.SequenceEqual(gear)) return;
+        //专一也能提供固定点数，学生未达五星时不使用存档里预设的专一。
+        int rank = StudentIdentityUtility.TryGetStudentDef(student.DefName, out var owner)
+            ? WeaponGrowthPlan.RankOf(student, owner) : 0;
+        if (rank == 0) owner = null;
+        var bonus = WeaponGrowthDef.Current.BonusAt(owner, rank);
+        bool empty = gear.Count == 0 && rank < 2 && bonus == default;
+        if (effect == null && empty || effect != null && effect.weaponOwner == owner &&
+            effect.weaponRank == rank && effect.worn.SequenceEqual(gear)) return;
         var touched = new HashSet<StatDef>();
         if (effect != null)
             foreach (var m in effect.CurStage.statOffsets) touched.Add(m.stat);
@@ -59,7 +72,8 @@ public sealed class EquipmentBonuses : Hediff
             effect ??= (EquipmentBonuses)HediffMaker.MakeHediff(def, pawn);
             effect.worn = gear;
             effect.weaponRank = rank;
-            if (rank >= 2) StudentIdentityUtility.TryGetStudentDef(student.DefName, out effect.weaponOwner);
+            effect.weaponOwner = owner;
+            effect.weaponBonus = bonus;
             effect.stage = effect.BuildStage();
             foreach (var m in effect.stage.statOffsets) touched.Add(m.stat);
             if (add) pawn.health.AddHediff(effect);

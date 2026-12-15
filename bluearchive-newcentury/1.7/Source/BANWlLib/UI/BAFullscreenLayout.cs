@@ -1,7 +1,6 @@
 using BANWlLib.Warehouse;
 using RimUnity;
 using RimUnity.UI;
-using RimUnity.Video;
 
 namespace BANWlLib.mainUI.Initialization;
 
@@ -81,20 +80,13 @@ internal static class BAFullscreenLayout
         WarehouseWidgets.FitLine(label, 18);
     }
 
-    //过场背板、视频和闪光覆盖屏幕，不接管纸张的翻转与缩放动画。
+    //实时镜头和透明签名按钮覆盖同一画布。
     internal static void ConfigureGacha(GameObject root)
     {
         ConfigureCanvas(root);
-        BAUiParticles.Configure(root);
         root.AddComponent<BAGachaRenderOrder>().Initialize();
-        foreach (string path in new[] { "Clip2", "Clip25", "Clip35", "Clip35/Clip45", "Clip55" })
+        foreach (string path in new[] { "Stage", "Confirm", "Clip25", "Clip55" })
             FillPage(Rect(root, path));
-        RectTransform video = Rect(root, "Clip1");
-        //源视频为 2400×1080；解码填满纹理，显示时再按源比例铺满画布，避免纹理内先产生黑边。
-        video.GetComponent<VideoPlayer>().aspectRatio = VideoAspectRatio.Stretch;
-        var fit = video.gameObject.AddComponent<AspectRatioFitter>();
-        fit.aspectRatio = 2400f / 1080f;
-        fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
         Anchor(Rect(root, "Clip55/TryAgainButtom"), new Vector2(.5f, 0), new Vector2(329, 157));
         Anchor(Rect(root, "Clip55/BackButtom"), new Vector2(.5f, 0), new Vector2(-329, 157));
         Anchor(Rect(root, "Clip55/poit"), new Vector2(1, 0), new Vector2(-162.9f, 67.4f));

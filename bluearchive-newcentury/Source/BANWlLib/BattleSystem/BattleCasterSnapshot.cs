@@ -13,6 +13,8 @@ namespace BANWlLib.BattleSystem
         public float baseMasteryMultiplier = 1f;
         public float weaponBaseAttack;
         public float attackPower;
+        //施放时的专武固定点数，与学生攻击力分开保存。
+        public float weaponAttack;
         public float healMultiplier = 1f;
         public float healPower;
         public float criticalChance;
@@ -31,6 +33,7 @@ namespace BANWlLib.BattleSystem
             Scribe_Values.Look(ref baseMasteryMultiplier, "baseMasteryMultiplier", 1f);
             Scribe_Values.Look(ref weaponBaseAttack, "weaponBaseAttack", 0f);
             Scribe_Values.Look(ref attackPower, "attackPower", 0f);
+            Scribe_Values.Look(ref weaponAttack, "weaponAttack", 0f);
             Scribe_Values.Look(ref healMultiplier, "healMultiplier", 1f);
             Scribe_Values.Look(ref healPower, "healPower", 0f);
             Scribe_Values.Look(ref criticalChance, "criticalChance", 0f);

@@ -1,0 +1,1 @@
+{"name":"FX_MAT_SCN_Bulletline9_ui 2","type":"Material","members":[{"name":"shader","property":false,"value":{"kind":"asset","text":"BANW_Gacha_Shader_Mask_Simple_3002_2000101"}},{"name":"_Cull","property":false,"value":{"kind":"number","number":2.0}},{"name":"_StencilIndex","property":false,"value":{"kind":"number","number":128.0}}]}

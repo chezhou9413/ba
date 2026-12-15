@@ -2,10 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BANWlLib.mainUI.Audio;
-using BANWlLib.mainUI.MonoComp;
 using BANWlLib.mainUI.pojo;
 using BANWlLib.Warehouse;
-using MyCoolMusicMod.MyCoolMusicMod;
 using newpro;
 using RimUnity;
 using RimUnity.UI;
@@ -19,20 +17,17 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
 {
     private RectTransform body;
     private EquipmentItemList materials;
-    private readonly Dictionary<WarehouseItemDef, (RectTransform icon, Image face)> materialCards = new();
     private readonly RectTransform[] equippedRows = new RectTransform[4];
     private readonly GameObject[] emptyRows = new GameObject[4];
-    private readonly EquipmentGrowthFeedback[] feedback = new EquipmentGrowthFeedback[4];
+    private readonly EquipmentTierPreview[] previews = new EquipmentTierPreview[4];
     private readonly Button[] minus = new Button[4], plus = new Button[4], maximum = new Button[4];
     private ScrollRect materialScroll;
-    private AudioSource resultSound;
+    private EquipmentGrowthResult result;
     private Button confirm;
     private Text fee;
     private EquipmentGrowthModeToggle modeToggle;
     private EquipmentGrowthPlan plan;
     private bool batch = true, shortagesOnly, dirty, inputLocked;
-    private float? resultStartedAt;
-    private float resultDuration;
 
     //遮罩平铺画布，窗口始终保持原图比例。
     internal static EquipmentGrowthWindow Create(GameObject equipmentPage)
@@ -42,24 +37,23 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
         window.body = (RectTransform)shade.Find("Dialog");
         //在 1920 × 1080 参考画布上占约 93% 的宽度，控件和点击范围随弹窗等比缩放。
         window.body.localScale = Vector3.one * 1.13f;
-        //升阶尾音比弹窗动画稍长，挂在下层装备页上让它自然播完。
-        window.resultSound = equipmentPage.AddComponent<AudioSource>();
         window.Build();
+        //结算层跟随成长页，音源留在装备页让尾音自然播完。
+        window.result = new EquipmentGrowthResult(shade, window.materialScroll.GetComponent<RectTransform>(),
+            equipmentPage.AddComponent<AudioSource>());
         return window;
     }
 
     //四个槽和材料滚动区都取自预制体。
     private void Build()
     {
-        var template = (RectTransform)body.Find("FeedbackTrack");
         for (int i = 0; i < equippedRows.Length; i++)
         {
             int slot = i;
             var seat = body.Find("EquipmentRows/Slot" + i);
             var row = equippedRows[i] = (RectTransform)seat.Find("Equipped");
             emptyRows[i] = seat.Find("Empty").gameObject;
-            var track = i == 0 ? template : RimUnity.Object.Instantiate(template, body, false);
-            feedback[i] = new EquipmentGrowthFeedback(row, track);
+            previews[i] = new EquipmentTierPreview(row);
             minus[i] = EditButton(row, "Minus", () => Adjust(slot, -1));
             plus[i] = EditButton(row, "Plus", () => Adjust(slot, 1));
             maximum[i] = EditButton(row, "Maximum", () => { plan.Maximize(slot, batch); Refresh(); });
@@ -102,32 +96,33 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
         Refresh(true);
     }
 
-    //离开时清除光轨与输入锁，已确认的装备由库存结算保留。
+    //离开时复位演出和输入锁，已结算的装备保留在名册里。
     private void OnDisable()
     {
         WarehouseStock.Current.Changed -= MarkDirty;
-        foreach (var effect in feedback) effect.Stop();
-        resultStartedAt = null;
+        result.Stop();
         inputLocked = false;
     }
 
     //合并同一帧内的多笔库存变化。
     private void MarkDirty() => dirty = true;
 
-    //暂停游戏也会播放升阶反馈，预览期间随仓库变化刷新费用。
+    //白幕遮满时按成交后的装备重建空方案，退场后可以继续选择阶级。
     private void LateUpdate()
     {
-        if (resultStartedAt.HasValue)
+        if (result.Playing)
         {
-            float elapsed = Time.unscaledTime - resultStartedAt.Value;
-            for (int i = 0; i < equippedRows.Length; i++)
-                if (feedback[i].Playing && feedback[i].Advance(elapsed))
-                    ShowGear(i, plan.Start[i].series.At(plan.Targets[i]), plan.Targets[i]);
-            if (elapsed >= resultDuration && MonoComp_BackButton.instance.backObj == gameObject) GoBack();
+            if (result.Advance())
+            {
+                plan = new EquipmentGrowthPlan(plan.Student);
+                Refresh(true);
+                materialScroll.verticalNormalizedPosition = 1f;
+            }
+            inputLocked = result.Playing;
             return;
         }
         if (dirty) Refresh();
-        foreach (var effect in feedback) effect.UpdatePreview();
+        foreach (var preview in previews) preview.UpdatePreview();
     }
 
     //单件模式只保留一条目标，批量模式允许同时为四格选阶。
@@ -182,13 +177,13 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
         int target = plan.Targets[index];
         int limit = gear.series.tiers.Count;
         ShowGear(index, gear, target);
-        feedback[index].SetTiers(current, target, limit, snap);
+        previews[index].SetTiers(current, target, limit, snap);
         minus[index].interactable = target > current;
         plus[index].interactable = target < limit;
         maximum[index].interactable = current < limit;
     }
 
-    //预览和光束抵达后都从同一件装备读取成品图、名称和阶标。
+    //预览与结算背景使用同一件装备的图标、名称和阶标。
     private void ShowGear(int index, WarehouseItemDef gear, int target)
     {
         var row = equippedRows[index];
@@ -205,7 +200,6 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
     //按稀有度显示卡框和实有数量，四列以外的材料可滚动查看。
     private void BindMaterials()
     {
-        materialCards.Clear();
         int index = 0;
         foreach (var pair in plan.Materials.OrderBy(p => p.Key.defName, StringComparer.Ordinal))
         {
@@ -219,13 +213,6 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
             gold.gameObject.SetActive(material.frame == WarehouseFrame.Gold);
             purple.gameObject.SetActive(material.frame == WarehouseFrame.Purple);
             Icon(cell, material);
-            var face = material.frame switch
-            {
-                WarehouseFrame.Gold => gold,
-                WarehouseFrame.Purple => purple,
-                _ => cell.GetComponent<Image>()
-            };
-            materialCards.Add(material, ((RectTransform)cell.Find("Icon"), face));
             var amount = Text(cell, "Amount");
             amount.text = $"{have:N0} / {pair.Value:N0}";
             amount.color = missing ? new Color32(255, 136, 127, 255) : new Color32(255, 226, 112, 255);
@@ -266,42 +253,21 @@ internal sealed class EquipmentGrowthWindow : MonoBehaviour
             Refresh(true);
             Text(body, "Status").text = "穿戴装备已变化，请重新选择目标阶数";
         }
-        finally { inputLocked = resultStartedAt.HasValue; }
+        finally { inputLocked = result.Playing; }
     }
 
-    //整批升阶共用一次音效，各槽依次发射设计图，同一张材料卡只亮一次。
+    //成交后先更新左栏，保留材料清单作为蓄光背景。
     private void PlayResult()
     {
-        resultStartedAt = Time.unscaledTime;
-        LoopBGMManager.PlayUiOneShot(resultSound, "equip_levelup");
         materialScroll.StopMovement();
-        var litSources = new HashSet<Image>();
-        float delay = 0f;
         for (int i = 0; i < equippedRows.Length; i++)
         {
             var gear = plan.Start[i];
             int target = plan.Targets[i];
             if (gear == null || target <= gear.tier) continue;
-            var costs = gear.series.tiers[target - 1].GetModExtension<EquipmentUpgradeCost>().items;
-            var (source, face, blueprint) = MaterialSource(costs.Keys);
-            feedback[i].Play(source, blueprint, delay, litSources.Add(face) ? face : null);
-            resultDuration = delay + EquipmentGrowthFeedback.Duration;
-            delay += .10f;
+            ShowGear(i, gear.series.At(target), target);
+            previews[i].SetTiers(target, target, gear.series.tiers.Count, true);
         }
-        Text(body, "Confirm/Caption").text = "升阶成功";
-    }
-
-    //材料被筛掉或滚出视口时，从玩家刚点过的确认按钮发出光束。
-    private (RectTransform source, Image face, WarehouseItemDef blueprint) MaterialSource(IEnumerable<WarehouseItemDef> costs)
-    {
-        var viewport = materialScroll.viewport;
-        foreach (var material in costs)
-        {
-            if (!materialCards.TryGetValue(material, out var card)) continue;
-            var icon = card.icon;
-            if (viewport.rect.Contains(viewport.InverseTransformPoint(icon.TransformPoint(icon.rect.center))))
-                return (icon, card.face, material);
-        }
-        return (confirm.image.rectTransform, confirm.image, costs.First());
+        result.Play(plan, batch);
     }
 }

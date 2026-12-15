@@ -18,9 +18,9 @@ internal sealed class WeaponGrowthPlan
     internal bool Maxed => Rank >= WeaponGrowthDef.Current.Maximum;
 
     //学生星级只决定是否开放专一，专武升星不改变学生星级。
-    internal static int RankOf(StudentData student, BaStudentDef def)
+    internal static int RankOf(StudentData student, BaStudentDef def, int? studentRank = null)
     {
-        if (student == null || StudentStarProgress.Display(student, def) < 5) return 0;
+        if (student == null || (studentRank ?? StudentStarProgress.Display(student, def)) < 5) return 0;
         return StudentRosterUtility.GetStudentSave(StudentRosterUtility.GetTracker(), student.DefName)?.WeaponRank ?? 1;
     }
 

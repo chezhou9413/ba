@@ -2,9 +2,16 @@
 <Defs>
   <BANWlLib.StudentGrowth.WeaponGrowthDef>
     <defName>BANW_WeaponGrowth</defName>
-    <!-- 学生五星时自动开放专一。各步按目标星级依次填写，所有已解锁的加成叠加。 -->
+    <!-- 学生五星时自动开放专一。未单独配置的专武使用以下基础点数，体力直接填面板数值。 -->
+    <baseStats>
+      <attack>0</attack>
+      <health>0</health>
+      <heal>0</heal>
+    </baseStats>
+    <!-- statIncrease 按上一星的专武点数逐星相乘，中途不取整。skill 单独生效，已解锁技能累加。 -->
     <steps>
       <li>
+        <statIncrease>0.25</statIncrease>
         <eleph>120</eleph>
         <credits>1500000</credits>
         <!-- materials 最多三种仓库材料，写法见下方示例。
@@ -23,6 +30,7 @@
         </skill>
       </li>
       <li>
+        <statIncrease>0.20</statIncrease>
         <eleph>180</eleph>
         <credits>3000000</credits>
         <skill>
@@ -36,6 +44,7 @@
         </skill>
       </li>
       <li>
+        <statIncrease>0.167</statIncrease>
         <eleph>200</eleph>
         <credits>5000000</credits>
         <skill>
@@ -51,8 +60,23 @@
       </li>
     </steps>
   </BANWlLib.StudentGrowth.WeaponGrowthDef>
-  <!-- 单独配置时，将以下字段放入目标学生的 BaStudentUI/WapenUI。
-       每个 li 覆盖指定星级，statOffsets 按整组替换，其他星级继续使用通用加成。
+  <!-- 单独配置时，将所需字段放入目标学生的 BaStudentUI/WapenUI，每把专武只填写一组 weaponBaseStats。
+       weaponBaseStats 整组覆盖通用基础值，缺省项为 0。无需填写 weaponSkills 即可获得固定加成。
+       泳装小春示例，专一加 101 攻击和 426 体力，专二加 126.25 攻击和 532.5 体力，各星均不加治愈力。
+  <weaponBaseStats>
+    <attack>101</attack>
+    <health>426</health>
+    <heal>0</heal>
+  </weaponBaseStats>
+  -->
+  <!-- 铃美示例，不提供治愈力时也可以省略 heal。
+  <weaponBaseStats>
+    <attack>448</attack>
+    <health>1992</health>
+  </weaponBaseStats>
+  -->
+  <!-- 名称和技能可独立配置。weaponSkills 的每个 li 覆盖指定星级，
+       statOffsets 按整组替换，其他星级继续使用通用技能。
   <weaponName>专武显示名称</weaponName>
   <weaponSkills>
     <li>

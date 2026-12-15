@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Linq;
+using BANWlLib.StudentEquipment;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -35,7 +36,8 @@ namespace BANWlLib.BattleSystem
             float attackFlat = BattleStatUtility.GetAttackFlatBonus(pawn);
             float attackMultiplier = BattleStatUtility.GetAttackMultiplier(pawn);
             float normalAttackMultiplier = BattleStatUtility.GetNormalAttackMultiplier(pawn);
-            float characterAttack = BattleStatUtility.GetFinalAttackPower(pawn, baseDamage);
+            float characterAttack = BattleStatUtility.GetCharacterAttackPower(pawn, baseDamage);
+            float weaponAttack = EquipmentBonuses.WeaponOf(pawn).Attack;
             float finalDamage = BattleStatUtility.ScaleWeaponDamageBase(pawn, baseDamage);
 
             return "\n\n" +
@@ -46,8 +48,10 @@ namespace BANWlLib.BattleSystem
                    "固定攻击力：" + FormatDamage(attackFlat) + "\n" +
                    "角色自身攻击力：" + FormatDamage(characterAttack) + "\n" +
                    "攻击力加成：" + attackMultiplier.ToString("P0") + "\n" +
+                   (weaponAttack == 0f ? "" : "专武固定攻击力：+" + FormatDamage(weaponAttack) + "\n") +
                    "普通攻击倍率：" + normalAttackMultiplier.ToString("P0") + "\n" +
-                   "算法：((" + FormatDamage(baseDamage) + " x " + levelMultiplier.ToString("P1") + ") x " + starMultiplier.ToString("P1") + " + " + FormatDamage(attackFlat) + ") x " + attackMultiplier.ToString("P0") + " x " + normalAttackMultiplier.ToString("P0") + "\n" +
+                   "算法：(" + FormatDamage(characterAttack) + " x " + attackMultiplier.ToString("P0") +
+                   (weaponAttack == 0f ? "" : " + " + FormatDamage(weaponAttack)) + ") x " + normalAttackMultiplier.ToString("P0") + "\n" +
                    "当前显示伤害：" + FormatDamage(finalDamage).Colorize(new Color(1f, 0.35f, 0.28f));
         }
 

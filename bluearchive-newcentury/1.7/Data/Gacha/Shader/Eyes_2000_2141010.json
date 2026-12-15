@@ -1,0 +1,1 @@
+{"key":"BANW_Gacha_Shader_Eyes_2000_2141010","sourceName":"MX/Arona/Eyes","profile":"world","vertexFile":"Shader/Eyes.vert.glsl","fragmentFile":"Shader/Eyes.frag.glsl","colorSpace":"Linear","blend":false,"srcColor":"One","dstColor":"Zero","srcAlpha":"One","dstAlpha":"Zero","renderQueue":2000,"depthTest":true,"depthWrite":true,"depthCompare":"LessOrEqual","cull":"Back"}
