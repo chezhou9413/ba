@@ -1,0 +1,1 @@
+{"key":"BANW_Gacha_Shader_Display","sourceName":"BANW/GachaDisplay","profile":"world","vertexFile":"Shader/Display.vert.glsl","fragmentFile":"Shader/Display.frag.glsl","blend":false,"depthTest":false,"depthWrite":false,"cull":"None","renderQueue":3005}

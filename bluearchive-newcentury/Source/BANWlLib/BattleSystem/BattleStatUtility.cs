@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using BANWlLib.BaDef;
 using BANWlLib.DamageFontSystem;
+using BANWlLib.StudentEquipment;
 using BANWlLib.Tool;
 using RimWorld;
 using UnityEngine;
@@ -289,8 +290,12 @@ namespace BANWlLib.BattleSystem
             return GetFinalAttackPower(pawn, GetWeaponBaseAttack(pawn));
         }
 
-        //按指定武器初始攻击力结算普通攻击和技能伤害基数。
-        public static float GetFinalAttackPower(Pawn pawn, float weaponBaseAttack)
+        //直接按攻击力取值的技能也获得专武点数。
+        public static float GetFinalAttackPower(Pawn pawn, float weaponBaseAttack) =>
+            GetCharacterAttackPower(pawn, weaponBaseAttack) + EquipmentBonuses.WeaponOf(pawn).Attack;
+
+        //学生自身攻击力参与百分比加成，专武点数单独结算。
+        internal static float GetCharacterAttackPower(Pawn pawn, float weaponBaseAttack)
         {
             float formAttack = Skills.HoshinoSkills.BaseAttack(pawn);
             if (formAttack >= 0f) weaponBaseAttack = formAttack;
@@ -331,7 +336,9 @@ namespace BANWlLib.BattleSystem
                 return Mathf.Max(0f, weaponBaseDamage);
             }
 
-            return Mathf.Max(0f, GetFinalAttackPower(pawn, weaponBaseDamage) * GetAttackMultiplier(pawn) * GetNormalAttackMultiplier(pawn));
+            float attack = GetCharacterAttackPower(pawn, weaponBaseDamage) * GetAttackMultiplier(pawn)
+                + EquipmentBonuses.WeaponOf(pawn).Attack;
+            return Mathf.Max(0f, attack * GetNormalAttackMultiplier(pawn));
         }
 
         //把等级状态和叠层状态转为治愈力升级乘区。
@@ -394,7 +401,8 @@ namespace BANWlLib.BattleSystem
             float starMultiplier = GetHealStarMultiplier(pawn);
             float flatBonus = GetHealFlatBonus(pawn);
             float bonusMultiplier = GetHealBonusMultiplier(pawn);
-            return Mathf.Max(0f, (baseHeal * levelMultiplier * starMultiplier + flatBonus) * bonusMultiplier);
+            return Mathf.Max(0f, (baseHeal * levelMultiplier * starMultiplier + flatBonus) * bonusMultiplier
+                + EquipmentBonuses.WeaponOf(pawn).Heal);
         }
 
         //在治疗量完成后按目标状态和装备计算最终受疗倍率。
@@ -481,7 +489,8 @@ namespace BANWlLib.BattleSystem
                 normalAttackStatMultiplier = GetNormalAttackMultiplier(pawn),
                 baseMasteryMultiplier = GetBaseMasteryMultiplier(pawn),
                 weaponBaseAttack = weaponBaseAttack,
-                attackPower = GetFinalAttackPower(pawn, weaponBaseAttack),
+                attackPower = GetCharacterAttackPower(pawn, weaponBaseAttack),
+                weaponAttack = EquipmentBonuses.WeaponOf(pawn).Attack,
                 healMultiplier = healMultiplier,
                 healPower = GetFinalHealPower(pawn),
                 criticalChance = pawn.GetStatValue(BattleStatDefOf.BANW_CriticalChance),
@@ -512,15 +521,13 @@ namespace BANWlLib.BattleSystem
 
             Pawn casterPawn = request.instigator as Pawn;
             float weaponBaseAttack = ResolveWeaponBaseAttack(request, casterPawn);
-            //蓄积爆发使用累计伤害替代攻击基数，其余BA输出乘区保持统一结算。
-            float attackPower = request.baseDamageOverride >= 0f ? request.baseDamageOverride :
-                request.snapshot != null ? request.snapshot.attackPower : GetFinalAttackPower(casterPawn, weaponBaseAttack);
+            var (attackPower, weaponAttack) = ResolveAttackPower(request, casterPawn, weaponBaseAttack);
             float attackMultiplier = request.snapshot != null ? request.snapshot.attackMultiplier : GetAttackMultiplier(casterPawn);
             float actionMultiplier = request.isNormalAttack ? 1f : Mathf.Max(0f, request.attackPowerRatio);
             float normalAttackStatMultiplier = request.useNormalAttackStat ? ResolveNormalAttackMultiplier(request, casterPawn) : 1f;
             float baseMasteryMultiplier = request.snapshot != null ? request.snapshot.baseMasteryMultiplier : GetBaseMasteryMultiplier(casterPawn);
             float masteryMultiplier = Mathf.Max(0f, request.baseMasteryMultiplier) * baseMasteryMultiplier;
-            float amount = attackPower * attackMultiplier * normalAttackStatMultiplier * actionMultiplier;
+            float amount = (attackPower * attackMultiplier + weaponAttack) * normalAttackStatMultiplier * actionMultiplier;
 
             float critMultiplier = 1f;
             bool canCrit = !preview && request.canCrit && !DamageFontRuleUtility.IsCriticalDisabled(request.damageDef);
@@ -539,6 +546,14 @@ namespace BANWlLib.BattleSystem
 
             result.finalAmount = Mathf.Max(0f, amount * request.mechanismMultiplier * masteryMultiplier);
             return result;
+        }
+
+        //蓄积爆发已经包含专武加成，普通伤害则从同一次快照或当前学生读取两项点数。
+        internal static (float character, float weapon) ResolveAttackPower(BattleDamageRequest request, Pawn caster, float weaponBaseAttack)
+        {
+            if (request.baseDamageOverride >= 0f) return (request.baseDamageOverride, 0f);
+            if (request.snapshot != null) return (request.snapshot.attackPower, request.snapshot.weaponAttack);
+            return (GetCharacterAttackPower(caster, weaponBaseAttack), EquipmentBonuses.WeaponOf(caster).Attack);
         }
 
         //解析普通攻击倍率，让平A请求优先使用施法快照，其次读取当前角色 StatDef。

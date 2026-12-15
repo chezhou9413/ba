@@ -1,4 +1,5 @@
 using BANWlLib.BattleSystem;
+using BANWlLib.StudentEquipment;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -84,7 +85,9 @@ namespace BANWlLib.KindStats
             float starMultiplier = GetHealthStarMultiplier(pawn);
             float flatBonus = GetHealthFlatBonus(pawn);
             float bonusMultiplier = GetHealthBonusMultiplier(pawn);
-            float finalHealth = (baseHealth * levelMultiplier * starMultiplier + flatBonus) * bonusMultiplier;
+            //面板每 100 点体力对应 1 点生命倍率，专武在学生的百分比加成之后加入。
+            float finalHealth = (baseHealth * levelMultiplier * starMultiplier + flatBonus) * bonusMultiplier
+                + EquipmentBonuses.WeaponOf(pawn).Health / 100f;
             return Mathf.Max(0.01f, finalHealth);
         }
 

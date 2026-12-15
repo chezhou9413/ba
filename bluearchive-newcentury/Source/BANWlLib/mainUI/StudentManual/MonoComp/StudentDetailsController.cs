@@ -219,11 +219,12 @@ namespace BANWlLib.mainUI.StudentManual.MonoComp
                     Pawn pawn = PawnDropHelper.DropPawnsByDefName(BaStudentUI.StudentId);
                     if (pawn != null)
                     {
+                        //先恢复学生星级，绑定装备时才能同步专一和后续解放加成。
+                        lordStudentPawninfo(pawn, studentData);
                         StudentRosterUtility.BindStudentPawn(studentData, pawn);
                         ShowWithdrawStateImmediately();
                         SetDeployButton();
                         LoopBGMManager.playEffAudio("出击音效");
-                        lordStudentPawninfo(pawn,studentData);
                         Find.LetterStack.ReceiveLetter("学生抵达：" + BaStudentUI.StudentName + "", "学生" + BaStudentUI.StudentName + "已经抵达了老师的主殖民地！", LetterDefOf.PositiveEvent, pawn);
                         StudentManualEvents.RaiseRefresh();
                         StudentManualEvents.resetUIlistRefresh();

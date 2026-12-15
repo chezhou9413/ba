@@ -237,8 +237,9 @@ namespace newpro
             {
                 selectData.Pawn = pawn;
             }
-            StudentRosterUtility.BindStudentPawn(studentData, pawn);
+            //任务出击同样先恢复星级，再绑定装备和专武。
             StudentDetailsController.lordStudentPawninfo(pawn, studentData);
+            StudentRosterUtility.BindStudentPawn(studentData, pawn);
 
             // 任务地图批量入场时可关闭特效，避免同时创建过多 Effecter 导致卡顿。
             EffecterDef effecterDef = useEffect ? baDrop.effecterDef : null;

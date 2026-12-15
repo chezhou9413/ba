@@ -4,6 +4,7 @@ using BANWlLib.BaDef;
 using BANWlLib.comp;
 using BANWlLib.mainUI.pojo;
 using BANWlLib.KindStats;
+using BANWlLib.StudentEquipment;
 using BANWlLib.StudentGrowth;
 using BANWlLib.Tool;
 using Verse;
@@ -82,6 +83,7 @@ internal static class WarehouseUse
         extra?.SetValue(save.StudentExtra);
         save.CurrentStarLevel = StudentStarProgress.RankAt(
             def.kindDef.race.GetCompProperties<DamageReductionCompProperties>()?.customValueThresholds, save.StudentExtra);
+        if (save.CurrentStarLevel == 5) EquipmentBonuses.Sync(student);
         if (pawn != null) HealthScaleCache.Invalidate(pawn);
     }
 

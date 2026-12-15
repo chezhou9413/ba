@@ -7,6 +7,15 @@ using Verse;
 
 namespace BANWlLib.StudentGrowth;
 
+//专一提供的面板点数，未填的属性为零。
+public sealed class WeaponBaseStats
+{
+    public float attack, health, heal;
+}
+
+//当前星级的固定加成，体力保留学生面板的单位。
+internal readonly record struct WeaponBonus(float Attack, float Health, float Heal);
+
 //沿用手册技能的图标与说明字段，属性采用装备使用的原版偏移量。
 public sealed class WeaponSkill : BaDef.Ability
 {
@@ -18,6 +27,7 @@ public sealed class WeaponSkill : BaDef.Ability
 public sealed class WeaponUnlock
 {
     public int eleph, credits;
+    public float statIncrease;
     public Dictionary<WarehouseItemDef, int> materials = new();
     public WeaponSkill skill;
 }
@@ -25,9 +35,21 @@ public sealed class WeaponUnlock
 //专一由学生五星解锁，后续每一星对应一条解放记录。
 public sealed class WeaponGrowthDef : Def
 {
+    public WeaponBaseStats baseStats = new();
     public List<WeaponUnlock> steps = new();
     internal static WeaponGrowthDef Current => DefDatabase<WeaponGrowthDef>.GetNamed("BANW_WeaponGrowth");
     internal int Maximum => steps.Count + 1;
+
+    //只按专一基础值和逐星增长率计算，技能与学生自身属性不参与。
+    internal WeaponBonus BonusAt(BaStudentDef student, int rank)
+    {
+        if (rank < 1) return default;
+        var basis = student.BaStudentUI.WapenUI.weaponBaseStats ?? baseStats;
+        float factor = 1f;
+        for (int star = 2; star <= rank; star++)
+            factor *= 1f + steps[star - 2].statIncrease;
+        return new WeaponBonus(basis.attack * factor, basis.health * factor, basis.heal * factor);
+    }
 
     //只覆盖当前形态、当前星级填入的字段，未指定的图标或数值继续使用通用项。
     internal WeaponSkill Skill(BaStudentDef student, int star)
@@ -55,7 +77,7 @@ public sealed class WeaponGrowthDef : Def
                 yield return offset;
     }
 
-    //材料格固定为一格神明文字和最多三格非货币材料。
+    //检查各星的属性增长率、技能和解放费用。
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
@@ -63,6 +85,7 @@ public sealed class WeaponGrowthDef : Def
         for (int i = 0; i < steps.Count; i++)
         {
             var step = steps[i];
+            if (!float.IsFinite(step.statIncrease) || step.statIncrease < 0f) yield return $"专{i + 2}的属性增长率无效。";
             if (step.eleph <= 0 || step.credits < 0) yield return $"专{i + 2}的文字或信用点费用无效。";
             if (step.skill?.star != i + 2 || step.skill.statOffsets == null || string.IsNullOrEmpty(step.skill.AbilityImagePath))
                 yield return $"专{i + 2}缺少对应星级的技能、图标或属性。";

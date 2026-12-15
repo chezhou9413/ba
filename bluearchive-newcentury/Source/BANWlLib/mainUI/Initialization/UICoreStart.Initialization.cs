@@ -22,11 +22,12 @@ namespace BANWlLib
     //主界面资源加载、控件实例化与初始化分段计时。
     public static partial class UICoreStart
     {
-        //同步创建主页、招募和商店，三个阶段也可由开局加载页逐个执行。
+        //同步创建主页、招募和商店，开局加载页也可分步执行。
         public static bool InitializeMianUI()
         {
             if (!InitializeHomeUI()) return false;
             InitializeRecruitmentUI();
+            Gakalord.PreloadPresentation();
             InitializeShopUI();
             return true;
         }

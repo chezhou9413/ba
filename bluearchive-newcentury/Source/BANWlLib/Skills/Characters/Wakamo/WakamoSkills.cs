@@ -35,7 +35,7 @@ namespace BANWlLib.Skills
             var mark = (Hediff_WakamoMark)HediffMaker.MakeHediff(s.profile.buffHediff, target);
             mark.owner = s;
             //蓄积基数取实际建立标记的伤害段，在标记建立后保持不变。
-            mark.rawCap = (attack.action.useBattleStats ? snapshot.attackPower : attack.action.basePower) * s.profile.recordCapRatio;
+            mark.rawCap = (attack.action.useBattleStats ? snapshot.attackPower + snapshot.weaponAttack : attack.action.basePower) * s.profile.recordCapRatio;
             mark.damageFactor = result.finalAmount;
             mark.critical = result.isCrit;
             s.recordTarget = target;

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using BANWlLib.DamageFontSystem;
+using BANWlLib.StudentEquipment;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -37,7 +38,7 @@ namespace BANWlLib.BattleSystem
             Pawn casterPawn = request.instigator as Pawn;
             Pawn targetPawn = request.target as Pawn;
             float weaponBaseAttack = ResolveWeaponBaseAttack(request, casterPawn);
-            float attackPower = request.snapshot != null ? request.snapshot.attackPower : BattleStatUtility.GetFinalAttackPower(casterPawn, weaponBaseAttack);
+            var (attackPower, weaponAttack) = BattleStatUtility.ResolveAttackPower(request, casterPawn, weaponBaseAttack);
             float attackMultiplier = request.snapshot != null ? request.snapshot.attackMultiplier : BattleStatUtility.GetAttackMultiplier(casterPawn);
             float actionMultiplier = request.isNormalAttack ? 1f : Mathf.Max(0f, request.attackPowerRatio);
             float normalAttackStatMultiplier = request.useNormalAttackStat ? ResolveNormalAttackMultiplier(request, casterPawn) : 1f;
@@ -91,8 +92,9 @@ namespace BANWlLib.BattleSystem
             }
 
             Log.Message("[BANW公式][伤害#" + traceId + "][预估] 结算="
-                + FormatNumber(attackPower)
+                + "(" + FormatNumber(attackPower)
                 + " x 攻击力加成" + FormatNumber(attackMultiplier)
+                + " + 专武固定攻击力" + FormatNumber(weaponAttack) + ")"
                 + (request.useNormalAttackStat ? " x 普通攻击倍率Stat" + FormatNumber(normalAttackStatMultiplier) : "")
                 + " x 技能倍率" + FormatNumber(actionMultiplier)
                 + " x 暴击" + FormatNumber(critMultiplier)
@@ -171,6 +173,7 @@ namespace BANWlLib.BattleSystem
                     + " x " + FormatNumber(BattleStatUtility.GetHealStarMultiplier(casterPawn))
                     + ") + " + FormatNumber(BattleStatUtility.GetHealFlatBonus(casterPawn))
                     + ") x " + FormatNumber(BattleStatUtility.GetHealBonusMultiplier(casterPawn))
+                    + " + 专武治愈力" + FormatNumber(EquipmentBonuses.WeaponOf(casterPawn).Heal)
                     + " = " + FormatNumber(finalHealPower));
             }
 

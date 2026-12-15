@@ -1,10 +1,9 @@
 using Engine = RimUnity;
-using AssetBundle = BANWlLib.RimUnityMigration.BAUiAssets;
+using BANWlLib.DamageFontSystem.Setting;
 using BANWlLib.Tool;
 using RimUnity.Tweening;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using RimUnity;
 using RimUnity.UI;
 using Verse;
@@ -15,37 +14,37 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
     public class MonoComp_ResultListShow : MonoBehaviour
     {
         public gacaData gacaData;
-        public Image Image;
+        private GameObject frame;
+        private GachaCardGraphic card;
+        private GachaCardGraphic edge;
+        private Image avatar;
+        private string rarity;
         public GameObject CharacteShow;
         public GameObject ItemShow;
         public Dictionary<Warehouse.WarehouseItemDef, int> goodThings = new();
         //初始化抽卡结果卡片并启动展示动画。
         void Start()
         {
-            GetComponentInParent<BANWlLib.mainUI.Initialization.BAGachaRenderOrder>().ConfigureResult(gameObject);
-            var rewards = gacaData?.RewardItems;
-            if (rewards != null)
+            rarity = gacaData.starNum switch { 3 => "SSR", 2 => "SR", _ => "R" };
+            var back = (RectTransform)transform.Find("back");
+            avatar = GachaCardGraphic.Layout(back);
+            CharacteShow = back.Find("CharacteShow").gameObject;
+            ItemShow = back.Find("ItemShow").gameObject;
+            card = GachaCardGraphic.Attach(back, "Back/" + rarity);
+            GachaCardGraphic.Attach(back.Find("CharacteShow/StarShow"), "Label/" + rarity);
+            GachaCardGraphic.Attach(back.Find("new"), "New");
+            if (gacaData.starNum >= 2)
             {
-                goodThings.AddRange(rewards);
-            }
-            Image = this.transform.Find("back").GetComponent<Image>();
-            CharacteShow = this.transform.Find("back/CharacteShow").gameObject;
-            ItemShow = this.transform.Find("back/ItemShow").gameObject;
-            if (gacaData != null)
-            {
-                switch (gacaData.starNum)
+                edge = GachaCardGraphic.Attach(back, "Edge/" + rarity);
+                edge.enabled = false;
+                if (DamageFontMod.settings.enableBurstParticle)
                 {
-                    case 1:
-                        Image.sprite = GakaMapData.gtwenhaoback;
-                        break;
-                    case 2:
-                        Image.sprite = GakaMapData.srwenhaoback;
-                        break;
-                    case 3:
-                        Image.sprite = GakaMapData.srrwenhaoback;
-                        break;
+                    GameObject template = gacaData.starNum == 3 ? GakaMapData.ssrFrame : GakaMapData.srFrame;
+                    frame = Instantiate(template, back, false);
                 }
             }
+            GetComponentInParent<BANWlLib.mainUI.Initialization.BAGachaRenderOrder>().ConfigureResult(gameObject);
+            if (gacaData.RewardItems is { } rewards) goodThings.AddRange(rewards);
             StartCoroutine(showStudnt());
             if (goodThings.Count > 0)
             {
@@ -72,25 +71,27 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
                     var item = entry.Key;
                     int count = entry.Value;
 
-                    ItemShow.transform.localScale = Vector3.zero;
-                    Images.BAUIImageCache.SetImage(ItemShow.transform.Find("ItemIcon").GetComponent<Image>(), item.iconPath);
+                    var icon = ItemShow.transform.Find("ItemIcon").GetComponent<Image>();
+                    icon.transform.localScale = Vector3.zero;
+                    Images.BAUIImageCache.SetImage(icon, item.iconPath);
                     ItemShow.transform.Find("ItemCont").GetComponent<Engine.UI.Text>().text = "X" + count;
 
-                    // 动画播放
-                    ItemShow.transform.DOScale(Vector3.one, 0.3f).SetEase(Ease.OutBack).SetUpdate(true)
+                    //奖励数量和卡框保持固定，只缩放图标。
+                    icon.transform.DOScale(Vector3.one, 0.3f).SetEase(Ease.OutBack).SetUpdate(true)
                         .SetLink(gameObject, LinkBehaviour.KillOnDisable);
 
-                    // 等待一段时间让玩家看清
+                    //等待一段时间让玩家看清
                     yield return new WaitForSecondsRealtime(1f);
                 }
                 ItemShow.SetActive(false);
                 CharacteShow.SetActive(true);
 
-                CharacteShow.transform.localScale = Vector3.zero;
-                CharacteShow.transform.DOScale(Vector3.one, 0.3f).SetEase(Ease.OutBack).SetUpdate(true)
+                //头像在遮罩内缩放，星级条和斜边保持对齐。
+                avatar.transform.localScale = Vector3.zero;
+                avatar.transform.DOScale(Vector3.one, 0.3f).SetEase(Ease.OutBack).SetUpdate(true)
                     .SetLink(gameObject, LinkBehaviour.KillOnDisable);
 
-                // 人物停留时间
+                //人物停留时间
                 yield return new WaitForSecondsRealtime(1f);
             }
         }
@@ -100,41 +101,30 @@ namespace BANWlLib.mainUI.Gaka.MonoComp
         {
             yield return new WaitForSecondsRealtime(0.1f);
             Sequence cardSeq = DOTween.Sequence().SetUpdate(true).SetLink(gameObject, LinkBehaviour.KillOnDisable);
-            cardSeq.Append(Image.transform.DOLocalRotate(new Vector3(0, 90, 0), 0.2f).SetEase(Ease.Linear));
+            cardSeq.Append(card.transform.DOLocalRotate(new Vector3(0, 90, 0), 0.2f).SetEase(Ease.Linear));
             cardSeq.AppendCallback(() =>
             {
-                Image.sprite = GakaMapData.gtback;
-                Image Imageback = CharacteShow.GetComponent<Image>();
-                Image.transform.localRotation = Quaternion.Euler(0, -90, 0);
+                card.Show("Front/" + rarity);
+                card.transform.localRotation = Quaternion.Euler(0, -90, 0);
                 CharacteShow.SetActive(true);
-                Image star = CharacteShow.transform.Find("StarShow").GetComponent<Image>();
-                global::newpro.imgcvT2d.SetImage(CharacteShow.transform.Find("Mask/Avatar").GetComponent<Image>(), gacaData.AvatarPath);
-                switch (gacaData.starNum)
-                {
-                    case 1:
-                        Imageback.sprite = GakaMapData.gtback;
-                        star.sprite = GakaMapData.gtstar;
-                        break;
-                    case 2:
-                        Imageback.sprite = GakaMapData.srback;
-                        star.sprite = GakaMapData.srstar;
-                        break;
-                    case 3:
-                        Imageback.sprite = GakaMapData.srrback;
-                        star.sprite = GakaMapData.srrstar;
-                        this.transform.Find("kapai_idle_cai_chai").gameObject.SetActive(
-                            BANWlLib.DamageFontSystem.Setting.DamageFontMod.settings.enableBurstParticle);
-                        break;
-                }
+                Images.BAUIImageCache.SetPooledImage(avatar, gacaData.AvatarPath);
+                if (edge != null) edge.enabled = true;
             });
-            cardSeq.Append(Image.transform.DOLocalRotate(new Vector3(0, 0, 0), 0.2f).SetEase(Ease.Linear));
+            cardSeq.Append(card.transform.DOLocalRotate(new Vector3(0, 0, 0), 0.2f).SetEase(Ease.Linear));
             cardSeq.AppendCallback(() =>
             {
+                frame?.SetActive(true);
+                if (gacaData.starNum == 3)
+                {
+                    //原卡框的透明度在半透明与高亮之间往复变化。
+                    edge.color = new Color(1, 1, 1, .5f);
+                    edge.DOFade(.9f, 1).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.Linear)
+                        .SetUpdate(true).SetLink(gameObject, LinkBehaviour.KillOnDisable);
+                }
                 if (gacaData.isNew)
                 {
                     Transform newTagTransform = this.transform.Find("back/new");
                     newTagTransform.gameObject.SetActive(true);
-                    Image image = newTagTransform.GetComponent<Image>();
                     newTagTransform.localScale = Vector3.one;
                     newTagTransform.DOScale(1.1f, 0.8f).SetUpdate(true)
                         .SetLoops(-1, LoopType.Yoyo)

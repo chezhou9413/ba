@@ -6,6 +6,7 @@ using BANWlLib.comp;
 using BANWlLib.Pojo;
 using BANWlLib.Projectiles;
 using BANWlLib.Skills;
+using BANWlLib.StudentEquipment;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -910,7 +911,8 @@ namespace BANWlLib.BattleSystem
             float attackFlat = BattleStatUtility.GetAttackFlatBonus(pawn);
             float attackMultiplier = BattleStatUtility.GetAttackMultiplier(pawn);
             float normalAttackStatMultiplier = BattleStatUtility.GetNormalAttackMultiplier(pawn);
-            float finalAttack = BattleStatUtility.GetFinalAttackPower(pawn, weaponBaseAttack);
+            float characterAttack = BattleStatUtility.GetCharacterAttackPower(pawn, weaponBaseAttack);
+            var weapon = EquipmentBonuses.WeaponOf(pawn);
             float healBase = BattleStatUtility.GetInitialHeal(pawn) + pawn.GetStatValue(BattleStatDefOf.BANW_InitialHeal);
             float healLevelMultiplier = BattleStatUtility.GetHealLevelMultiplier(pawn);
             float healStarMultiplier = BattleStatUtility.GetHealStarMultiplier(pawn);
@@ -919,14 +921,16 @@ namespace BANWlLib.BattleSystem
             float finalHeal = BattleStatUtility.GetFinalHealPower(pawn);
             float exMultiplier = BattleStatUtility.GetExSkillMultiplier(pawn);
 
-            builder.AppendLine("角色攻击力：" + FormatNumber(weaponBaseAttack) + " x " + FormatPercent(levelMultiplier) + " x " + FormatPercent(starMultiplier) + " + " + FormatNumber(attackFlat) + " = " + FormatColor(FormatNumber(finalAttack), DamageColor));
+            builder.AppendLine("角色攻击力：" + FormatNumber(weaponBaseAttack) + " x " + FormatPercent(levelMultiplier) + " x " + FormatPercent(starMultiplier) + " + " + FormatNumber(attackFlat) + " = " + FormatColor(FormatNumber(characterAttack), DamageColor));
             builder.AppendLine("攻击力加成：" + FormatColor(FormatPercent(attackMultiplier), DamageColor));
-            builder.AppendLine("加成后攻击力：" + FormatColor(FormatNumber(finalAttack * attackMultiplier), DamageColor));
+            if (weapon.Attack != 0f) builder.AppendLine("专武固定攻击力：+" + FormatNumber(weapon.Attack));
+            builder.AppendLine("加成后攻击力：" + FormatColor(FormatNumber(characterAttack * attackMultiplier + weapon.Attack), DamageColor));
             builder.AppendLine("普通攻击倍率：" + FormatColor(FormatPercent(normalAttackStatMultiplier), DamageColor));
             builder.AppendLine("基础精通（最后乘算）：" + FormatColor(FormatPercent(BattleStatUtility.GetBaseMasteryMultiplier(pawn)), DamageColor));
             builder.AppendLine("暴击率：" + FormatPercent(pawn.GetStatValue(BattleStatDefOf.BANW_CriticalChance)) +
                 "，暴击伤害：" + FormatPercent(pawn.GetStatValue(BattleStatDefOf.BANW_CriticalDamage)));
-            builder.AppendLine("治愈力：((" + FormatNumber(healBase) + " x " + FormatPercent(healLevelMultiplier) + " x " + FormatPercent(healStarMultiplier) + ") + " + FormatNumber(healFlatBonus) + ") x " + FormatPercent(healBonusMultiplier) + " = " + FormatColor(FormatNumber(finalHeal), HealColor));
+            builder.AppendLine("治愈力：((" + FormatNumber(healBase) + " x " + FormatPercent(healLevelMultiplier) + " x " + FormatPercent(healStarMultiplier) + ") + " + FormatNumber(healFlatBonus) + ") x " + FormatPercent(healBonusMultiplier) +
+                (weapon.Heal == 0f ? "" : " + 专武 " + FormatNumber(weapon.Heal)) + " = " + FormatColor(FormatNumber(finalHeal), HealColor));
             builder.AppendLine("EX技能倍率：" + FormatColor(FormatPercent(exMultiplier), ExColor));
         }
 
@@ -1013,13 +1017,13 @@ namespace BANWlLib.BattleSystem
             builder.AppendLine("预估护盾：" + FormatColor(FormatNumber(estimatedShield), ShieldColor));
         }
 
-        //用短行展示实际结算顺序，避免 tooltip 横向撑开。
+        //用短行展示实际结算顺序，避免提示框横向撑开。
         private static void AppendDamageFormula(StringBuilder builder, Pawn pawn, BattleActionConfig action)
         {
             builder.AppendLine("算法：");
             string basis = action.useBattleStats ?
-                (action.isNormalAttack ? "角色自身攻击力 x 攻击力加成 x 普通攻击倍率" :
-                    "角色自身攻击力 x 攻击力加成 x 技能倍率") : "独立基数 x " + (action.isNormalAttack ? "机制倍率" : "技能倍率");
+                (action.isNormalAttack ? "加成后攻击力 x 普通攻击倍率" :
+                    "加成后攻击力 x 技能倍率") : "独立基数 x " + (action.isNormalAttack ? "机制倍率" : "技能倍率");
             builder.AppendLine(FormatColor("  攻击：" + basis, ColoredText.SubtleGrayColor));
             if (action.previewMechanismMultiplier != 1f)
                 builder.AppendLine(FormatColor("  机制与逐发分摊：x " + FormatNumber(action.previewMechanismMultiplier), ColoredText.SubtleGrayColor));
