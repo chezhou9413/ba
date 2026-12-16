@@ -68,6 +68,42 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Saori</WapenUIImagePath>
 				
 				<WapenTypeText>步枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>34.6</attack>
+				<health>231</health>
+				<heal>0</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>训练的成果+</AbilityTitle>
+					<AbilityTypeText>训练的成果+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Airy_A_Explosion</AbilityImagePath>
+					<statOffsets>
+						<Muice_RangedAimingTimeFactor>-0.13</Muice_RangedAimingTimeFactor>
+						<RangedCooldownFactor>-0.13</RangedCooldownFactor>
+					</statOffsets>
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Airy_A_Explosion_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Explosion</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Explosion>0.1</BANW_AffinityBonus_Explosion>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Icon_Error</AbilityImagePath>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <BANWlLib.BaDef.BaStudentDef>
     <defName>BANW_Otogi_Student</defName>
@@ -39,6 +39,41 @@
       <WapenUI>
         <WapenUIImagePath>ManuaUI/Wapen/Otogi</WapenUIImagePath>
         <WapenTypeText>狙击枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>57.1</attack>
+				<health>162.8</health>
+				<heal>0</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>速射精通+</AbilityTitle>
+					<AbilityTypeText>速射精通+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/WeaponBuff_Explosion_Explosion</AbilityImagePath>
+					<statOffsets>
+						<BANW_InitialDamageMultiplier>101.7</BANW_InitialDamageMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/WeaponBuff_Explosion_Explosion_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Explosion</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Explosion>0.1</BANW_AffinityBonus_Explosion>
+					</statOffsets>
+				</li>
+			</weaponSkills>
       </WapenUI>
       <Ability1>
         <AbilityImagePath>Ability/Icon/Icon_Error</AbilityImagePath>
@@ -59,7 +94,7 @@
         <offSetY>0</offSetY>
       </Ability2>
       <Ability3>
-        <AbilityImagePath>Ability/Icon/Icon_Error</AbilityImagePath>
+        <AbilityImagePath>Ability/Icon/WeaponPassive/WeaponBuff_Explosion</AbilityImagePath>
         <AbilityTypeText>被动技能</AbilityTypeText>
         <AbilityTitle>速射精通</AbilityTitle>
         <AbilitySubtitle><![CDATA[被动技能]]></AbilitySubtitle>

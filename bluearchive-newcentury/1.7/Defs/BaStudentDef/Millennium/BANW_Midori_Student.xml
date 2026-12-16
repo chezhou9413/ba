@@ -68,6 +68,41 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Midori</WapenUIImagePath>
 			    
 				<WapenTypeText>狙击枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>50.3</attack>
+				<health>202.5</health>
+				<heal>60.6</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>艺术家的灵感+</AbilityTitle>
+					<AbilityTypeText>艺术家的灵感+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Mika_A_Through</AbilityImagePath>
+					<statOffsets>
+						<BANW_CriticalChance>0.19</BANW_CriticalChance>
+					</statOffsets>
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Mika_A_Through_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Through</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Through>0.1</BANW_AffinityBonus_Through>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Icon_Error</AbilityImagePath>

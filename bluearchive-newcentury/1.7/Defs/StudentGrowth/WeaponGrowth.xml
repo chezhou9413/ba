@@ -62,12 +62,10 @@
   </BANWlLib.StudentGrowth.WeaponGrowthDef>
   <!-- 单独配置时，将所需字段放入目标学生的 BaStudentUI/WapenUI，每把专武只填写一组 weaponBaseStats。
        weaponBaseStats 整组覆盖通用基础值，缺省项为 0。无需填写 weaponSkills 即可获得固定加成。
-       泳装小春示例，专一加 101 攻击和 426 体力，专二加 126.25 攻击和 532.5 体力，各星均不加治愈力。
-  <weaponBaseStats>
-    <attack>101</attack>
-    <health>426</health>
-    <heal>0</heal>
-  </weaponBaseStats>
+       各学生的专一点数现已按 SchaleDB 网站专武 30 级数值换算写入：
+       攻击力 = 网站 30 级攻击力 ÷ 该学生武器攻击次数，取整数后再 ÷10；
+       最大体力、治愈力 = 网站 30 级数值 ÷10。
+       例：未花专武 30 级攻击力 396、攻击次数 5，故 attack = 7.9；最大体力 3530，故 health = 353。
   -->
   <!-- 铃美示例，不提供治愈力时也可以省略 heal。
   <weaponBaseStats>
@@ -75,6 +73,7 @@
     <health>1992</health>
   </weaponBaseStats>
   -->
+  <!-- 上例为旧版 1 级面板示例，仅演示字段写法；实际数据已按上面的 30 级规则逐学生写入。 -->
   <!-- 名称和技能可独立配置。weaponSkills 的每个 li 覆盖指定星级，
        statOffsets 按整组替换，其他星级继续使用通用技能。
   <weaponName>专武显示名称</weaponName>

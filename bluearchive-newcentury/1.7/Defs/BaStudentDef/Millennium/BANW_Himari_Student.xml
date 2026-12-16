@@ -68,6 +68,39 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Himari</WapenUIImagePath>
 			    <!--武器类型文本配置-->
 				<WapenTypeText>手枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>35.2</attack>
+				<health>258.8</health>
+				<heal>65.5</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>清纯的高岭之花+</AbilityTitle>
+					<AbilityTypeText>清纯的高岭之花+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Akane_A_Through</AbilityImagePath>
+					<statOffsets />
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Akane_A_Through_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Through</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Through>0.1</BANW_AffinityBonus_Through>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Mika/Mika_A</AbilityImagePath>

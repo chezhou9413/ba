@@ -67,6 +67,41 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Akane</WapenUIImagePath>
 			    
 				<WapenTypeText>手枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>14.2</attack>
+				<health>239.6</health>
+				<heal>0</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>挺进，要敏捷+</AbilityTitle>
+					<AbilityTypeText>挺进，要敏捷+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Akane_A_Through</AbilityImagePath>
+					<statOffsets>
+						<BANW_HealthFlatBonus>6.713</BANW_HealthFlatBonus>
+					</statOffsets>
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Akane_A_Through_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Through</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Through>0.1</BANW_AffinityBonus_Through>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Akane/Akane_EXX</AbilityImagePath>

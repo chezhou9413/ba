@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <BANWlLib.BaDef.BaStudentDef>
     <defName>BANW_Momoi_A_Student</defName>
@@ -39,6 +39,41 @@
       <WapenUI>
         <WapenUIImagePath>ManuaUI/Wapen/Momoi</WapenUIImagePath>
         <WapenTypeText>步枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>11.2</attack>
+				<health>232.8</health>
+				<heal>0</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>机会难得，选红色！+</AbilityTitle>
+					<AbilityTypeText>机会难得，选红色！+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/WeaponBuff_Vibration_Vibration</AbilityImagePath>
+					<statOffsets>
+						<BANW_CriticalChance>0.19</BANW_CriticalChance>
+					</statOffsets>
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/WeaponBuff_Vibration_Vibration_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Vibration</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Vibration>0.1</BANW_AffinityBonus_Vibration>
+					</statOffsets>
+				</li>
+			</weaponSkills>
       </WapenUI>
       <Ability1>
         <AbilityImagePath>Ability/Icon/Icon_Error</AbilityImagePath>
@@ -59,7 +94,7 @@
         <offSetY>0</offSetY>
       </Ability2>
       <Ability3>
-        <AbilityImagePath>Ability/Icon/Icon_Error</AbilityImagePath>
+        <AbilityImagePath>Ability/Icon/WeaponPassive/WeaponBuff_Vibration</AbilityImagePath>
         <AbilityTypeText>被动技能</AbilityTypeText>
         <AbilityTitle>机会难得，选红色！</AbilityTitle>
         <AbilitySubtitle><![CDATA[被动技能]]></AbilitySubtitle>

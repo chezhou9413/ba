@@ -68,6 +68,43 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Mine</WapenUIImagePath>
 			    
 				<WapenTypeText>霰弹枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>26.6</attack>
+				<health>469.4</health>
+				<heal>65.3</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>骑士团的意志+</AbilityTitle>
+					<AbilityTypeText>骑士团的意志+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Atsuko_A_Explosion</AbilityImagePath>
+					<statOffsets>
+						<ArmorRating_Sharp>1.26</ArmorRating_Sharp>
+						<ArmorRating_Blunt>1.26</ArmorRating_Blunt>
+						<ArmorRating_Heat>1.26</ArmorRating_Heat>
+					</statOffsets>
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Atsuko_A_Explosion_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Explosion</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Explosion>0.1</BANW_AffinityBonus_Explosion>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Icon_Error</AbilityImagePath>

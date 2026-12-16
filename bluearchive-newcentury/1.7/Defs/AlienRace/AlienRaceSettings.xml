@@ -1137,12 +1137,6 @@
       
       <MeleeDodgeChance>1</MeleeDodgeChance>
       
-      <ArmorRating_Blunt>0.05</ArmorRating_Blunt>
-      
-      <ArmorRating_Sharp>0.05</ArmorRating_Sharp>
-      
-      <ArmorRating_Heat>0.05</ArmorRating_Heat>
-      
       <NegotiationAbility>1.0</NegotiationAbility>
       
       <SellPriceFactor>0.6</SellPriceFactor>

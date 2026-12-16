@@ -69,6 +69,41 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Tomoe</WapenUIImagePath>
 				<!--武器类型文本配置-->
 				<WapenTypeText>狙击枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>33.6</attack>
+				<health>156</health>
+				<heal>0</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>一气呵成+</AbilityTitle>
+					<AbilityTypeText>一气呵成+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Chinatsu_EX_Explosion</AbilityImagePath>
+					<statOffsets>
+						<BANW_InitialDamageMultiplier>59.3</BANW_InitialDamageMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Chinatsu_EX_Explosion_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Explosion</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Explosion>0.1</BANW_AffinityBonus_Explosion>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Icon_Error</AbilityImagePath>

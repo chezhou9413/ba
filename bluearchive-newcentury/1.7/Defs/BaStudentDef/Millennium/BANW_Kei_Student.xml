@@ -70,6 +70,41 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Kei</WapenUIImagePath>
 			    <!--武器类型文本配置-->
 				<WapenTypeText>电磁炮</WapenTypeText>
+			<weaponBaseStats>
+				<attack>59.1</attack>
+				<health>160.2</health>
+				<heal>0</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>我会抵抗到底！+</AbilityTitle>
+					<AbilityTypeText>我会抵抗到底！+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Natsu_EX_Mysterious</AbilityImagePath>
+					<statOffsets>
+						<BANW_HealthFlatBonus>6.02</BANW_HealthFlatBonus>
+					</statOffsets>
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Natsu_EX_Mysterious_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Mysterious</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Mysterious>0.1</BANW_AffinityBonus_Mysterious>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Kei/Kei_A</AbilityImagePath>

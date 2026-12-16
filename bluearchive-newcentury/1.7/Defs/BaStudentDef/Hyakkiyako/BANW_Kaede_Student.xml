@@ -68,6 +68,41 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Kaede</WapenUIImagePath>
 			    
 				<WapenTypeText>手枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>23.6</attack>
+				<health>168.7</health>
+				<heal>72.4</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>治愈波动！嘿呀！+</AbilityTitle>
+					<AbilityTypeText>治愈波动！嘿呀！+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Atsuko_A_Explosion</AbilityImagePath>
+					<statOffsets>
+						<BANW_HealFlatBonus>128.7</BANW_HealFlatBonus>
+					</statOffsets>
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Atsuko_A_Explosion_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Explosion</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Explosion>0.1</BANW_AffinityBonus_Explosion>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Icon_Error</AbilityImagePath>
@@ -91,6 +126,16 @@
 				<offSetX>12</offSetX>
                 <offSetY>0</offSetY>
 			</Ability2>
+			<Ability3>
+				<AbilityImagePath>Ability/Icon/Atsuko/Atsuko_A</AbilityImagePath>
+				<AbilityTypeText>被动技能</AbilityTypeText>
+				<AbilityTitle>治愈波动！嘿呀！</AbilityTitle>
+				<AbilitySubtitle><![CDATA[被动技能]]></AbilitySubtitle>
+				<AbilityIntroduction><![CDATA[自身治疗质量增加<color=#00FFFF>26%</color>]]>
+				</AbilityIntroduction>
+				<offSetX>12</offSetX>
+                <offSetY>0</offSetY>
+			</Ability3>
 			<Ability4>
 				<AbilityImagePath>Ability/Icon/Atsuko/Atsuko_A</AbilityImagePath>
 				<AbilityTypeText>被动技能</AbilityTypeText>

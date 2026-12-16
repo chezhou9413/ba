@@ -67,6 +67,41 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Ako</WapenUIImagePath>
 			    
 				<WapenTypeText>手枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>11.8</attack>
+				<health>168</health>
+				<heal>72.6</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>补给支援，开始+</AbilityTitle>
+					<AbilityTypeText>补给支援，开始+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Natsu_A_Mysterious</AbilityImagePath>
+					<statOffsets>
+						<BANW_HealFlatBonus>129.2</BANW_HealFlatBonus>
+					</statOffsets>
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Natsu_A_Mysterious_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Mysterious</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Mysterious>0.1</BANW_AffinityBonus_Mysterious>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Natsu/Natsu_EX</AbilityImagePath>

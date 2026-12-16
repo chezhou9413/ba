@@ -68,6 +68,43 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Mimori</WapenUIImagePath>
 			    
 				<WapenTypeText>手枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>21.6</attack>
+				<health>257.2</health>
+				<heal>62.9</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>要再来一碗吗？+</AbilityTitle>
+					<AbilityTypeText>要再来一碗吗？+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Natsu_A_Mysterious</AbilityImagePath>
+					<statOffsets>
+						<ArmorRating_Sharp>1.26</ArmorRating_Sharp>
+						<ArmorRating_Blunt>1.26</ArmorRating_Blunt>
+						<ArmorRating_Heat>1.26</ArmorRating_Heat>
+					</statOffsets>
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Natsu_A_Mysterious_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Mysterious</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Mysterious>0.1</BANW_AffinityBonus_Mysterious>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Icon_Error</AbilityImagePath>
@@ -91,6 +128,16 @@
 				<offSetX>12</offSetX>
                 <offSetY>0</offSetY>
 			</Ability2>
+			<Ability3>
+				<AbilityImagePath>Ability/Icon/Natsu/Natsu_A</AbilityImagePath>
+				<AbilityTypeText>被动技能</AbilityTypeText>
+				<AbilityTitle>要再来一碗吗？</AbilityTitle>
+				<AbilitySubtitle><![CDATA[被动技能]]></AbilitySubtitle>
+				<AbilityIntroduction><![CDATA[自身护甲增加<color=#00FFFF>26%</color>]]>
+				</AbilityIntroduction>
+				<offSetX>12</offSetX>
+                <offSetY>0</offSetY>
+			</Ability3>
 			<Ability4>
 				<AbilityImagePath>Ability/Icon/Natsu/Natsu_A</AbilityImagePath>
 				<AbilityTypeText>被动技能</AbilityTypeText>

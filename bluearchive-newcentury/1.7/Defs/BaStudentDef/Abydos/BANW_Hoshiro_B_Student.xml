@@ -67,6 +67,42 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Hoshiro_B</WapenUIImagePath>
 				
 				<WapenTypeText>霰弹</WapenTypeText>
+			<weaponBaseStats>
+				<attack>3.2</attack>
+				<health>515.4</health>
+				<heal>0</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>战术视野扩大/近战战斗系统+</AbilityTitle>
+					<AbilityTypeText>战术视野扩大/近战战斗系统+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Natsu_EX_Mysterious</AbilityImagePath>
+					<statOffsets>
+						<BANW_InitialDamageMultiplier>15.1</BANW_InitialDamageMultiplier>
+						<BANW_HealthFlatBonus>5.554</BANW_HealthFlatBonus>
+					</statOffsets>
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Natsu_EX_Mysterious_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Mysterious</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Mysterious>0.1</BANW_AffinityBonus_Mysterious>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Chise/Chise_EX</AbilityImagePath>

@@ -16,7 +16,18 @@
     <showOnHumanlikes>true</showOnHumanlikes>
     <showIfUndefined>true</showIfUndefined>
   </StatDef>
+  
   <StatDef>
+    <defName>BANW_InitialDamageMultiplier</defName>
+    <label>初始攻击力</label>
+    <description>武器成长提供的固定攻击力，由后续程序接入攻击力结算。</description>
+    <defaultBaseValue>0</defaultBaseValue>
+    <toStringStyle>FloatTwo</toStringStyle>
+    <category>BANW_BattleStats</category>
+    <showOnHumanlikes>true</showOnHumanlikes>
+    <showIfUndefined>true</showIfUndefined>
+  </StatDef>
+<StatDef>
     <defName>BANW_AttackLevelMultiplier</defName>
     <label>升级攻击力倍率</label>
     <description>按等级成长提高角色自身攻击力，参与武器初始攻击力的升级乘区。</description>

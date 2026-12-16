@@ -68,6 +68,39 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Ritsu</WapenUIImagePath>
 			    
 				<WapenTypeText>冲锋枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>9.6</attack>
+				<health>234.5</health>
+				<heal>72.3</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>营业的精髓+</AbilityTitle>
+					<AbilityTypeText>营业的精髓+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Natsu_EX_Mysterious</AbilityImagePath>
+					<statOffsets />
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Natsu_EX_Mysterious_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Mysterious</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Mysterious>0.1</BANW_AffinityBonus_Mysterious>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Icon_Error</AbilityImagePath>

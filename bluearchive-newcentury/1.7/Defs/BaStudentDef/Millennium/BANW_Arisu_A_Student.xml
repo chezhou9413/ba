@@ -39,6 +39,41 @@
       <WapenUI>
         <WapenUIImagePath>ManuaUI/Wapen/Arisu</WapenUIImagePath>
         <WapenTypeText>电磁炮</WapenTypeText>
+			<weaponBaseStats>
+				<attack>63.6</attack>
+				<health>179.9</health>
+				<heal>0</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>这是职业加成！+</AbilityTitle>
+					<AbilityTypeText>这是职业加成！+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Arisu_A_Passive2_Mysterious</AbilityImagePath>
+					<statOffsets>
+						<BANW_InitialDamageMultiplier>90.6</BANW_InitialDamageMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Arisu_A_Passive2_Mysterious_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Mysterious</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Mysterious>0.1</BANW_AffinityBonus_Mysterious>
+					</statOffsets>
+				</li>
+			</weaponSkills>
       </WapenUI>
       <Ability1>
         <AbilityImagePath>Ability/Icon/Arisu_A/Arisu_A_EX</AbilityImagePath>

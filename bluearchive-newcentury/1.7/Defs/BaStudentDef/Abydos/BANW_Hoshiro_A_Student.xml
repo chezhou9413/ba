@@ -69,6 +69,44 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Hoshiro</WapenUIImagePath>
 				<!--武器类型文本配置-->
 				<WapenTypeText>霰弹枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>21.4</attack>
+				<health>471.3</health>
+				<heal>65.1</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>忍耐酷暑+</AbilityTitle>
+					<AbilityTypeText>忍耐酷暑+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Megu_A_Explosion</AbilityImagePath>
+					<statOffsets>
+						<ArmorRating_Sharp>0.77</ArmorRating_Sharp>
+						<ArmorRating_Blunt>0.77</ArmorRating_Blunt>
+						<ArmorRating_Heat>0.77</ArmorRating_Heat>
+						<BANW_InitialDamageMultiplier>27.8</BANW_InitialDamageMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Megu_A_Explosion_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Explosion</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Explosion>0.1</BANW_AffinityBonus_Explosion>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Hina/Hina_A</AbilityImagePath>

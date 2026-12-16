@@ -68,6 +68,39 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Nagisa</WapenUIImagePath>
 			    
 				<WapenTypeText>手枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>39</attack>
+				<health>233.1</health>
+				<heal>72.8</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>工作海滨平衡+</AbilityTitle>
+					<AbilityTypeText>工作海滨平衡+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Chiaki_A_Vibration</AbilityImagePath>
+					<statOffsets />
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Chiaki_A_Vibration_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Vibration</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Vibration>0.1</BANW_AffinityBonus_Vibration>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Nagisa_A/Nagisa_EXX</AbilityImagePath>

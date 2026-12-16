@@ -68,6 +68,39 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Yuuka</WapenUIImagePath>
 			    
 				<WapenTypeText>冲锋枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>5.2</attack>
+				<health>464.6</health>
+				<heal>53.9</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>导出最优解+</AbilityTitle>
+					<AbilityTypeText>导出最优解+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Atsuko_A_Explosion</AbilityImagePath>
+					<statOffsets />
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Atsuko_A_Explosion_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Explosion</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Explosion>0.1</BANW_AffinityBonus_Explosion>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Yuuka/Yuuka_EXX</AbilityImagePath>

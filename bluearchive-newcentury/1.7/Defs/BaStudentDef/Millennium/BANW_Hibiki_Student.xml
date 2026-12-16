@@ -68,6 +68,39 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Hibiki</WapenUIImagePath>
 			    
 				<WapenTypeText>迫击炮</WapenTypeText>
+			<weaponBaseStats>
+				<attack>21.7</attack>
+				<health>97.4</health>
+				<heal>38.1</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>可能会有危险哦+</AbilityTitle>
+					<AbilityTypeText>可能会有危险哦+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Airy_A_Explosion</AbilityImagePath>
+					<statOffsets />
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Airy_A_Explosion_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Explosion</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Explosion>0.1</BANW_AffinityBonus_Explosion>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Icon_Error</AbilityImagePath>

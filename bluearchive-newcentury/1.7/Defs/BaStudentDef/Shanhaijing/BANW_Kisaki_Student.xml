@@ -68,6 +68,39 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Kisaki</WapenUIImagePath>
 			    
 				<WapenTypeText>冲锋枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>8.1</attack>
+				<health>223</health>
+				<heal>75.6</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>制令：克己复礼+</AbilityTitle>
+					<AbilityTypeText>制令：克己复礼+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Aoba_EX_Vibration</AbilityImagePath>
+					<statOffsets />
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Aoba_EX_Vibration_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Vibration</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Vibration>0.1</BANW_AffinityBonus_Vibration>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Chiaki/Chiaki_A</AbilityImagePath>

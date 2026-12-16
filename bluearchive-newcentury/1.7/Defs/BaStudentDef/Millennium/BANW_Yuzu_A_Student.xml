@@ -39,6 +39,41 @@
       <WapenUI>
         <WapenUIImagePath>ManuaUI/Wapen/Yuzu</WapenUIImagePath>
         <WapenTypeText>榴弹发射器</WapenTypeText>
+			<weaponBaseStats>
+				<attack>30.8</attack>
+				<health>189</health>
+				<heal>57.5</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>正确的密码+</AbilityTitle>
+					<AbilityTypeText>正确的密码+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/WeaponBuff_Explosion_Explosion</AbilityImagePath>
+					<statOffsets>
+						<BANW_CriticalChance>0.19</BANW_CriticalChance>
+					</statOffsets>
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/WeaponBuff_Explosion_Explosion_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Explosion</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Explosion>0.1</BANW_AffinityBonus_Explosion>
+					</statOffsets>
+				</li>
+			</weaponSkills>
       </WapenUI>
       <Ability1>
         <AbilityImagePath>Ability/Icon/Icon_Error</AbilityImagePath>
@@ -59,7 +94,7 @@
         <offSetY>0</offSetY>
       </Ability2>
       <Ability3>
-        <AbilityImagePath>Ability/Icon/Icon_Error</AbilityImagePath>
+        <AbilityImagePath>Ability/Icon/WeaponPassive/WeaponBuff_Explosion</AbilityImagePath>
         <AbilityTypeText>被动技能</AbilityTypeText>
         <AbilityTitle>正确的密码</AbilityTitle>
         <AbilitySubtitle><![CDATA[被动技能]]></AbilitySubtitle>

@@ -68,6 +68,42 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Hina</WapenUIImagePath>
 			    <!--武器类型文本配置-->
 				<WapenTypeText>机枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>7.9</attack>
+				<health>178.9</health>
+				<heal>0</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>演奏前的心情+</AbilityTitle>
+					<AbilityTypeText>演奏前的心情+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Airy_A_Explosion</AbilityImagePath>
+					<statOffsets>
+						<BANW_InitialDamageMultiplier>7.2</BANW_InitialDamageMultiplier>
+						<BANW_CriticalChance>0.15</BANW_CriticalChance>
+					</statOffsets>
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Airy_A_Explosion_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Explosion</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Explosion>0.1</BANW_AffinityBonus_Explosion>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Hina/Hina_B</AbilityImagePath>

@@ -68,6 +68,41 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Nonomi</WapenUIImagePath>
 				
 				<WapenTypeText>机枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>7.5</attack>
+				<health>185.7</health>
+				<heal>0</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>这样可不乖哦！+</AbilityTitle>
+					<AbilityTypeText>这样可不乖哦！+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Mika_A_Through</AbilityImagePath>
+					<statOffsets>
+						<BANW_CriticalDamage>0.38</BANW_CriticalDamage>
+					</statOffsets>
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Mika_A_Through_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Through</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Through>0.1</BANW_AffinityBonus_Through>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Icon_Error</AbilityImagePath>

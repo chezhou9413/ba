@@ -68,6 +68,39 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Kikyou</WapenUIImagePath>
 			    
 				<WapenTypeText>狙击枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>39.7</attack>
+				<health>194.3</health>
+				<heal>0</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>作战参谋的素养+</AbilityTitle>
+					<AbilityTypeText>作战参谋的素养+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Chiaki_A_Vibration</AbilityImagePath>
+					<statOffsets />
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Chiaki_A_Vibration_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Vibration</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Vibration>0.1</BANW_AffinityBonus_Vibration>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Icon_Error</AbilityImagePath>

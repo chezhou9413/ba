@@ -68,6 +68,42 @@
 				<WapenUIImagePath>ManuaUI/Wapen/Reisa</WapenUIImagePath>
 				
 				<WapenTypeText>霰弹枪</WapenTypeText>
+			<weaponBaseStats>
+				<attack>13.7</attack>
+				<health>468.8</health>
+				<heal>65.4</heal>
+			</weaponBaseStats>
+			<weaponSkills>
+				<li>
+					<star>2</star>
+					<AbilityTitle>一整天也没问题！+</AbilityTitle>
+					<AbilityTypeText>一整天也没问题！+</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Reisa_A_Through</AbilityImagePath>
+					<statOffsets>
+						<BANW_InitialDamageMultiplier>11.9</BANW_InitialDamageMultiplier>
+						<BANW_HealthFlatBonus>5.053</BANW_HealthFlatBonus>
+					</statOffsets>
+				</li>
+				<li>
+					<star>3</star>
+					<AbilityTitle>体力强化</AbilityTitle>
+					<AbilityTypeText>体力强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/WeaponGrowth/Reisa_A_Through_Plain</AbilityImagePath>
+					<statOffsets>
+						<BANW_BaseMasteryMultiplier>0.16</BANW_BaseMasteryMultiplier>
+						<BANW_HealthBonusMultiplier>0.16</BANW_HealthBonusMultiplier>
+					</statOffsets>
+				</li>
+				<li>
+					<star>4</star>
+					<AbilityTitle>综合强化</AbilityTitle>
+					<AbilityTypeText>综合强化</AbilityTypeText>
+					<AbilityImagePath>Ability/Icon/Affinity/Affinity_Through</AbilityImagePath>
+					<statOffsets>
+						<BANW_AffinityBonus_Through>0.1</BANW_AffinityBonus_Through>
+					</statOffsets>
+				</li>
+			</weaponSkills>
 			</WapenUI>
 			<Ability1>
 				<AbilityImagePath>Ability/Icon/Momoi/Momoi_EXX</AbilityImagePath>
