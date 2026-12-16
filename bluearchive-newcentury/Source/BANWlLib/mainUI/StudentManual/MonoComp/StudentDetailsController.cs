@@ -340,7 +340,7 @@ namespace BANWlLib.mainUI.StudentManual.MonoComp
 
         }
 
-        //按学生星级居中创建星标。
+        //根据学生当前星级排列详情页的星标。
         internal void RefreshStars()
         {
             int childCount = CharacterStar.transform.childCount;
@@ -350,23 +350,14 @@ namespace BANWlLib.mainUI.StudentManual.MonoComp
                 Destroy(CharacterStar.transform.GetChild(i).gameObject);
             }
 
-            //居中排列。
             int totalStars = studentData != null && StudentIdentityUtility.TryGetStudentDef(studentData.DefName, out var def)
                 ? StudentStarProgress.Display(studentData, def) : BaStudentUI.CharacterStarCount;
-            float starSpacing = 50f; // 调整这个值来改变星星之间的间距
             weaponEntry?.Refresh();
 
-            // 计算初始偏移量
-            float startX = 0f;
-            if (totalStars % 2 == 0) // 星星总数为偶数
-            {
-                startX = (totalStars / 2 - 0.5f) * -starSpacing;
-            }
-            else // 星星总数为奇数
-            {
-                startX = (totalStars / 2) * -starSpacing;
-            }
-            // 循环实例化并放置每一颗星星
+            const float starSpacing = 50f;
+            float startX = -(totalStars - 1) * starSpacing * .5f;
+            //五星左移半个间距，与四星右端对齐，避开信息栏斜边。
+            if (totalStars == 5) startX -= starSpacing * .5f;
             for (int i = 0; i < totalStars; i++)
             {
                 GameObject starObj = GameObject.Instantiate(ManualMapData.StarOBJ);

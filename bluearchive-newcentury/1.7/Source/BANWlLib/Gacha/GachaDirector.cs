@@ -69,7 +69,7 @@ internal sealed class GachaDirector : IDisposable
         Enter(Phase.Logo);
     }
 
-    //同一时间只有当前场次的相机、粒子和音源处于活动状态。
+    //切换当前镜头和粒子，挂在演出根节点上的跨镜头音效继续播放。
     private void Enter(Phase next)
     {
         stages[(int)phase].Root.SetActive(false);
@@ -89,6 +89,8 @@ internal sealed class GachaDirector : IDisposable
             float now = Time.unscaledTime;
             if (now - lastSkipTime <= .3f)
             {
+                //即使在阿罗娜举起档案后才跳过，也不把拍出声带到签名页。
+                foreach (var source in scene.GetComponents<AudioSource>()) source.Stop();
                 Enter(Phase.Intro);
                 return false;
             }

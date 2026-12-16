@@ -130,9 +130,8 @@ internal sealed class StudentStarUpPanel : MonoBehaviour
         string[] target = student == null ? null : new GrowthStats(student, definition, next).At(student.StudentLv);
         for (int i = 0; i < before.Length; i++)
         {
-            int stat = i == 2 ? 3 : i;
-            before[i].text = now?[stat] ?? "—";
-            after[i].text = target?[stat] ?? "—";
+            before[i].text = now?[i] ?? "—";
+            after[i].text = target?[i] ?? "—";
         }
         bool max = current >= progress.Maximum;
         var ratios = definition.kindDef.race.GetCompProperties<DamageReductionCompProperties>()?.damageReductionRatios;

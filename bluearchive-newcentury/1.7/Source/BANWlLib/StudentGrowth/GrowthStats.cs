@@ -58,7 +58,7 @@ internal sealed class GrowthStats
         (kind.weaponTags == null ? null : DefDatabase<ThingDef>.AllDefsListForReading.FirstOrDefault(d => d.IsWeapon &&
             d.weaponTags != null && d.weaponTags.Any(kind.weaponTags.Contains)));
 
-    //用与战斗系统相同的等级、阶级和装备乘区，护甲使用实际的利器防护百分比。
+    //升级和神秘解放按相同顺序预览最大体力、攻击力和治愈力。
     internal string[] At(int level)
     {
         var offsets = StudentExperience.Levels.stages[level - 1].statOffsets;
@@ -72,12 +72,13 @@ internal sealed class GrowthStats
         }
         float hp = ((health + Stat(BANW_InitialHealth)) * (1f + Stat(BANW_HealthLevelMultiplier)) * healthRank +
             Stat(BANW_HealthFlatBonus)) * (1f + Stat(BANW_HealthBonusMultiplier)) * 100f;
-        float power = (attack * (1f + Stat(BANW_AttackLevelMultiplier)) * attackRank + attackFlat) *
+        float initialAttack = Math.Max(0f, attack + Stat(BANW_InitialDamageMultiplier));
+        float power = (initialAttack * (1f + Stat(BANW_AttackLevelMultiplier)) * attackRank + attackFlat) *
             (1f + Stat(BANW_FinalDamageMultiplier));
         float healing = ((heal + Stat(BANW_InitialHeal)) * (1f + Stat(BANW_HealLevelMultiplier)) * healRank +
             Stat(BANW_HealFlatBonus)) * (1f + Stat(BANW_HealBonusMultiplier));
         //学生的等级、星级和百分比加成结算完毕后，再加专武点数。
         return new[] { (hp + weaponBonus.Health).ToString("0.#"), (power + weaponBonus.Attack).ToString("0.#"),
-            Stat(StatDefOf.ArmorRating_Sharp).ToString("0.#%"), (healing + weaponBonus.Heal).ToString("0.#") };
+            (healing + weaponBonus.Heal).ToString("0.#") };
     }
 }

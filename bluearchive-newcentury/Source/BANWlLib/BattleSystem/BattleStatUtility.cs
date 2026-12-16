@@ -231,6 +231,10 @@ namespace BANWlLib.BattleSystem
             return Mathf.Max(0f, pawn.GetStatValue(BattleStatDefOf.BANW_NormalAttackMultiplier));
         }
 
+        //武器初始攻击力按点数加算，叠层效果已由战斗属性补丁计入。
+        public static float GetInitialAttackBonus(Pawn pawn) =>
+            pawn?.GetStatValue(BattleStatDefOf.BANW_InitialDamageMultiplier) ?? 0f;
+
         //把等级状态里的攻击成长转为角色自身攻击力乘区。
         public static float GetAttackLevelMultiplier(Pawn pawn)
         {
@@ -256,7 +260,7 @@ namespace BANWlLib.BattleSystem
             return Mathf.Max(0f, 1f + bonus);
         }
 
-        //把学生基础值、状态平加和阶级成长合并为角色自身攻击力加算项。
+        //学生和阶级的固定攻击力在等级、升星倍率之后加算。
         public static float GetAttackFlatBonus(Pawn pawn)
         {
             if (pawn == null)
@@ -294,7 +298,7 @@ namespace BANWlLib.BattleSystem
         public static float GetFinalAttackPower(Pawn pawn, float weaponBaseAttack) =>
             GetCharacterAttackPower(pawn, weaponBaseAttack) + EquipmentBonuses.WeaponOf(pawn).Attack;
 
-        //学生自身攻击力参与百分比加成，专武点数单独结算。
+        //按形态或武器取基础值，先加初始攻击力，再计算等级与升星成长。
         internal static float GetCharacterAttackPower(Pawn pawn, float weaponBaseAttack)
         {
             float formAttack = Skills.HoshinoSkills.BaseAttack(pawn);
@@ -304,7 +308,9 @@ namespace BANWlLib.BattleSystem
                 return 0f;
             }
 
-            return Mathf.Max(0f, Mathf.Max(0f, weaponBaseAttack) * GetAttackLevelMultiplier(pawn) * GetAttackStarMultiplier(pawn) + GetAttackFlatBonus(pawn));
+            float initialAttack = Mathf.Max(0f, weaponBaseAttack + GetInitialAttackBonus(pawn));
+            return Mathf.Max(0f, initialAttack * GetAttackLevelMultiplier(pawn) * GetAttackStarMultiplier(pawn)
+                + GetAttackFlatBonus(pawn));
         }
 
         //获取主武器默认投射物，为技能和普通攻击提供统一武器攻击力来源。

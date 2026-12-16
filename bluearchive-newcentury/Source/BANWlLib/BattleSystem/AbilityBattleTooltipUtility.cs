@@ -906,6 +906,7 @@ namespace BANWlLib.BattleSystem
         private static void AppendCasterStats(StringBuilder builder, Pawn pawn)
         {
             float weaponBaseAttack = BattleStatUtility.GetWeaponBaseAttack(pawn);
+            float initialBonus = BattleStatUtility.GetInitialAttackBonus(pawn);
             float levelMultiplier = BattleStatUtility.GetAttackLevelMultiplier(pawn);
             float starMultiplier = BattleStatUtility.GetAttackStarMultiplier(pawn);
             float attackFlat = BattleStatUtility.GetAttackFlatBonus(pawn);
@@ -921,7 +922,9 @@ namespace BANWlLib.BattleSystem
             float finalHeal = BattleStatUtility.GetFinalHealPower(pawn);
             float exMultiplier = BattleStatUtility.GetExSkillMultiplier(pawn);
 
-            builder.AppendLine("角色攻击力：" + FormatNumber(weaponBaseAttack) + " x " + FormatPercent(levelMultiplier) + " x " + FormatPercent(starMultiplier) + " + " + FormatNumber(attackFlat) + " = " + FormatColor(FormatNumber(characterAttack), DamageColor));
+            string initialAttack = initialBonus == 0f ? FormatNumber(weaponBaseAttack)
+                : "(" + FormatNumber(weaponBaseAttack) + " + " + FormatNumber(initialBonus) + ")";
+            builder.AppendLine("角色攻击力：" + initialAttack + " x " + FormatPercent(levelMultiplier) + " x " + FormatPercent(starMultiplier) + " + " + FormatNumber(attackFlat) + " = " + FormatColor(FormatNumber(characterAttack), DamageColor));
             builder.AppendLine("攻击力加成：" + FormatColor(FormatPercent(attackMultiplier), DamageColor));
             if (weapon.Attack != 0f) builder.AppendLine("专武固定攻击力：+" + FormatNumber(weapon.Attack));
             builder.AppendLine("加成后攻击力：" + FormatColor(FormatNumber(characterAttack * attackMultiplier + weapon.Attack), DamageColor));
