@@ -17,7 +17,8 @@ internal sealed class StudentLevelPanel : MonoBehaviour
 {
     private readonly ReportSelection selection = new();
     private readonly Button[] books = new Button[4];
-    private readonly Text[] owned = new Text[4], counts = new Text[4], stats = new Text[4], nextStats = new Text[4];
+    private readonly Text[] owned = new Text[4], counts = new Text[4];
+    private readonly Text[] stats = new Text[3], nextStats = new Text[3];
     private readonly GameObject[] marked = new GameObject[4], minus = new GameObject[4];
     private Text levelLabel, nextLevelLabel, expLabel, fee, hint;
     private Image currentFill, previewFill;
@@ -66,6 +67,12 @@ internal sealed class StudentLevelPanel : MonoBehaviour
             WarehouseWidgets.FitLine(page.counts[i], 16);
             page.marked[i] = card.Find("Selected").gameObject;
             page.minus[i] = Button(card, "Minus", () => page.Remove(n)).gameObject;
+        }
+        //第二行左侧显示治愈力，沿用预制体中的标签。
+        Text(rect, "Stat2/Label").text = Text(rect, "Stat3/Label").text;
+        rect.Find("Stat3").gameObject.SetActive(false);
+        for (int i = 0; i < page.stats.Length; i++)
+        {
             page.stats[i] = Text(rect, "Stat" + i + "/Value");
             page.nextStats[i] = Text(rect, "Stat" + i + "/Next");
         }

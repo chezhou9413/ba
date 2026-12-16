@@ -7,6 +7,16 @@
   </StatCategoryDef>
 
   <StatDef>
+    <defName>BANW_InitialDamageMultiplier</defName>
+    <label>初始攻击力加成</label>
+    <description>提高武器初始攻击力</description>
+    <defaultBaseValue>0</defaultBaseValue>
+    <toStringStyle>FloatMaxTwo</toStringStyle>
+    <category>BANW_BattleStats</category>
+    <showOnHumanlikes>true</showOnHumanlikes>
+    <showIfUndefined>true</showIfUndefined>
+  </StatDef>
+  <StatDef>
     <defName>BANW_FinalDamageMultiplier</defName>
     <label>攻击力加成</label>
     <description>可以为你的武器提高攻击力</description>

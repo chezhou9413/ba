@@ -108,15 +108,21 @@ def animation_clips(track):
         yield from animation_clips(read(child))
 
 
-#相机底色和背景渐变球按显示色取样，写进浮点画面前解码一次，透明度和发光强度保持原值。
+#显示色在写入浮点画面前转为线性值，超出白色的发光强度保留原值。
 def linear_color(x):
+    if x >= 1:
+        return x
     return x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4
 
 
 #丢弃预制体内已被作者移除的目标，不能把同名曲线套到其它骨骼上。
 def motion(pd, index):
     timeline = read(pd.m_PlayableAsset)
-    reveal = name(nodes[pd.m_GameObject.m_PathID]).startswith(('GachatTimeline_Signature_ConFirm', 'GachatTimeline_Result'))
+    stage = name(nodes[pd.m_GameObject.m_PathID])
+    #出彩入场和等待签名共用蓝紫渐变、粉色菱框和签名区斜条。
+    ssr_sign = stage in ('GachatTimeline_Signature_Intro_SSR', 'GachatTimeline_Signature_Waitkey_SSR')
+    decode_colors = ssr_sign or stage.startswith(('GachatTimeline_Signature_ConFirm', 'GachatTimeline_Result'))
+    background_nodes = ('Ball2', 'Rect') if ssr_sign else ('Ball2', 'BG_Ball')
     tracks = {t.m_PathID:t for t in timeline.m_Tracks}
     for pair in pd.m_SceneBindings:
         if pair.key.m_PathID not in tracks or not pair.value.m_PathID:
@@ -138,8 +144,9 @@ def motion(pd, index):
                 values = [list(v) for v in zip(*curves)][first:]
                 if speed != 1:
                     values = [values[round(i*speed)] for i in range(int((len(values)-1)/speed)+1)]
-                if reveal and component < 3 and (kind == 'background' or
-                        (kind == 'vector:_Color0' and name(nodes[target]) in ('Ball2', 'BG_Ball'))):
+                if decode_colors and component < 3 and (kind == 'background' or
+                        (kind == 'vector:_Color0' and name(nodes[target]) in background_nodes) or
+                        (ssr_sign and kind == 'vector:Color_D20A2F66' and name(nodes[target]) == 'SignHere')):
                     values = [[linear_color(row[0])] for row in values]
                 while len(values)>1 and values[-1] == values[-2]:
                     values.pop()

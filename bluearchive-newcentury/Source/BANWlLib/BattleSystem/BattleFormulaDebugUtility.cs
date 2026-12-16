@@ -83,9 +83,10 @@ namespace BANWlLib.BattleSystem
             else
             {
                 Log.Message("[BANW公式][伤害#" + traceId + "][预估] 角色攻击力=("
-                    + FormatNumber(weaponBaseAttack) + " x " + FormatNumber(BattleStatUtility.GetAttackLevelMultiplier(casterPawn))
+                    + FormatNumber(weaponBaseAttack) + " + " + FormatNumber(BattleStatUtility.GetInitialAttackBonus(casterPawn))
+                    + ") x " + FormatNumber(BattleStatUtility.GetAttackLevelMultiplier(casterPawn))
                     + " x " + FormatNumber(BattleStatUtility.GetAttackStarMultiplier(casterPawn))
-                    + ") + " + FormatNumber(BattleStatUtility.GetAttackFlatBonus(casterPawn))
+                    + " + " + FormatNumber(BattleStatUtility.GetAttackFlatBonus(casterPawn))
                     + " = " + FormatNumber(attackPower)
                     + "；攻击力加成=" + FormatNumber(attackMultiplier)
                     + "；基础精通=" + FormatNumber(baseMasteryMultiplier));

@@ -9,6 +9,7 @@ namespace BANWlLib.BattleSystem
     {
         public static StatDef BANW_InitialHealth;
         public static StatDef BANW_InitialHeal;
+        public static StatDef BANW_InitialDamageMultiplier;
         public static StatDef BANW_AttackLevelMultiplier;
         public static StatDef BANW_FinalDamageMultiplier;
         public static StatDef BANW_NormalAttackMultiplier;
@@ -31,6 +32,7 @@ namespace BANWlLib.BattleSystem
         public static StatDef BANW_HealthBonusMultiplier;
         public static StatDef BANW_ExSkillMultiplier;
 
+        //让游戏在加载定义时绑定战斗属性。
         static BattleStatDefOf()
         {
             DefOfHelper.EnsureInitializedInCtor(typeof(BattleStatDefOf));

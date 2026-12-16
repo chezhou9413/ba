@@ -31,6 +31,7 @@ namespace BANWlLib.BattleSystem
                 return string.Empty;
             }
 
+            float initialBonus = BattleStatUtility.GetInitialAttackBonus(pawn);
             float levelMultiplier = BattleStatUtility.GetAttackLevelMultiplier(pawn);
             float starMultiplier = BattleStatUtility.GetAttackStarMultiplier(pawn);
             float attackFlat = BattleStatUtility.GetAttackFlatBonus(pawn);
@@ -43,6 +44,7 @@ namespace BANWlLib.BattleSystem
             return "\n\n" +
                    "武器伤害修正".Colorize(ColoredText.TipSectionTitleColor) + "\n" +
                    "武器初始攻击力：" + FormatDamage(baseDamage) + "\n" +
+                   (initialBonus == 0f ? "" : "初始攻击力加成：" + FormatDamage(initialBonus) + "\n") +
                    "升级攻击力倍率：" + levelMultiplier.ToString("P1") + "\n" +
                    "升星攻击力倍率：" + starMultiplier.ToString("P1") + "\n" +
                    "固定攻击力：" + FormatDamage(attackFlat) + "\n" +

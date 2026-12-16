@@ -218,7 +218,7 @@ namespace BANWlLib.BattleSystem
             }
         }
 
-        // 刷新当前 stage 的 statOffsets 为当前层数对应加值，让原版 StatWorker 和悬浮提示自动显示。
+        //把当前层数的属性加成写入状态阶段，供原版属性面板和悬浮提示读取。
         private void RefreshStageStatOffsets()
         {
             if (parent?.def?.stages == null || parent.def.stages.Count == 0)
@@ -233,8 +233,8 @@ namespace BANWlLib.BattleSystem
             }
             stage.statOffsets.Clear();
 
-            // 旧格式单属性 targetStat。
-            if (Props.targetStat != null)
+            //初始攻击力由 BattleStatWorkerValuePatch 按角色层数计算，写入共享阶段会重复加算。
+            if (Props.targetStat != null && Props.targetStat != BattleStatDefOf.BANW_InitialDamageMultiplier)
             {
                 stage.statOffsets.Add(new StatModifier
                 {
@@ -243,13 +243,13 @@ namespace BANWlLib.BattleSystem
                 });
             }
 
-            // 新格式多属性组 statGroups。
+            //同一状态可以同时提供多组属性。
             if (Props.statGroups != null)
             {
                 for (int i = 0; i < Props.statGroups.Count; i++)
                 {
                     BattleStackStatGroup group = Props.statGroups[i];
-                    if (group?.targetStat == null)
+                    if (group?.targetStat == null || group.targetStat == BattleStatDefOf.BANW_InitialDamageMultiplier)
                     {
                         continue;
                     }

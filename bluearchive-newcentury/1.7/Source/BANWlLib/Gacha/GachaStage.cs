@@ -10,6 +10,9 @@ namespace BANWlLib.mainUI.Gaka;
 //一个原版导演场次。只绑定本次稀有度需要的卡位、音效与子导演。
 internal sealed class GachaStage
 {
+    private const float ResultFadeStart = 45f / 30f;
+    private const float ResultHold = .5f;
+
     internal readonly GameObject Root;
     internal readonly Transform[] Nodes;
     internal readonly Camera Camera;
@@ -19,6 +22,7 @@ internal sealed class GachaStage
     internal float Volume;
 
     private readonly Transform lookAt;
+    private readonly bool isResult;
     private readonly bool isReveal;
     private readonly List<Sequence> sequences = new();
     private readonly Dictionary<Transform, Material> skinMaterials = new();
@@ -27,15 +31,15 @@ internal sealed class GachaStage
     internal GachaStage(string name, Transform parent, int[] ranks, RenderTexture output)
     {
         var (template, source) = GachaAssets.Stages[name];
-        isReveal = name.StartsWith("Signature_ConFirm", StringComparison.Ordinal)
-            || name.StartsWith("Result", StringComparison.Ordinal);
+        isResult = name.StartsWith("Result", StringComparison.Ordinal);
+        isReveal = isResult || name.StartsWith("Signature_ConFirm", StringComparison.Ordinal);
         Root = Object.Instantiate(template, parent, false);
         Nodes = Root.GetComponentsInChildren<Transform>(true);
         Camera = Root.GetComponentInChildren<Camera>(true);
         Camera.targetTexture = output;
         FieldOfView = Camera.fieldOfView;
         Volume = source.Volume;
-        Duration = source.Duration;
+        Duration = source.Duration + (isResult ? ResultHold : 0f);
         lookAt = source.Target < 0 ? null : Nodes[source.Target];
         foreach (var entry in source.Sequences)
         {
@@ -74,7 +78,10 @@ internal sealed class GachaStage
     //先同步所有轨道，再计算镜头朝向和纸面构图，保持原始横屏视野。
     internal void Sample(float time, Material display)
     {
-        foreach (var sequence in sequences) sequence.Sample(time, Nodes);
+        //原片第 45 帧开始泛白。落齐后只延后主镜头，让各卡位的光效和声音继续播放。
+        float mainTime = isResult && time > ResultFadeStart ? Math.Max(ResultFadeStart, time - ResultHold) : time;
+        sequences[0].Sample(mainTime, Nodes);
+        for (int i = 1; i < sequences.Count; i++) sequences[i].Sample(time, Nodes);
         if (lookAt != null)
         {
             Vector3 direction = lookAt.position - Camera.transform.position;
@@ -94,30 +101,45 @@ internal sealed class GachaStage
         skinMaterials.Clear();
     }
 
-    //独立导演可拥有不同的激活时间和音频。父节点关闭后不继续发声。
+    //独立导演按各自的激活时间采样动画和触发声音。
     private sealed class Sequence
     {
         private readonly float delay;
         private readonly GachaCurve[] curves;
         private readonly GachaMotion.Control[] controls;
-        private readonly (GachaMotion.Cue cue, AudioSource source)[] sounds;
+        private readonly List<(float start, AudioSource source, float volume)> sounds = new();
         private float previous = -1;
 
-        //实例音源附着到导演节点，跳过阶段时与节点一起停止。
+        //绑定当前导演的动画和音源，落卡短音由各张档案的位移轨道触发。
         internal Sequence(GachaStage stage, GachaMotion.Sequence entry, float delay)
         {
             this.delay = delay;
             curves = entry.Tracks.Select(t => new GachaCurve(stage, t)).ToArray();
             controls = entry.Controls;
-            sounds = entry.Audio.Select(cue =>
+            foreach (var cue in entry.Audio)
             {
-                AudioSource source = stage.Nodes[entry.Node].gameObject.AddComponent<AudioSource>();
+                //档案拍出声在前摇末尾起音，重音落在签名入场，需跨镜头播完。
+                Transform owner = cue.Name == "UI_Gacha_Normal_02b" ? stage.Root.transform.parent : stage.Nodes[entry.Node];
+                AudioSource source = owner.gameObject.AddComponent<AudioSource>();
                 source.playOnAwake = false;
                 source.clip = GachaAssets.Sounds[cue.Name];
                 source.pitch = cue.Pitch;
-                source.volume = cue.Volume;
-                return (cue, source);
-            }).ToArray();
+                //短音峰值比转场声低约 26 分贝，分开调整两者的音量，避免落点被盖住。
+                if (cue.Name != "UI_Gacha_Result10_01")
+                {
+                    float volume = cue.Name == "UI_Gacha_Normal_05" ? cue.Volume * .5f : cue.Volume;
+                    sounds.Add((cue.Start, source, volume));
+                    continue;
+                }
+                //首张与后续卡的间隔不同，取每张档案位移曲线的最后一帧。
+                foreach (var track in entry.Tracks)
+                {
+                    if (track.Kind != "position" ||
+                        !stage.Nodes[track.Node].gameObject.name.StartsWith("Card", StringComparison.Ordinal)) continue;
+                    int frame = track.Start + track.Values.Length / 3 - 1;
+                    sounds.Add((frame / 30f, source, cue.Volume * 6f));
+                }
+            }
         }
 
         //低帧率跨越触发点时只执行一次，等待签名循环时重置游标。
@@ -140,8 +162,8 @@ internal sealed class GachaStage
                         particle.Play(false);
                     }
             }
-            foreach (var (cue, source) in sounds)
-                if (cue.Start > previous && cue.Start <= time) source.Play();
+            foreach (var (start, source, volume) in sounds)
+                if (start > previous && start <= time) source.PlayOneShot(source.clip, volume);
             previous = time;
         }
     }
